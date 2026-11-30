@@ -8,6 +8,7 @@ import VendraLogo from '@/components/vendra/VendraLogo';
 import { CodeCard, PaidCard } from '@/components/home/cards';
 import SaleJourney from '@/components/home/SaleJourney';
 import TryCaja from '@/components/home/TryCaja';
+import QueueStory from '@/components/vendra/QueueStory';
 import LeadSection from '@/components/leads/LeadSection';
 import { VENDRA } from '@/content/products';
 import { pageMetadata, softwareLd } from '@/lib/seo';
@@ -41,18 +42,8 @@ export default function VendraPage() {
         }
       />
 
-      <Scene tone="nube" labelledBy="para-quien">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <h2 id="para-quien" className="h2">Para negocios con fila en la caja.</h2>
-            <p className="m-0 max-w-[56ch] text-lg leading-snug text-current/75">
-              En un comercio con movimiento, el vendedor no puede dejar al cliente para ir a cobrar, la caja no puede depender del internet y el dueño necesita saber qué pasó en cada punto sin estar ahí. Vendra está construido para eso.
-            </p>
-          </div>
-          <ul className="m-0 flex list-none flex-wrap content-start gap-3 p-0 lg:col-span-6 lg:pt-3">
-            {VENDRA.segments.map(s => <li key={s} className="rounded-full border border-current/20 bg-white px-5 py-3 font-grotesk text-lg font-medium">{s}</li>)}
-          </ul>
-        </div>
+      <Scene tone="nube" labelledBy="para-quien" pad="pb-8 lg:py-0">
+        <QueueStory />
       </Scene>
 
       <SaleJourney />
