@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MorphMark from './MorphMark';
+import FooterRange from './FooterRange';
 import CookiePreferencesButton from './CookiePreferencesButton';
 import { CONTACT_EMAIL, GA_ID } from '@/config';
 
@@ -12,8 +13,8 @@ const COLUMNS = [
 /** FlightDev signs every page: daylight field, the plane, and the name set as large as the page allows. */
 export default function SiteFooter() {
   return (
-    <footer data-brand="flightdev" data-nav-label="FlightDev" data-nav-field="light" className="gutter scene-light overflow-hidden bg-nube pt-24 text-vuelo">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-16">
+    <footer data-brand="flightdev" data-nav-label="FlightDev" data-nav-field="light" className="scene-light overflow-hidden bg-nube pt-24 text-vuelo">
+      <div className="gutter mx-auto flex max-w-[1440px] flex-col gap-16 [box-sizing:content-box]">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-5">
             <MorphMark brand="flightdev" fold="#0C2340" size={40} />
@@ -41,7 +42,7 @@ export default function SiteFooter() {
           </ul>
         </div>
       </div>
-      <p aria-hidden="true" className="mx-auto -mb-[.2em] mt-6 max-w-[1440px] select-none font-grotesk text-[clamp(5rem,21vw,19rem)] font-semibold leading-[.8] tracking-[-.06em]">flightdev</p>
+      <FooterRange />
     </footer>
   );
 }
