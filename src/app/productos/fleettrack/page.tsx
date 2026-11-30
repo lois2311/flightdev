@@ -1,14 +1,13 @@
-import Image from 'next/image';
 import JsonLd from '@/components/site/JsonLd';
 import PageHero from '@/components/site/PageHero';
 import Scene, { BrandPage } from '@/components/site/Scene';
 import Faq from '@/components/site/Faq';
 import TrackView from '@/components/site/TrackView';
 import Cta from '@/components/ui/Cta';
+import FleetPanel from '@/components/fleettrack/FleetPanel';
 import FleetSchema from '@/components/fleettrack/FleetSchema';
 import LeadSection from '@/components/leads/LeadSection';
 import { FLEETTRACK } from '@/content/products';
-import fleetPanel from '@/content/media/fleettrack-command-center.webp';
 import { pageMetadata, softwareLd } from '@/lib/seo';
 
 export const metadata = pageMetadata({ title: FLEETTRACK.seo.title, description: FLEETTRACK.seo.description, path: FLEETTRACK.path });
@@ -37,9 +36,9 @@ export default function FleetTrackPage() {
       <Scene tone="nube" pad="pb-24 lg:pb-32" label="Panel de FleetTrack Pro">
         <figure className="m-0 flex flex-col gap-4">
           <div className="overflow-hidden rounded-[28px] bg-noche p-2.5 shadow-[0_60px_120px_-50px_rgba(10,20,40,.55)] sm:p-3.5">
-            <Image src={fleetPanel} alt="Panel de control de FleetTrack Pro con el estado de la flota" sizes="(min-width: 1440px) 1312px, 92vw" className="h-auto w-full rounded-[18px]" />
+            <FleetPanel />
           </div>
-          <figcaption className="font-code text-xs text-current/60">Panel de control de FleetTrack Pro.</figcaption>
+          <figcaption className="font-code text-xs text-current/70">Panel de control de FleetTrack Pro con datos de ejemplo. Elige un vehículo para ver su hoja de vida.</figcaption>
         </figure>
       </Scene>
 

@@ -6,7 +6,7 @@ import Scene, { BrandPage } from '@/components/site/Scene';
 import ProductPanels from '@/components/site/ProductPanels';
 import NextSteps from '@/components/site/NextSteps';
 import AgCleanOpsSection from '@/components/AgCleanOpsSection';
-import PostList from '@/components/blog/PostList';
+import PostList, { formatDate } from '@/components/blog/PostList';
 import { POSTS } from '@/content/posts';
 import { SOFTWARE } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
@@ -22,10 +22,20 @@ export const metadata = pageMetadata({
 // scrolling past the door continues into FlightDev's home.
 export default function HomePage() {
   const latest = [...POSTS].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
+  const [newest] = latest;
   return (
     <>
       <Door />
       <BrandPage label="FlightDev">
+        {/* Announcement: a quiet seam under the door, clear of the fixed nav and the split stage. */}
+        {newest && (
+          <div data-nav-field="dark" className="gutter bg-noche text-sm text-niebla">
+            <Link href={`/blog/${newest.slug}`} className="mx-auto block max-w-[1440px] py-3 underline-offset-4 hover:underline">
+              En el blog: <span className="font-semibold text-hueso">{newest.title}</span>{' '}
+              <time dateTime={newest.published} className="whitespace-nowrap">· {formatDate(newest.published)}</time>
+            </Link>
+          </div>
+        )}
         <FlightDevScene />
 
         <Scene tone="nube" labelledBy="productos-t" pad="pb-24 lg:pb-32">

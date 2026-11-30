@@ -88,7 +88,7 @@ export default function BrandNav() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-3 px-[clamp(12px,3vw,40px)] pt-4">
+      <header style={{ viewTransitionName: 'site-nav' }} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-3 px-[clamp(12px,3vw,40px)] pt-4">
         <span className="w-[140px] max-md:hidden" />
         <nav aria-label="Principal" className={`pointer-events-auto mx-auto flex h-14 items-center gap-3 rounded-full border py-2 pl-3 pr-2 text-hueso backdrop-blur-xl transition-colors duration-500 ${PILL[tone].pill}`}>
           <Link href={ctx.brand === 'vendra' ? VENDRA.path : '/'} aria-label={home} className="grid size-9 place-items-center rounded-full">

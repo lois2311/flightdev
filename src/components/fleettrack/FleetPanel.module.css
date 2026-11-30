@@ -1,0 +1,8 @@
+/* Same curve as components/home/ui.module.css (.line / .pop): the record swaps in when another vehicle is picked. */
+.swap { animation: swapIn .4s cubic-bezier(.16, 1, .3, 1) both; }
+
+@keyframes swapIn { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .swap { animation: none; }
+}

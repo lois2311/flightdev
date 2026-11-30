@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import VendraLogo from '@/components/vendra/VendraLogo';
 import Vendi, { type Expresion } from '@/components/vendra/Vendi';
-import { SAMPLE_CODE, SAMPLE_ITEMS, SAMPLE_PAYS, SAMPLE_TOTAL, cop } from '@/content/vendra-sample';
+import { DEFAULT_BUSINESS, SAMPLE_BUSINESSES, SAMPLE_CODE, SAMPLE_PAYS, SAMPLE_SETS, cop, type SampleBusiness } from '@/content/vendra-sample';
 import { reducedMotion } from '@/lib/fx';
 import s from './ui.module.css';
 
@@ -13,15 +13,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Status = 'idle' | 'notfound' | 'found' | 'paid';
 const MOOD: Record<Status, Expresion> = { idle: 'listo', notfound: 'error', found: 'cobrando', paid: 'celebra' };
-const STATUS_TEXT: Record<Status, string> = {
+const NOT_FOUND = `No hay una venta con ese código. Prueba con ${SAMPLE_CODE}.`;
+const statusText = (status: Status, count: number, total: number) => ({
   idle: '',
-  notfound: `No hay una venta con ese código. Prueba con ${SAMPLE_CODE}.`,
-  found: `Venta #${SAMPLE_CODE} cargada: ${SAMPLE_ITEMS.length} productos por ${cop(SAMPLE_TOTAL)}.`,
-  paid: `Venta cobrada: ${cop(SAMPLE_TOTAL)}.`,
-};
+  notfound: NOT_FOUND,
+  found: `Venta #${SAMPLE_CODE} cargada: ${count} productos por ${cop(total)}.`,
+  paid: `Venta cobrada: ${cop(total)}.`,
+})[status];
 
-/** Scene 3: try it. A working mock of Vendra's cash register inside a monitor. Sample data only. */
-export default function TryCaja() {
+/**
+ * Scene 3: try it. A working mock of Vendra's cash register inside a monitor. Sample data only.
+ * `initialBusiness` lets a segment page open the demo on its own kind of business.
+ */
+export default function TryCaja({ initialBusiness = DEFAULT_BUSINESS }: { initialBusiness?: SampleBusiness }) {
   const root = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const charge = useRef<HTMLButtonElement>(null);
@@ -31,6 +35,9 @@ export default function TryCaja() {
   const [pay, setPay] = useState(0);
   const [total, setTotal] = useState(0);
   const [miss, setMiss] = useState(0); // bumps to replay the shake
+  const [biz, setBiz] = useState(initialBusiness);
+  const tween = useRef<gsap.core.Tween | null>(null);
+  const { items: SAMPLE_ITEMS, total: SAMPLE_TOTAL } = SAMPLE_SETS[biz];
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -45,11 +52,24 @@ export default function TryCaja() {
     if (value !== SAMPLE_CODE) { setStatus('notfound'); setMiss(m => m + 1); return; }
     setStatus('found');
     if (reducedMotion()) setTotal(SAMPLE_TOTAL);
-    else { const o = { v: 0 }; gsap.to(o, { v: SAMPLE_TOTAL, duration: 0.9, ease: 'power3.out', onUpdate: () => setTotal(o.v) }); }
+    else { const o = { v: 0 }; tween.current = gsap.to(o, { v: SAMPLE_TOTAL, duration: 0.9, ease: 'power3.out', onUpdate: () => setTotal(o.v) }); }
     requestAnimationFrame(() => charge.current?.focus()); // keyboard flow: Enter searches, Enter again charges
   };
   const cobrar = () => { setStatus('paid'); requestAnimationFrame(() => again.current?.focus()); };
-  const reset = () => { setStatus('idle'); setCode(''); setTotal(0); setPay(0); requestAnimationFrame(() => input.current?.focus()); };
+  const reset = (focus = true) => {
+    tween.current?.kill();
+    setStatus('idle'); setCode(''); setTotal(0); setPay(0);
+    if (focus) requestAnimationFrame(() => input.current?.focus());
+  };
+  // A new business never inherits the other one's sale. If a sale was on screen, its own sale replaces it at once,
+  // so the choice visibly changes the register; otherwise the demo waits for the code as usual.
+  const pick = (b: SampleBusiness) => {
+    const showing = status === 'found' || status === 'paid';
+    setBiz(b);
+    if (!showing) return reset(false);
+    tween.current?.kill();
+    setPay(0); setCode(SAMPLE_CODE); setStatus('found'); setTotal(SAMPLE_SETS[b].total);
+  };
   const loaded = status === 'found' || status === 'paid';
 
   return (
@@ -64,7 +84,19 @@ export default function TryCaja() {
           </p>
         </div>
 
-        <div data-device className="relative mx-auto mt-16 max-w-[1040px]">
+        <fieldset className="mx-auto mt-12 max-w-[1040px]">
+          <legend className="mb-3 font-grotesk text-xl font-semibold tracking-[-.02em]">¿Qué vendes?</legend>
+          <div className="flex flex-wrap gap-2.5">
+            {SAMPLE_BUSINESSES.map(b => (
+              <label key={b} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-noche/20 px-4 py-2 font-medium transition-colors hover:border-noche/50 has-checked:border-noche has-checked:bg-noche has-checked:text-hueso has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-cielo motion-reduce:transition-none">
+                <input type="radio" name="try-biz" value={b} checked={biz === b} onChange={() => pick(b)} className="size-4 shrink-0 accent-voltaje focus-visible:outline-none!" />
+                {b}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div data-device className="relative mx-auto mt-8 max-w-[1040px]">
           <div aria-hidden="true" className="absolute -bottom-6 -left-4 z-10 hidden rounded-full bg-noche p-3 shadow-xl sm:block lg:-left-16">
             <Vendi expresion={MOOD[status]} tamano={88} decorative />
           </div>
@@ -95,7 +127,7 @@ export default function TryCaja() {
                       <button type="submit" disabled={status === 'paid'} className="rounded-lg bg-voltaje px-5 font-semibold text-noche transition-[transform,background-color] hover:bg-voltaje-hover active:scale-95 disabled:opacity-60">Buscar</button>
                     </div>
                     <p id="try-hint" className="text-sm text-muted">
-                      {status === 'notfound' ? <span className="text-error">{STATUS_TEXT.notfound}</span> : (
+                      {status === 'notfound' ? <span className="text-error">{NOT_FOUND}</span> : (
                         <>¿No tienes un código? <button type="button" onClick={() => { setCode(SAMPLE_CODE); search(SAMPLE_CODE); }} disabled={loaded} className="font-semibold text-voltaje underline-offset-4 hover:underline disabled:text-muted disabled:no-underline">Usar {SAMPLE_CODE}</button></>
                       )}
                     </p>
@@ -116,7 +148,7 @@ export default function TryCaja() {
                     <div className={`${s.pop} flex flex-1 flex-col items-center justify-center gap-3 text-center`}>
                       <span className="font-grotesk text-4xl font-semibold text-voltaje">¡Cobrado!</span>
                       <span className="text-muted">{SAMPLE_PAYS[pay]} · {cop(SAMPLE_TOTAL)}</span>
-                      <button ref={again} type="button" onClick={reset} className="mt-4 rounded-lg border border-white/15 px-5 py-3 font-semibold transition-colors hover:bg-white/5">Nueva venta</button>
+                      <button ref={again} type="button" onClick={() => reset()} className="mt-4 rounded-lg border border-white/15 px-5 py-3 font-semibold transition-colors hover:bg-white/5">Nueva venta</button>
                     </div>
                   ) : (
                     <>
@@ -139,7 +171,7 @@ export default function TryCaja() {
                       </button>
                     </>
                   )}
-                  <p role="status" className="sr-only">{STATUS_TEXT[status]}</p>
+                  <p role="status" className="sr-only">{statusText(status, SAMPLE_ITEMS.length, SAMPLE_TOTAL)}</p>
                 </div>
               </div>
             </div>

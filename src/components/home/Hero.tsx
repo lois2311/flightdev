@@ -1,7 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useRef } from 'react';
-import Link from 'next/link';
+import { useLayoutEffect, useRef, ViewTransition } from 'react';
+import QuickLead from '@/components/leads/QuickLead';
+import { waLink } from '@/config';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -51,42 +52,53 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={root} data-brand="vendra" data-nav-label="Vendra POS" data-nav-field="light" aria-labelledby="v4-hero-t" className="relative overflow-hidden bg-voltaje text-noche lg:min-h-[max(100svh,900px)]">
+    <section ref={root} data-brand="vendra" data-nav-label="Vendra POS" data-nav-field="light" aria-labelledby="v4-hero-t" className="relative overflow-hidden bg-voltaje text-noche lg:min-h-[max(100svh,960px)]">
       <noscript><style>{'[data-enter]{opacity:1!important}'}</style></noscript>
 
       {/* Floating caja screens (desktop) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
         <div data-rombo-float className="absolute left-[34%] top-[8%] scale-[.85] origin-top"><div data-rombo><Rombo /></div></div>
         {/* Wrapper floats with scroll, card enters on load: two tweens never fight over one transform. */}
-        <div data-float="1.2" className="absolute left-[4%] top-[8%] origin-top-left scale-[.85]"><OrderCard data-enter className="-rotate-6 opacity-0" /></div>
+        <div data-float="1.2" className="absolute left-[4%] top-[6%] origin-top-left scale-[.85]"><OrderCard data-enter className="-rotate-6 opacity-0" /></div>
         <div data-float="0.7" className="absolute left-[54%] top-[12%] origin-top-left scale-[.85]"><CodeCard data-enter className="rotate-3 opacity-0" /></div>
-        <div data-float="0.45" className="absolute right-[3%] top-[10%] origin-top-right scale-[.85]"><PaidCard data-enter className="-rotate-2 opacity-0" /></div>
+        <div data-float="0.45" className="absolute right-[3%] top-[7%] origin-top-right scale-[.85]"><PaidCard data-enter className="-rotate-2 opacity-0" /></div>
       </div>
 
-      <div className="gutter relative mx-auto flex max-w-[1440px] flex-col pb-14 pt-28 lg:min-h-[max(100svh,900px)] lg:justify-end lg:pb-16">
+      <div className="gutter relative mx-auto flex max-w-[1440px] flex-col pb-14 pt-28 lg:min-h-[max(100svh,960px)] lg:justify-end lg:pb-16">
         <div className="mt-10 grid gap-10 lg:mt-0 lg:grid-cols-12 lg:gap-y-8">
           <div className="lg:col-span-12">
             {/* The logo never sits on Voltaje (its lime facet would vanish): it rides on a Noche plate. Vendra context: no "by flightdev". */}
-            <span className="inline-flex rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={30} /></span>
+            {/* Same names as the home door and the /productos panel: the plate and headline morph in on arrival. */}
+            <ViewTransition name="vendra-logo" share="morph" default="none">
+              <span className="inline-flex rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={30} /></span>
+            </ViewTransition>
+            <ViewTransition name="vendra-headline" share="morph" default="none">
             <h1 id="v4-hero-t" className="mt-6 font-grotesk text-[clamp(3.1rem,12.4vw,10.5rem)] font-semibold leading-[.9] tracking-[-.045em] lg:text-[min(8.4vw,7.6rem)]">
               {/* The logo above says "Vendra" visually; this gives the H1 the brand name for search and screen readers. */}
               <span className="sr-only">Vendra POS: </span>
               <span className="lg:block lg:whitespace-nowrap">Vende en el piso. </span>
               <span className="lg:block lg:whitespace-nowrap">Cobra en la caja.</span>
             </h1>
+            </ViewTransition>
           </div>
-          <div className="max-w-md lg:col-span-5 lg:col-start-8">
-            <p className="text-lg leading-snug [text-wrap:pretty]">
+          <div className="max-w-md lg:col-span-5 lg:self-end">
+            <p className="m-0 text-lg leading-snug [text-wrap:pretty]">
               Vendra es el punto de venta que separa vender de cobrar: el vendedor arma el pedido junto al cliente y la caja lo cobra con un código de 4 dígitos.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="#demo" data-track="click_demo" data-track-label="vendra hero" className="inline-flex h-12 items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
-                Pedir una demo <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-              <a href="#viaje" className="inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">
-                Ver cómo funciona <ArrowDown size={16} aria-hidden="true" />
+            <a href="#viaje" className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">
+              Ver cómo funciona <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
+          {/* Toast pattern: the demo request starts here, with only what the API needs. The full form stays at #demo. */}
+          <div className="relative z-20 flex flex-col gap-3 lg:col-span-5 lg:col-start-8">
+            <QuickLead product="vendra" formName="vendra-hero" />
+            <p className="m-0 text-sm">
+              ¿Tienes 4 o más puntos de venta?{' '}
+              <a href={waLink('Hola, tengo 4 o más puntos de venta y quiero hablar de Vendra POS.')} target="_blank" rel="noopener"
+                data-track="click_contact" data-track-label="whatsapp-multipunto" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
+                Habla con ventas por WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-            </div>
+            </p>
           </div>
         </div>
 

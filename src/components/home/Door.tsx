@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -121,8 +121,13 @@ export default function Door() {
         {/* Vendra: clipped top layer. Copy in the left / top half; Vendi waits on the other side. */}
         <div data-layer="vendra" className={`${s.vendra} absolute inset-0 grid bg-voltaje text-noche max-lg:grid-rows-2 lg:grid-cols-2`}>
           <div className="gutter flex flex-col justify-end pb-6 pt-24 lg:justify-center lg:pb-0 lg:pr-[6%]">
-            <span className="inline-flex w-fit rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={24} /></span>
-            <h2 className="mt-6 max-w-[12ch] font-grotesk text-[clamp(2rem,4.4vw,4.6rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">Vende en el piso. Cobra en la caja.</h2>
+            {/* Named like Vendra's hero: on "Entrar a Vendra POS" the plate and the line travel into the product page (v4, View Transitions). */}
+            <ViewTransition name="vendra-logo" share="morph" default="none">
+              <span className="inline-flex w-fit rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={24} /></span>
+            </ViewTransition>
+            <ViewTransition name="vendra-headline" share="morph" default="none">
+              <h2 className="mt-6 max-w-[12ch] font-grotesk text-[clamp(2rem,4.4vw,4.6rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">Vende en el piso. Cobra en la caja.</h2>
+            </ViewTransition>
             <p className="mt-5 max-w-md leading-snug text-noche/75 max-lg:hidden lg:text-lg">Punto de venta con factura electrónica DIAN. Más de 5.000 facturas emitidas con Vendra en un solo mes.</p>
             <Link href={VENDRA.path} data-track="view_product" data-product={VENDRA.slug} className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
               Entrar a Vendra POS <ArrowUpRight size={16} aria-hidden="true" />

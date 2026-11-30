@@ -93,3 +93,17 @@ html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* View Transitions (v4): only Vendra's plate and headline travel between routes; the nav stays put; everything else
+   crossfades. Next guide recipes (node_modules/next/dist/docs/01-app/02-guides/view-transitions.md). */
+::view-transition { pointer-events: none; }
+::view-transition-group(site-nav) { animation: none; z-index: 100; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
+::view-transition-group(.morph) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+/* The headline reflows between the door and the hero; a short blur mid-flight hides the scaled-text crossfade. */
+::view-transition-image-pair(.morph) { animation-name: vt-via-blur; }
+@keyframes vt-via-blur { 35% { filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}

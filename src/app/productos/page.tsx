@@ -23,7 +23,7 @@ export default function ProductsPage() {
       />
 
       <Scene tone="nube" pad="pb-24 lg:pb-32" label="Portafolio">
-        <ProductPanels />
+        <ProductPanels morph />
       </Scene>
 
       <Scene tone="blanco" labelledBy="medida">

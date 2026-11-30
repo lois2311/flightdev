@@ -8,6 +8,7 @@ import TrackView from '@/components/site/TrackView';
 import SaleJourney from '@/components/home/SaleJourney';
 import TryCaja from '@/components/home/TryCaja';
 import QueueStory from '@/components/vendra/QueueStory';
+import SegmentLinks from '@/components/vendra/SegmentLinks';
 import LeadSection from '@/components/leads/LeadSection';
 import { VENDRA } from '@/content/products';
 import { breadcrumbLd, pageMetadata, softwareLd } from '@/lib/seo';
@@ -95,6 +96,8 @@ export default function VendraPage() {
           </ul>
         </Scene>
       )}
+
+      <SegmentLinks />
 
       <Faq items={VENDRA.faqs} tone="blanco" />
 

@@ -18,7 +18,9 @@ export default function WhatsAppButton() {
   // (it would cover its fields, and that visitor is already converting).
   const [scrolled, setScrolled] = useState(false);
   const [formInView, setFormInView] = useState(false);
+  const [hasDemo, setHasDemo] = useState(false);
   useEffect(() => {
+    setHasDemo(!!document.getElementById('demo'));
     const check = () => setScrolled(scrollY > innerHeight * 0.35);
     check();
     addEventListener('scroll', check, { passive: true });
@@ -34,11 +36,20 @@ export default function WhatsAppButton() {
 
   return (
     // Noche plate: WhatsApp green alone vanishes on Vendra's Voltaje fields; the ring keeps it visible on dark scenes.
-    <a href={waLink(message(path))} target="_blank" rel="noopener" data-track="click_contact" data-track-label="whatsapp-flotante"
-      aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
-      className={`fixed bottom-4 right-4 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-noche px-4 font-semibold text-hueso shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-white/15 transition-[opacity,translate] duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] motion-reduce:transition-none sm:bottom-6 sm:right-6 ${shown ? 'opacity-100' : 'pointer-events-none invisible translate-y-2 opacity-0'}`}>
-      <MessageCircle aria-hidden="true" className="size-5 text-[#25D366]" strokeWidth={2.4} />
-      <span>WhatsApp</span>
-    </a>
+    // Pages with a #demo form get the demo request joined to it in one bar (Apple's sticky buy pill): one place, two ways to talk.
+    <div className={`fixed bottom-4 right-4 z-50 flex h-12 items-center gap-1 rounded-full bg-noche p-1 shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-white/15 transition-[opacity,translate] duration-300 motion-reduce:transition-none sm:bottom-6 sm:right-6 ${shown ? 'opacity-100' : 'pointer-events-none invisible translate-y-2 opacity-0'}`}>
+      {hasDemo && (
+        <a href="#demo" data-track="click_demo" data-track-label="pildora-fija"
+          className="inline-flex h-full items-center rounded-full bg-voltaje px-4 font-semibold text-noche transition-colors hover:bg-voltaje-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-voltaje">
+          Pedir demo
+        </a>
+      )}
+      <a href={waLink(message(path))} target="_blank" rel="noopener" data-track="click_contact" data-track-label="whatsapp-flotante"
+        aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
+        className="inline-flex h-full items-center gap-2 rounded-full px-3 font-semibold text-hueso transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]">
+        <MessageCircle aria-hidden="true" className="size-5 text-[#25D366]" strokeWidth={2.4} />
+        <span>WhatsApp</span>
+      </a>
+    </div>
   );
 }
