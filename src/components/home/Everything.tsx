@@ -55,11 +55,10 @@ export default function Everything() {
   };
 
   return (
-    <section ref={root} data-brand="vendra" data-nav-label="Todo lo demás" data-nav-field="dark" aria-labelledby="ev-t" className="overflow-hidden bg-noche text-hueso">
+    <section ref={root} id="funciones" data-brand="vendra" data-nav-label="Todo lo demás" data-nav-field="dark" aria-labelledby="ev-t" className="overflow-hidden bg-noche text-hueso">
       <div className="gutter mx-auto grid max-w-[1440px] gap-14 py-28 lg:grid-cols-12 lg:py-36">
         <div className="lg:col-span-6">
-          <p className="font-code text-xs uppercase tracking-[.14em] text-voltaje">Todo lo demás</p>
-          <h2 id="ev-t" className="mt-4 font-grotesk text-[clamp(2.6rem,5.2vw,5.4rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">
+          <h2 id="ev-t" className="font-grotesk text-[clamp(2.6rem,5.2vw,5.4rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">
             Y lo que pasa antes y después de cobrar.
           </h2>
           <div data-chips role="tablist" aria-label="Funciones de Vendra" onKeyDown={onKey} className="mt-12 flex flex-wrap gap-3">
@@ -77,10 +76,7 @@ export default function Everything() {
 
         <div data-panel id="ev-panel" role="tabpanel" aria-labelledby={`ev-tab-${active}`} className="self-end rounded-[28px] border border-white/10 bg-superficie p-8 sm:p-10 lg:col-span-6">
           <div key={active} className={`${s.pop} flex min-h-[300px] flex-col`}>
-            <div className="flex items-start justify-between gap-6">
-              <span className="grid size-20 place-items-center rounded-2xl bg-voltaje text-noche"><item.Icon size={40} aria-hidden="true" /></span>
-              <span className="font-code text-sm text-muted tabular-nums">{String(active + 1).padStart(2, '0')} / {String(ITEMS.length).padStart(2, '0')}</span>
-            </div>
+            <span className="grid size-20 place-items-center rounded-2xl bg-voltaje text-noche"><item.Icon size={40} aria-hidden="true" /></span>
             <h3 className="mt-auto pt-12 font-grotesk text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-none tracking-[-.03em]">{item.title}</h3>
             <p className="mt-4 max-w-md text-lg leading-snug text-hueso/75 [text-wrap:pretty]">{item.text}</p>
             {item.optional && <span className="mt-5 w-fit rounded-full border border-white/15 px-3 py-1 font-code text-xs text-muted">Se activa por empresa</span>}

@@ -22,6 +22,8 @@ const BUDGET: Record<string, { re: RegExp; max: number }> = {
   'three equal columns': { re: /(?:md|lg):grid-cols-3\b/g, max: 1 }, // FleetSchema: literally three actors
   'magnetic / tilt / shine pointer effects': { re: /data-(magnet|tilt|shine)/g, max: 0 },
   'masked headline reveal': { re: /MaskLines|data-mask/g, max: 0 },
+  // A mono kicker right above a heading. The heading carries its own weight.
+  'eyebrow above a heading': { re: /(?:className="eyebrow[^"]*"|uppercase tracking-\[\.1\d+em\][^"]*")[^>]*>[^<]*<\/(?:p|span)>\s*<h[1-6]|eyebrow=/g, max: 0 },
 };
 
 const SRC = join(process.cwd(), 'src');

@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const H = VENDRA.highlights;
 const N = H.length;
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 // The reel sits at top: 50% of the pill; centring row i means moving it up by (i + .5) rows.
 const reelAt = (i: number) => (-(i + 0.5) / N) * 100;
 
@@ -26,10 +25,8 @@ export default function Highlights() {
         const el = root.current!;
         el.classList.add(s.live);
         const texts = gsap.utils.toArray<HTMLElement>('[data-hl-text]');
-        const counts = gsap.utils.toArray<HTMLElement>('[data-hl-count]');
         gsap.set('[data-reel]', { yPercent: reelAt(0) });
         gsap.set(texts.slice(1), { autoAlpha: 0, y: 24 });
-        gsap.set(counts.slice(1), { autoAlpha: 0, y: 8 });
 
         const tl = gsap.timeline({
           defaults: { ease: 'power3.inOut' },
@@ -40,8 +37,7 @@ export default function Highlights() {
           tl.addLabel(`h${i}`)
             .to('[data-reel]', { yPercent: reelAt(i), duration: 1 }, `h${i}`)
             .to(texts[i - 1], { autoAlpha: 0, y: -24, duration: 0.45 }, `h${i}`)
-            .to(counts[i - 1], { autoAlpha: 0, y: -8, duration: 0.45 }, `h${i}`)
-            .to([texts[i], counts[i]], { autoAlpha: 1, y: 0, duration: 0.45 }, `h${i}+=0.35`)
+            .to(texts[i], { autoAlpha: 1, y: 0, duration: 0.45 }, `h${i}+=0.35`)
             .to({}, { duration: 0.6 }); // hold so each number can be read
         }
         return () => el.classList.remove(s.live);
@@ -68,11 +64,6 @@ export default function Highlights() {
       <div className={`${s.stage} gutter mx-auto h-svh max-w-[1440px] content-center justify-items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:justify-items-stretch lg:gap-12`}>
         <p aria-hidden="true" className="font-code text-xs uppercase tracking-[.14em] max-lg:text-center">
           Vendra en números
-          <span className="mt-2 flex gap-2 text-sm text-noche/70 max-lg:justify-center">
-            <span className={s.stack}>{H.map((h, i) => <span key={h.value} data-hl-count>{pad(i)}</span>)}</span>
-            <span>•</span>
-            <span>{pad(N - 1)}</span>
-          </span>
         </p>
 
         <div className="flex flex-col items-center gap-8">
@@ -83,7 +74,7 @@ export default function Highlights() {
               </div>
             </div>
           </div>
-          <a href="#equipo" aria-label="Ir a la siguiente sección" className="grid size-14 place-items-center rounded-full border border-noche/25 transition-colors hover:bg-noche hover:text-voltaje">
+          <a href="#dian" aria-label="Ir a la siguiente sección" className="grid size-14 place-items-center rounded-full border border-noche/25 transition-colors hover:bg-noche hover:text-voltaje">
             <ArrowDown size={22} aria-hidden="true" />
           </a>
         </div>

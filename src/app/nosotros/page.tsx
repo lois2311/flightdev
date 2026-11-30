@@ -14,13 +14,6 @@ const WAYS = [
   { title: 'Cada semana, algo que se puede usar', text: 'Ves software funcionando en lugar de informes de avance. Las decisiones se toman con algo real en la pantalla.' },
   { title: 'Primero el proceso', text: 'Empezamos por las personas, los pasos y los números del negocio. La herramienta se elige después.' },
 ];
-const PHASES = [
-  { name: 'Entender', text: 'Escuchamos tu negocio y definimos qué construir primero.' },
-  { name: 'Diseñar', text: 'Pantallas claras que tu equipo entiende sin capacitación.' },
-  { name: 'Construir', text: 'Programamos y te mostramos avances cada semana.' },
-  { name: 'Probar', text: 'Revisamos todo antes de que llegue a tus clientes.' },
-  { name: 'Lanzar', text: 'Lo ponemos a funcionar y seguimos contigo después.' },
-];
 
 export default function AboutPage() {
   return (
@@ -59,20 +52,7 @@ export default function AboutPage() {
         </div>
       </Scene>
 
-      <Scene tone="nube" labelledBy="proceso">
-        <h2 id="proceso" className="h2 max-w-[14ch]">De la idea al lanzamiento.</h2>
-        <ol className="m-0 mt-14 grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-5">
-          {PHASES.map((p, i) => (
-            <li key={p.name} className="flex flex-col gap-3 border-t border-current/20 pt-6">
-              <span className="font-grotesk text-6xl font-semibold tabular-nums tracking-[-.04em] text-(--accent)">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="m-0 mt-4 font-grotesk text-2xl font-semibold tracking-[-.02em]">{p.name}</h3>
-              <p className="m-0 leading-snug text-current/75">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Scene>
-
-      <CtaBand title="Trabajemos en tu próximo proyecto." text="Escríbenos y conversemos sobre lo que necesitas resolver." />
+      <CtaBand title="Cuéntanos qué proceso te está costando." text="Te responde una persona del equipo con un siguiente paso concreto, aunque sea no construir nada." />
     </BrandPage>
   );
 }

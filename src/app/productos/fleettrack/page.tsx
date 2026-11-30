@@ -26,7 +26,6 @@ export default function FleetTrackPage() {
       <JsonLd data={softwareLd({ name: FLEETTRACK.name, description: FLEETTRACK.seo.description, path: FLEETTRACK.path, category: 'BusinessApplication' })} />
       <PageHero
         crumbs={[{ name: 'Productos', path: '/productos' }, { name: 'FleetTrack Pro', path: FLEETTRACK.path }]}
-        eyebrow="FleetTrack Pro"
         title={<>Software de gestión de flotas para empresas de transporte.</>}
         lead="Vehículos, conductores, turnos, ingresos, gastos, mantenimiento y servicios en una sola plataforma. Tú operas desde el panel; tus conductores, desde el celular."
         actions={<>

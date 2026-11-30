@@ -17,13 +17,15 @@ type Ctx = { brand: Brand; label: string; field: 'light' | 'dark' };
 
 const LINKS: Record<Brand, { href: string; label: string }[]> = {
   vendra: [
-    { href: '/#viaje', label: 'Cómo funciona' },
-    { href: '/#pruebalo', label: 'Probar la caja' },
-    { href: VENDRA.path, label: 'Funciones' },
-    { href: '/contacto', label: 'Pedir una demo' },
+    { href: `${VENDRA.path}#viaje`, label: 'Cómo funciona' },
+    { href: `${VENDRA.path}#pruebalo`, label: 'Probar la caja' },
+    { href: `${VENDRA.path}#funciones`, label: 'Funciones' },
+    { href: `${VENDRA.path}#dian`, label: 'Factura electrónica' },
+    { href: `${VENDRA.path}#demo`, label: 'Pedir una demo' },
+    { href: '/', label: 'Volver al inicio' },
   ],
   flightdev: [
-    { href: '/productos', label: 'Productos' },
+    { href: VENDRA.path, label: 'Vendra POS' },
     { href: SOFTWARE.path, label: 'Desarrollo de software' },
     { href: AUTOMATION.path, label: 'Automatización' },
     { href: FLEETTRACK.path, label: 'FleetTrack Pro' },
@@ -89,7 +91,7 @@ export default function BrandNav() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-3 px-[clamp(12px,3vw,40px)] pt-4">
         <span className="w-[140px] max-md:hidden" />
         <nav aria-label="Principal" className={`pointer-events-auto mx-auto flex h-14 items-center gap-3 rounded-full border py-2 pl-3 pr-2 text-hueso backdrop-blur-xl transition-colors duration-500 ${PILL[tone].pill}`}>
-          <Link href="/" aria-label={home} className="grid size-9 place-items-center rounded-full">
+          <Link href={ctx.brand === 'vendra' ? VENDRA.path : '/'} aria-label={home} className="grid size-9 place-items-center rounded-full">
             <span ref={el => { mark.current = el?.querySelector('svg') ?? null; }} className="contents"><MorphMark brand="vendra" size={26} /></span>
           </Link>
           <span aria-live="polite" className="min-w-[8.5rem] overflow-hidden font-grotesk text-[15px] font-medium">
@@ -100,7 +102,7 @@ export default function BrandNav() {
             <Menu size={17} aria-hidden="true" />
           </button>
         </nav>
-        <Link href="/contacto" data-track="click_contact" data-track-label={`nav ${ctx.brand}`}
+        <Link href={ctx.brand === 'vendra' ? `${VENDRA.path}#demo` : '/contacto'} data-track="click_contact" data-track-label={`nav ${ctx.brand}`}
           className={`pointer-events-auto inline-flex h-12 w-[140px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors duration-500 max-md:hidden ${ctx.brand === 'vendra' && ctx.field === 'light' ? 'bg-noche text-voltaje hover:bg-vuelo' : CTA[ctx.brand].cls}`}>
           {CTA[ctx.brand].label} <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
@@ -116,7 +118,7 @@ export default function BrandNav() {
           <ul className="mt-auto">
             {LINKS[ctx.brand].map(l => (
               <li key={l.href} className="border-t border-current/15">
-                <Link href={l.href} onClick={close} className="flex items-center justify-between py-4 font-grotesk text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-none tracking-[-.04em] hover:opacity-70">
+                <Link href={l.href} onClick={close} className="flex items-center justify-between py-3 font-grotesk text-[clamp(2rem,5vw,3.8rem)] font-semibold leading-none tracking-[-.04em] hover:opacity-70">
                   {l.label} <ArrowUpRight className="size-[.6em] shrink-0" aria-hidden="true" />
                 </Link>
               </li>

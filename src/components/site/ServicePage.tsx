@@ -13,7 +13,6 @@ export default function ServicePage({ s }: { s: Service }) {
       <JsonLd data={serviceLd({ name: s.name, description: s.seo.description, path: s.path })} />
       <PageHero
         crumbs={[{ name: s.name, path: s.path }]}
-        eyebrow="Servicio"
         title={s.h1}
         lead={s.lead}
         actions={<Cta href="#demo" label="Cuéntanos tu caso" track="click_contact" product={s.product} />}
@@ -41,16 +40,17 @@ export default function ServicePage({ s }: { s: Service }) {
       </Scene>
 
       <Scene tone="noche" labelledBy="como">
-        <h2 id="como" className="h2">Cómo lo hacemos.</h2>
-        <ol className="m-0 mt-14 grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {s.process.map((p, i) => (
-            <li key={p.title} className="flex flex-col gap-3 border-t border-current/20 pt-6">
-              <span className="font-grotesk text-6xl font-semibold tabular-nums tracking-[-.04em] text-(--accent)">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="m-0 mt-4 font-grotesk text-2xl font-semibold tracking-[-.02em]">{p.title}</h3>
-              <p className="m-0 leading-snug text-current/75">{p.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <h2 id="como" className="h2 lg:col-span-5">Cómo lo hacemos.</h2>
+          <ol className="m-0 list-none border-t border-current/20 p-0 lg:col-span-7">
+            {s.process.map(p => (
+              <li key={p.title} className="grid gap-3 border-b border-current/20 py-8 sm:grid-cols-2 sm:gap-10">
+                <h3 className="m-0 font-grotesk text-2xl font-semibold leading-tight tracking-[-.02em]">{p.title}</h3>
+                <p className="m-0 text-lg leading-snug text-current/75">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Scene>
 
       <Faq items={s.faqs} />

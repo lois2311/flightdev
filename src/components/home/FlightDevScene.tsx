@@ -5,21 +5,20 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FLEETTRACK } from '@/content/products';
 import { AUTOMATION, SOFTWARE } from '@/content/services';
 import MorphMark, { morphMark } from '@/components/site/MorphMark';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const WORK = [
-  { href: FLEETTRACK.path, title: FLEETTRACK.name, text: FLEETTRACK.tagline },
   { href: SOFTWARE.path, title: 'Desarrollo de software', text: 'Sistemas internos, portales y plataformas SaaS.' },
   { href: AUTOMATION.path, title: 'Automatización e integraciones', text: 'Conectamos tus herramientas y automatizamos tareas repetitivas.' },
   { href: '/casos-de-exito', title: 'Caso AG Cleaning Service', text: 'Cotizaciones, reservas y pagos en una sola plataforma.' },
+  { href: '/nosotros', title: 'Nosotros', text: 'Un equipo en Manizales que opera lo que construye.' },
 ];
 const PLANE_FOLD_ON_LIGHT = '#0C2340';
 
-/** Scene 6: FlightDev, the team behind Vendra. Daylight field; the Vendra diamond folds back into the paper plane as it enters. */
+/** FlightDev's home opens here, right under the door. Daylight field; the Vendra diamond folds back into the paper plane as it enters. */
 export default function FlightDevScene() {
   const root = useRef<HTMLElement>(null);
 
@@ -39,12 +38,11 @@ export default function FlightDevScene() {
   }, []);
 
   return (
-    <section ref={root} id="equipo" data-brand="flightdev" data-nav-label="FlightDev" data-nav-field="light" aria-labelledby="fd-t" className="bg-nube text-vuelo">
+    <section ref={root} id="empresa" data-brand="flightdev" data-nav-label="FlightDev" data-nav-field="light" aria-labelledby="fd-t" className="bg-nube text-vuelo">
       <div className="gutter mx-auto grid max-w-[1440px] gap-12 py-28 lg:grid-cols-12 lg:py-36">
         <div className="lg:col-span-6">
           <div data-big-mark className="w-fit origin-center"><MorphMark brand="flightdev" fold={PLANE_FOLD_ON_LIGHT} size={160} /></div>
-          <p className="mt-10 font-code text-xs uppercase tracking-[.14em] text-[#1C63C4]">El equipo detrás de Vendra</p>
-          <h2 id="fd-t" className="mt-4 font-grotesk text-[clamp(2.6rem,4.6vw,5rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">
+          <h2 id="fd-t" className="mt-10 font-grotesk text-[clamp(2.6rem,4.6vw,5rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">
             Construimos Vendra. Podemos construir lo tuyo.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-snug text-vuelo/80 [text-wrap:pretty]">

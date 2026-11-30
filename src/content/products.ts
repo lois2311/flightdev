@@ -13,10 +13,10 @@ export const VENDRA = {
     'Separa vender de cobrar: el vendedor arma el pedido, genera un código de 4 dígitos y la caja lo cobra en segundos. Varios puntos de venta, roles y cierre de caja en un solo sistema.',
   segments: ['Tiendas y minimercados', 'Ferreterías', 'Restaurantes y cafeterías', 'Distribuidoras', 'Comercios con varios puntos de venta'],
   flow: [
-    { step: 'Vendedor', text: 'Arma el pedido desde el celular o la tablet, de pie y junto al cliente.' },
-    { step: 'Código', text: 'Vendra genera un código de 4 dígitos que el cliente lleva a la caja.' },
-    { step: 'Caja', text: 'La cajera digita el código, elige el medio de pago y cobra.' },
-    { step: 'Recibo', text: 'Sale el recibo térmico o en PDF y la venta queda registrada en el punto.' },
+    { text: 'Arma el pedido desde el celular o la tablet, de pie y junto al cliente.' },
+    { text: 'Vendra genera un código de 4 dígitos que el cliente lleva a la caja.' },
+    { text: 'La cajera digita el código, elige el medio de pago y cobra.' },
+    { text: 'Sale el recibo térmico o en PDF y la venta queda registrada en el punto.' },
   ],
   features: [
     { title: 'Venta separada del cobro', text: 'El piso vende y la caja cobra. Las filas se mueven sin que el vendedor deje al cliente.' },
@@ -36,8 +36,6 @@ export const VENDRA = {
     { value: '+5.000', text: 'facturas electrónicas emitidas con Vendra en un solo mes.' },
     { value: '4', text: 'dígitos tiene el código que el cliente lleva a la caja. La cajera lo digita y cobra.' },
     { value: '3', text: 'billeteras locales además del efectivo: Nequi, Daviplata y Bancolombia.' },
-    { value: '0', text: 'veces tocas el mouse para cobrar. La caja funciona con atajos de teclado.' },
-    { value: '1', text: 'solo sistema para tus puntos de venta, roles y cierre de caja.' },
   ],
   faqs: [
     { q: '¿Vendra funciona si se cae el internet?', a: 'Sí. Vendra es una aplicación web instalable: cuando la conexión falla, las ventas quedan en cola en el equipo y se envían automáticamente cuando vuelve la red. El estado de sincronización está siempre visible.' },

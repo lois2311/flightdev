@@ -14,7 +14,6 @@ export default function AgCleanOpsSection() {
     <Scene tone="blanco" id="ag-clean-ops" labelledBy="ag-t">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-7">
-          <p className="eyebrow">Caso 01</p>
           <h2 id="ag-t" className="h2">Plataforma de reservas en producción para AG Clean Ops.</h2>
           <p className="m-0 max-w-[60ch] text-lg leading-snug text-current/75 [text-wrap:pretty]">
             Diseñamos y programamos la plataforma digital de <b className="font-semibold text-current">AG Cleaning Service</b>: cotizador según metros cuadrados y tipo de inmueble, reservas sin solapamiento de agenda, pagos con Stripe y un panel para gestionar las cuadrillas.

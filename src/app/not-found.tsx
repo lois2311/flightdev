@@ -11,7 +11,6 @@ export default function NotFound() {
       <Scene tone="nube" pad="pb-28 pt-36 lg:pt-48" className="min-h-[80svh]">
         <div className="flex max-w-3xl flex-col items-start gap-7">
           <MorphMark brand="flightdev" fold="#0C2340" size={72} />
-          <span className="eyebrow">Error 404</span>
           <h1 className="m-0 font-grotesk text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[.92] tracking-[-.045em]">Esta ruta no existe.</h1>
           <p className="m-0 text-xl leading-snug text-current/75">Puede que el enlace esté desactualizado. Estas páginas sí te pueden ayudar:</p>
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">

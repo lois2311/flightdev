@@ -96,7 +96,6 @@ export default function SaleJourney() {
               {word}
             </p>
             <p data-desc className="max-w-sm text-lg leading-snug text-niebla">
-              <span className="mb-1 block font-code text-xs uppercase tracking-[.12em] text-muted">{String(i + 1).padStart(2, '0')} · {VENDRA.flow[i].step}</span>
               {VENDRA.flow[i].text}
             </p>
             <div data-panel aria-hidden="true">{PANELS[i]}</div>

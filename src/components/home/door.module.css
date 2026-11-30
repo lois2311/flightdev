@@ -1,0 +1,12 @@
+/* The door: Vendra's layer sits on FlightDev's and is clipped at --p (0-100). Side by side on desktop, stacked on mobile. */
+.vendra { clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+.handle { transform: translateX(calc((var(--p) - 50) * 1%)); }
+
+@media (max-width: 1023px) {
+  .vendra { clip-path: inset(0 0 calc(100% - var(--p) * 1%) 0); }
+  .handle { transform: translateY(calc((var(--p) - 50) * 1%)); }
+}
+
+.hint { animation: hint 2.4s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }

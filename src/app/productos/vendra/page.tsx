@@ -1,46 +1,30 @@
 import JsonLd from '@/components/site/JsonLd';
-import PageHero from '@/components/site/PageHero';
+import Hero from '@/components/home/Hero';
+import Everything from '@/components/home/Everything';
+import Highlights from '@/components/home/Highlights';
 import Scene, { BrandPage } from '@/components/site/Scene';
 import Faq from '@/components/site/Faq';
 import TrackView from '@/components/site/TrackView';
-import Cta from '@/components/ui/Cta';
-import VendraLogo from '@/components/vendra/VendraLogo';
-import { CodeCard, PaidCard } from '@/components/home/cards';
 import SaleJourney from '@/components/home/SaleJourney';
 import TryCaja from '@/components/home/TryCaja';
 import QueueStory from '@/components/vendra/QueueStory';
 import LeadSection from '@/components/leads/LeadSection';
 import { VENDRA } from '@/content/products';
-import { pageMetadata, softwareLd } from '@/lib/seo';
+import { breadcrumbLd, pageMetadata, softwareLd } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: VENDRA.seo.title, description: VENDRA.seo.description, path: VENDRA.path,
   image: { url: `${VENDRA.path}/opengraph-image`, alt: 'Vendra POS: vende en el piso, cobra en la caja' },
 });
 
-// Vendra context end to end: no FlightDev in the nav or menu while reading this page (VENDRA_BRAND_SYSTEM.md).
+// Vendra's home (ADR-005, decision 27). Vendra context end to end: no FlightDev in the nav or menu (VENDRA_BRAND_SYSTEM.md).
 export default function VendraPage() {
   return (
     <BrandPage brand="vendra" label="Vendra POS">
       <TrackView product="vendra" />
+      <JsonLd data={breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Productos', path: '/productos' }, { name: VENDRA.name, path: VENDRA.path }])} />
       <JsonLd data={softwareLd({ name: VENDRA.name, description: VENDRA.seo.description, path: VENDRA.path, category: 'BusinessApplication' })} />
-      <PageHero
-        tone="voltaje"
-        crumbs={[{ name: 'Productos', path: '/productos' }, { name: 'Vendra POS', path: VENDRA.path }]}
-        title={<>Software POS para comercios que cobran en segundos.</>}
-        lead="Vendra separa vender de cobrar: el vendedor arma el pedido en el piso, el cliente lleva un código de 4 dígitos a la caja y la cajera cobra. Para tiendas, ferreterías, restaurantes y distribuidoras en Colombia."
-        actions={<>
-          <Cta href="#demo" label="Pedir una demo" track="click_demo" product="vendra" />
-          <Cta href="#pruebalo" label="Probar la caja" variant="secondary" />
-        </>}
-        aside={
-          <figure aria-hidden="true" className="relative m-0 h-[470px] max-lg:hidden">
-            <CodeCard className="absolute left-0 top-0 -rotate-3" />
-            <PaidCard className="absolute bottom-0 right-0 rotate-2" />
-            <span className="absolute right-0 top-2 inline-flex rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={28} /></span>
-          </figure>
-        }
-      />
+      <Hero />
 
       <Scene tone="nube" labelledBy="para-quien" pad="pb-8 lg:py-0">
         <QueueStory />
@@ -49,24 +33,12 @@ export default function VendraPage() {
       <SaleJourney />
       <TryCaja />
 
-      <Scene tone="blanco" labelledBy="funciones">
-        <h2 id="funciones" className="h2">Lo que Vendra hace hoy.</h2>
-        <dl className="m-0 mt-14 grid gap-px overflow-hidden rounded-3xl border border-current/10 bg-current/10 md:grid-cols-2">
-          {VENDRA.features.map(f => (
-            <div key={f.title} className="flex flex-col gap-3 bg-white p-8 lg:p-10">
-              <dt className="flex flex-wrap items-center gap-3 font-grotesk text-2xl font-semibold tracking-[-.02em]">
-                {f.title}{'optional' in f && f.optional && <span className="rounded-full border border-current/20 px-2.5 py-0.5 font-code text-[11px] font-normal text-current/70">Opcional</span>}
-              </dt>
-              <dd className="m-0 text-lg leading-snug text-current/75">{f.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </Scene>
+      <Everything />
+      <Highlights />
 
       <Scene tone="noche" labelledBy="dian">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <span className="eyebrow">Facturación electrónica</span>
             <h2 id="dian" className="h2">La factura sale de la misma caja.</h2>
             <p className="m-0 max-w-[48ch] text-lg leading-snug text-current/75">
               Al cobrar, Vendra emite la factura electrónica ante la DIAN con su número y CUFE. Eliges el paquete según cuántos documentos emite tu negocio.

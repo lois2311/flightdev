@@ -58,7 +58,7 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
         <div data-rombo-float className="absolute left-[34%] top-[8%] scale-[.85] origin-top"><div data-rombo><Rombo /></div></div>
         {/* Wrapper floats with scroll, card enters on load: two tweens never fight over one transform. */}
-        <div data-float="1.2" className="absolute left-[4%] top-[11%] origin-top-left scale-[.85]"><OrderCard data-enter className="-rotate-6 opacity-0" /></div>
+        <div data-float="1.2" className="absolute left-[4%] top-[8%] origin-top-left scale-[.85]"><OrderCard data-enter className="-rotate-6 opacity-0" /></div>
         <div data-float="0.7" className="absolute left-[54%] top-[12%] origin-top-left scale-[.85]"><CodeCard data-enter className="rotate-3 opacity-0" /></div>
         <div data-float="0.45" className="absolute right-[3%] top-[10%] origin-top-right scale-[.85]"><PaidCard data-enter className="-rotate-2 opacity-0" /></div>
       </div>
@@ -78,7 +78,7 @@ export default function Hero() {
               Vendra es el punto de venta que separa vender de cobrar: el vendedor arma el pedido junto al cliente y la caja lo cobra con un código de 4 dígitos.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/contacto" data-track="click_contact" data-track-label="v4 hero" className="inline-flex h-12 items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
+              <Link href="#demo" data-track="click_demo" data-track-label="vendra hero" className="inline-flex h-12 items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
                 Pedir una demo <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <a href="#viaje" className="inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">

@@ -57,8 +57,7 @@ export default function TryCaja() {
       <div className="gutter mx-auto max-w-[1440px] py-28 lg:py-36">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-code text-xs uppercase tracking-[.14em] text-[#4C7318]">Pruébalo</p>
-            <h2 id="try-t" className="mt-4 font-grotesk text-[clamp(2.6rem,5.2vw,5.4rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">Cobra una venta aquí mismo.</h2>
+            <h2 id="try-t" className="font-grotesk text-[clamp(2.6rem,5.2vw,5.4rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">Cobra una venta aquí mismo.</h2>
           </div>
           <p className="max-w-md text-lg leading-snug text-noche/75 [text-wrap:pretty] lg:col-span-5">
             Esta es la pantalla de la caja. Escribe el código <strong className="font-code font-semibold text-noche">{SAMPLE_CODE}</strong>, elige cómo paga el cliente y cobra. Con el teclado, como en el mostrador.

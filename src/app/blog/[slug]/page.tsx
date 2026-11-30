@@ -36,10 +36,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <article className="mx-auto flex max-w-[760px] flex-col gap-8">
           <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: post.title, path }]} />
           <header className="flex flex-col gap-5 border-b border-current/15 pb-8">
-            <span className="eyebrow">{CATEGORIES[post.category]}</span>
             <h1 className="m-0 font-grotesk text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">{post.title}</h1>
             <p className="m-0 text-xl leading-snug text-current/75">{post.description}</p>
-            <span className="font-code text-xs tabular-nums text-current/60">FlightDev · <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.minutes} min de lectura</span>
+            <span className="font-code text-xs tabular-nums text-current/60">FlightDev · <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.minutes} min de lectura · {CATEGORIES[post.category]}</span>
           </header>
           <div className="prose-fd">{post.body.map(render)}</div>
           <Link href={post.related.href} className="btn btn-secondary w-fit">{post.related.label}</Link>
