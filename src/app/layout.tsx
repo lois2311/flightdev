@@ -7,6 +7,7 @@ import Analytics from '@/components/site/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import JsonLd from '@/components/site/JsonLd';
+import WhatsAppButton from '@/components/site/WhatsAppButton';
 import { LOCALE, SITE_NAME, SITE_URL } from '@/config';
 import { organizationLd, websiteLd } from '@/lib/seo';
 import './globals.css';
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenido">{children}</main>
         <SiteFooter />
         <ClientFx />
+        <WhatsAppButton />
         <Analytics />
         {/* Cookieless and aggregated: runs without the consent banner. */}
         <VercelAnalytics />

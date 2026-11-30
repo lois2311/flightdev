@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import { metric } from '@vercel/functions';
+import { metric, waitUntil } from '@vercel/functions';
 import { track } from '@vercel/analytics/server';
 import { toRpcPayload, validateLead } from './schema';
+import { notifyNewLead, type NotifyEnv } from './notify';
 
-export type IntakeEnv = { supabaseUrl?: string; serviceRoleKey?: string; ipSalt?: string };
+export type IntakeEnv = { supabaseUrl?: string; serviceRoleKey?: string; ipSalt?: string; notify?: NotifyEnv };
 
 const MAX_BODY_BYTES = 10_000;
 /** Humans need more than this to fill the form; bots that post instantly are dropped silently. */
@@ -97,6 +98,8 @@ export async function handleLeadRequest(req: Request, env: IntakeEnv, fetchImpl:
     const { product, attribution } = result.value;
     const medium = channel(attribution.medium);
     metric('leads.created', 1, { product, medium });
+    // Speed to lead: sales hears about it within seconds. Runs after the response, so the visitor never waits on email.
+    waitUntil(notifyNewLead(result.value, env.notify ?? {}));
     // Web Analytics conversion, filterable by product and channel. A failure here must never cost the visitor their lead.
     await track('lead_created', { product, medium, landing: attribution.landingPage?.slice(0, 80) }, { request: req }).catch(() => {});
   }

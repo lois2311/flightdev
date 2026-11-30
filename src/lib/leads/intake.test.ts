@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleLeadRequest } from './intake';
 import { validateLead } from './schema';
+import { notifyNewLead } from './notify';
 
 const ENV = { supabaseUrl: 'https://db.example.co', serviceRoleKey: 'service-key', ipSalt: 'salt' };
 const VALID = {
-  firstName: 'Ana', company: 'Tienda Ana', email: 'ana@tienda.co', product: 'vendra', businessType: 'Ferretería',
+  firstName: 'Ana', company: 'Tienda Ana', email: 'ana@tienda.co', phone: '3001234567', product: 'vendra', businessType: 'Ferretería',
   pointsOfSale: '2-3', consent: true, elapsedMs: 9000, website: '', attribution: { source: 'google', landingPage: '/productos/vendra' },
 };
 
@@ -53,10 +54,10 @@ describe('handleLeadRequest', () => {
   });
 
   it('returns field errors for invalid input', async () => {
-    const res = await handleLeadRequest(post({ ...VALID, email: 'x', consent: false }), ENV, rpc(200, {}));
+    const res = await handleLeadRequest(post({ ...VALID, email: 'x', phone: '', consent: false }), ENV, rpc(200, {}));
     expect(res.status).toBe(400);
     const body = await res.json();
-    expect(Object.keys(body.fields).sort()).toEqual(['consent', 'email']);
+    expect(Object.keys(body.fields).sort()).toEqual(['consent', 'email', 'phone']);
   });
 
   it('rejects malformed and oversized bodies', async () => {
@@ -104,9 +105,39 @@ describe('validateLead', () => {
     expect(r.ok ? {} : r.errors).toHaveProperty('businessType');
   });
 
+  it('requires WhatsApp and leaves email optional', () => {
+    expect(validateLead({ ...VALID, email: '' }).ok).toBe(true);
+    const r = validateLead({ ...VALID, phone: '' });
+    expect(!r.ok && Object.keys(r.errors)).toEqual(['phone']);
+  });
+
   it('normalizes email case and drops unknown attribution keys', () => {
     const r = validateLead({ ...VALID, email: ' Ana@Tienda.CO ', attribution: { source: 'x', evil: 'y' } });
     expect(r.ok && r.value.email).toBe('ana@tienda.co');
     expect(r.ok && r.value.attribution).toEqual({ source: 'x' });
+  });
+});
+
+describe('notifyNewLead', () => {
+  const lead = validateLead({ ...VALID, phone: '315 550 8627', message: 'Quiero agilizar la caja' });
+  if (!lead.ok) throw new Error('fixture must be valid');
+
+  it('emails the sales inbox in plain text with a one-tap WhatsApp reply link', async () => {
+    const send = vi.fn(async () => new Response('{}', { status: 200 }));
+    expect(await notifyNewLead(lead.value, { resendKey: 're_test', to: 'ventas@x.co' }, send)).toBe(true);
+    const body = JSON.parse((send.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.to).toEqual(['ventas@x.co']);
+    expect(body.reply_to).toBe('ana@tienda.co');
+    expect(body.text).toContain('https://wa.me/573155508627?text=');
+    expect(body.text).toContain('Quiero agilizar la caja');
+    expect(body.html).toBeUndefined();
+  });
+
+  it('does nothing without a key and never throws when the provider is down', async () => {
+    expect(await notifyNewLead(lead.value, { to: 'ventas@x.co' })).toBe(false);
+    const down = vi.fn(async () => { throw new TypeError('fetch failed'); });
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await notifyNewLead(lead.value, { resendKey: 're_test', to: 'ventas@x.co' }, down)).toBe(false);
+    err.mockRestore();
   });
 });

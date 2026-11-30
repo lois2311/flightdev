@@ -12,6 +12,11 @@ export async function POST(req: Request) {
     supabaseUrl: process.env.SUPABASE_URL,
     serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
     ipSalt: process.env.LEAD_IP_SALT,
+    notify: {
+      resendKey: process.env.RESEND_API_KEY,
+      to: process.env.LEADS_NOTIFY_TO ?? 'luisemecasa@flightdevco.com',
+      from: process.env.LEADS_FROM_EMAIL,
+    },
   });
   const outcome = OUTCOME[res.status] ?? 'error';
   metric('leads.requests', 1, { outcome });

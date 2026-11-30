@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-const MIGRATION = readFileSync(new URL('./0001_growth_core.sql', import.meta.url), 'utf8');
+const MIGRATION = ['./0001_growth_core.sql', './0002_phone_first_leads.sql'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 const IP = 'a'.repeat(64);
 
 const base = {
@@ -64,10 +64,10 @@ describe('0001_growth_core migration', () => {
   });
 
   it('never writes public input onto an existing contact, not even blank fields', async () => {
-    await createLead({ ...base, phone: undefined });
+    await createLead(base);
     await createLead({ ...base, first_name: 'Impostor', phone: '3119999999', position: 'Atacante', product_interest: 'software' });
     const { rows } = await db.query<{ first_name: string; phone: string | null; position: string | null }>('select first_name, phone, position from contacts');
-    expect(rows[0]).toEqual({ first_name: 'Ana', phone: null, position: null });
+    expect(rows[0]).toEqual({ first_name: 'Ana', phone: '3001234567', position: null });
     const body = (await db.query<{ body: string }>(`select body from activities where body like '%Impostor%'`)).rows[0].body;
     expect(JSON.parse(body)).toMatchObject({ first_name: 'Impostor', phone: '3119999999', position: 'Atacante' });
   });
@@ -101,8 +101,17 @@ describe('0001_growth_core migration', () => {
   it('rejects missing consent, bad email and unknown product', async () => {
     await expect(createLead({ ...base, consent: false })).rejects.toThrow('consent_required');
     await expect(createLead({ ...base, email: 'nope' })).rejects.toThrow('invalid_email');
+    await expect(createLead({ ...base, phone: '' })).rejects.toThrow('invalid_phone');
     await expect(createLead({ ...base, product_interest: 'crm' })).rejects.toThrow('invalid_product');
     expect(await count('leads')).toBe(0);
+  });
+
+  it('accepts a WhatsApp-only lead and dedupes it by the last 10 digits of the phone', async () => {
+    const phoneOnly = { ...base, email: '', phone: '315 550 8627' };
+    expect(await createLead(phoneOnly)).toBe('created');
+    expect(await createLead({ ...phoneOnly, phone: '+57 3155508627', ip_hash: 'b'.repeat(64) })).toBe('duplicate');
+    expect(await createLead({ ...phoneOnly, phone: '3001112233', ip_hash: 'c'.repeat(64) })).toBe('created');
+    expect(await count('contacts')).toBe(2);
   });
 
   it('gives client roles no table access and no RPC access', async () => {

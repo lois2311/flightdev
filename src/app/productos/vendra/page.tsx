@@ -46,6 +46,9 @@ export default function VendraPage() {
             <p className="m-0 max-w-[48ch] text-lg leading-snug text-current/75">
               Al cobrar, Vendra emite la factura electrónica ante la DIAN con su número y CUFE. Eliges el paquete según cuántos documentos emite tu negocio.
             </p>
+            {VENDRA.priceFrom && (
+              <p className="m-0 font-grotesk text-2xl font-semibold tracking-[-.02em]">Planes desde <span className="text-(--accent)">{VENDRA.priceFrom}</span></p>
+            )}
           </div>
           <ul className="m-0 grid list-none gap-px self-end overflow-hidden rounded-3xl border border-current/15 bg-current/15 p-0 sm:grid-cols-3 lg:col-span-7">
             {[
@@ -78,6 +81,20 @@ export default function VendraPage() {
           </div>
         </div>
       </Scene>
+
+      {VENDRA.testimonials.length > 0 && (
+        <Scene tone="nube" labelledBy="clientes">
+          <h2 id="clientes" className="h2 max-w-[18ch]">Comercios que ya venden con Vendra.</h2>
+          <ul className="m-0 mt-12 grid list-none gap-px overflow-hidden rounded-3xl border border-current/15 bg-current/15 p-0 md:grid-cols-2">
+            {VENDRA.testimonials.map(t => (
+              <li key={t.name} className="flex flex-col justify-between gap-8 bg-nube p-7">
+                <blockquote className="m-0 font-grotesk text-xl font-medium leading-snug tracking-[-.01em]">“{t.quote}”</blockquote>
+                <p className="m-0 text-sm text-current/70"><b className="font-semibold text-current">{t.name}</b> · {t.business}, {t.city}</p>
+              </li>
+            ))}
+          </ul>
+        </Scene>
+      )}
 
       <Faq items={VENDRA.faqs} tone="blanco" />
 

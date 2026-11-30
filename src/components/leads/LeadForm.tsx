@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { CONTACT_EMAIL } from '@/config';
+import { BOOKING_URL, CONTACT_EMAIL, waLink } from '@/config';
 import { track } from '@/lib/analytics';
 import { readAttribution } from '@/lib/attribution';
 import {
@@ -22,7 +22,7 @@ const EMPTY: Values = {
   businessType: '', pointsOfSale: '', vehicles: '', drivers: '', message: '', consent: false, marketingOptIn: false,
 };
 const PRODUCT_FIELDS = { businessType: '', pointsOfSale: '', vehicles: '', drivers: '' } as const;
-const FIELD_ORDER: (keyof Values)[] = ['firstName', 'lastName', 'company', 'position', 'email', 'phone', 'product', 'businessType', 'pointsOfSale', 'vehicles', 'drivers', 'message', 'consent'];
+const FIELD_ORDER: (keyof Values)[] = ['firstName', 'lastName', 'company', 'position', 'phone', 'email', 'product', 'businessType', 'pointsOfSale', 'vehicles', 'drivers', 'message', 'consent'];
 
 /**
  * Lead capture. Validation runs on blur and on submit with the same rules the API enforces.
@@ -104,8 +104,12 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
       <div role="status" className="flex flex-col gap-4 rounded-[20px] border border-voltaje/30 bg-superficie p-[clamp(22px,4vw,36px)]">
         <span className="font-code text-[11px] tracking-[.1em] text-voltaje">SOLICITUD RECIBIDA</span>
         <p className="m-0 font-grotesk text-2xl font-semibold text-hueso">Gracias, {values.firstName}. Ya tenemos tu solicitud.</p>
-        <p className="m-0 max-w-[52ch] leading-relaxed text-niebla">Una persona de nuestro equipo la revisa y te escribe a <b className="text-hueso">{values.email}</b> para coordinar el siguiente paso.</p>
-        <Link href="/blog" className="w-fit text-sm font-semibold text-(--accent) underline underline-offset-4">Mientras tanto, lee nuestros artículos</Link>
+        <p className="m-0 max-w-[52ch] leading-relaxed text-niebla">Una persona de nuestro equipo te escribe por WhatsApp al <b className="text-hueso">{values.phone}</b> para coordinar el siguiente paso.</p>
+        <div className="flex flex-wrap gap-3">
+          {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener" data-track="click_demo" data-track-label="booking" className="btn btn-primary">Agendar la demo ahora</a>}
+          <a href={waLink(`Hola, soy ${values.firstName} de ${values.company}. Acabo de pedir información sobre ${PRODUCTS.find(p => p.value === values.product)?.label ?? 'sus productos'}.`)}
+            target="_blank" rel="noopener" data-track="click_contact" data-track-label="whatsapp-gracias" className={`btn ${BOOKING_URL ? 'btn-secondary text-hueso' : 'btn-primary'}`}>Escribirnos ya por WhatsApp</a>
+        </div>
       </div>
     );
   }
@@ -140,13 +144,13 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
           <input id={id('position')} data-field="position" className="field h-12 px-4" autoComplete="organization-title" maxLength={80}
             value={values.position} onChange={e => set('position', e.target.value)} onBlur={() => blur('position')} {...aria(id('position'), err('position'))} />
         </Field>
-        <Field id={id('email')} label="Correo corporativo" error={err('email')}>
+        <Field id={id('phone')} label="WhatsApp" error={err('phone')}>
+          <input id={id('phone')} data-field="phone" type="tel" inputMode="tel" className="field h-12 px-4" autoComplete="tel" placeholder="300 123 4567" maxLength={30}
+            value={values.phone} onChange={e => set('phone', e.target.value)} onBlur={() => blur('phone')} {...aria(id('phone'), err('phone'))} />
+        </Field>
+        <Field id={id('email')} label="Correo" optional error={err('email')}>
           <input id={id('email')} data-field="email" type="email" inputMode="email" className="field h-12 px-4" autoComplete="email" maxLength={160}
             value={values.email} onChange={e => set('email', e.target.value)} onBlur={() => blur('email')} {...aria(id('email'), err('email'))} />
-        </Field>
-        <Field id={id('phone')} label="Teléfono o WhatsApp" optional error={err('phone')}>
-          <input id={id('phone')} data-field="phone" type="tel" inputMode="tel" className="field h-12 px-4" autoComplete="tel" maxLength={30}
-            value={values.phone} onChange={e => set('phone', e.target.value)} onBlur={() => blur('phone')} {...aria(id('phone'), err('phone'))} />
         </Field>
       </div>
 

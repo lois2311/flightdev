@@ -3,6 +3,7 @@
 // Do not add roadmap items here.
 
 export type Feature = { title: string; text: string; optional?: boolean };
+export type Testimonial = { quote: string; name: string; business: string; city: string };
 
 export const VENDRA = {
   slug: 'vendra',
@@ -44,8 +45,14 @@ export const VENDRA = {
     { q: '¿Maneja inventario?', a: 'Vendra tiene un módulo de inventario opcional por empresa: existencias por producto y punto, reposición, mermas y movimientos. Lo activamos cuando tu operación lo necesita.' },
     { q: '¿Vendra emite facturación electrónica?', a: 'Sí. Vendra emite la factura electrónica ante la DIAN, con su número y CUFE, en el momento de cobrar. Se contrata por paquetes: desde 200 documentos hasta documentos ilimitados, o un plan según el volumen de tu negocio.' },
     { q: '¿Quién me ayuda a empezar?', a: 'Una persona de nuestro equipo. Configuramos contigo los puntos, los usuarios, los productos y la facturación, y sigues hablando con la misma gente después. Como no atendemos miles de clientes, cada negocio tiene acompañamiento directo.' },
+    { q: '¿Cómo paso mis productos a Vendra?', a: 'En la puesta en marcha cargamos tus productos contigo. Si ya los tienes en una hoja de cálculo o en otro sistema, partimos de ese listado para que no tengas que escribirlos uno por uno.' },
+    { q: '¿Qué necesito de la DIAN para facturar con Vendra?', a: 'Como con cualquier sistema de facturación, tu negocio debe estar habilitado como facturador electrónico ante la DIAN y tener una resolución de numeración vigente. En la puesta en marcha te guiamos en esos pasos y dejamos la resolución configurada en Vendra.' },
     { q: '¿Necesito comprar equipos especiales?', a: 'Vendra corre en el navegador de celulares, tablets y computadores. Para recibos impresos se usa una impresora térmica compatible.' },
   ],
+  // Shown only when filled, and only with real data: the entry price as the team quotes it (e.g. '$89.000 al mes')
+  // and quotes from clients who gave permission. Empty = the section stays hidden.
+  priceFrom: '',
+  testimonials: [] as Testimonial[],
   // How people say it after a recommendation. Used as schema alternateName and in llms.txt.
   aliases: ['Vendra', 'Vendra POS', 'POS Vendra', 'Vendra punto de venta'],
   seo: {

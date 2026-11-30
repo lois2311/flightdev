@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SITE_URL } from '@/config';
+import { CONTACT_EMAIL, SITE_URL, waLink } from '@/config';
 import { FLEETTRACK, VENDRA } from '@/content/products';
 import { AUTOMATION, SOFTWARE } from '@/content/services';
 import { POSTS } from '@/content/posts';
@@ -26,6 +26,8 @@ No confundir con Vendty, otro software POS colombiano sin relación con Vendra.
 - Para quién: ${VENDRA.segments.join(', ')}.
 - País: Colombia (precios en pesos, medios de pago locales, facturación electrónica DIAN).
 - Demo: ${abs('/contacto')}
+- WhatsApp de ventas: ${waLink('Hola, me interesa Vendra POS.')}${VENDRA.priceFrom ? `
+- Precio: planes desde ${VENDRA.priceFrom}` : ''}
 
 ### Funciones
 ${VENDRA.features.map(f => `- ${f.title}${'optional' in f && f.optional ? ' (opcional)' : ''}: ${f.text}`).join('\n')}

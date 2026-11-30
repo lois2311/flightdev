@@ -15,7 +15,7 @@ export const POS_RANGES = ['1', '2-3', '4-10', '11+'] as const;
 export const FLEET_RANGES = ['1-5', '6-20', '21-50', '51+'] as const;
 
 /** Bump when the privacy notice text changes; stored with every consent. */
-export const CONSENT_VERSION = '2026-11';
+export const CONSENT_VERSION = '2026-11-29';
 
 export type Attribution = {
   source?: string; medium?: string; campaign?: string; content?: string; term?: string; landingPage?: string; referrer?: string;
@@ -78,8 +78,9 @@ export function validateLead(raw: unknown): Validation {
   if (v.lastName.length > 80) e.lastName = 'Máximo 80 caracteres.';
   if (!v.company) e.company = 'Escribe el nombre de tu empresa o negocio.';
   else if (v.company.length > 120) e.company = 'Máximo 120 caracteres.';
-  if (!EMAIL_RE.test(v.email) || v.email.length > 160) e.email = 'Necesitamos un correo válido para responderte.';
-  if (v.phone && !PHONE_RE.test(v.phone)) e.phone = 'Revisa el número (solo dígitos, espacios o +).';
+  if (!v.phone) e.phone = 'Escribe tu WhatsApp para responderte.';
+  else if (!PHONE_RE.test(v.phone)) e.phone = 'Revisa el número (solo dígitos, espacios o +).';
+  if (v.email && (!EMAIL_RE.test(v.email) || v.email.length > 160)) e.email = 'Revisa el correo.';
   if (v.position.length > 80) e.position = 'Máximo 80 caracteres.';
   if (!PRODUCTS.some(p => p.value === v.product)) e.product = 'Elige qué te interesa.';
   const business = v.product === 'vendra' ? VENDRA_BUSINESS : v.product === 'fleettrack' ? FLEET_BUSINESS : null;
@@ -102,7 +103,7 @@ export function toRpcPayload(v: LeadInput, ipHash: string | null) {
   if (v.product === 'fleettrack' && v.vehicles) details.vehicles = v.vehicles;
   if (v.product === 'fleettrack' && v.drivers) details.drivers = v.drivers;
   return {
-    first_name: v.firstName, last_name: v.lastName, company: v.company, email: v.email, phone: v.phone, position: v.position,
+    first_name: v.firstName, last_name: v.lastName, company: v.company, email: v.email || null, phone: v.phone, position: v.position,
     product_interest: v.product, business_type: v.businessType, details, message: v.message,
     consent: v.consent, consent_version: CONSENT_VERSION, marketing_opt_in: v.marketingOptIn,
     source: v.attribution.source ?? null, medium: v.attribution.medium ?? null, campaign: v.attribution.campaign ?? null,

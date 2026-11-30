@@ -28,6 +28,15 @@ Objetivo: cuando alguien a quien le recomendaron Vendra la busque en Google o le
 | `lead_created` enviado a Web Analytics **desde el servidor**, solo para leads reales (no spam ni duplicados), con `product`, `medium` y página de llegada | `src/lib/leads/intake.ts` |
 | Custom Metrics: `leads.created` (por producto y canal), `leads.requests` y `leads.duration_ms` (por resultado) | `src/lib/leads/intake.ts`, `src/app/api/leads/route.ts` |
 
+## 2b. Cierre de ventas (implementado)
+
+- Botón flotante de WhatsApp (573155508627 hasta tener la línea corporativa: `NEXT_PUBLIC_WHATSAPP_NUMBER`), con mensaje según la página. Se oculta en el hero y sobre el formulario. Cada clic cuenta como `click_contact` / Meta `Contact`.
+- Formulario: WhatsApp obligatorio, correo opcional. Migración `supabase/migrations/0002_phone_first_leads.sql` (deduplica por celular cuando no hay correo).
+- Aviso inmediato de cada lead nuevo por correo (Resend) a `LEADS_NOTIFY_TO`, con enlace para responder por WhatsApp en un toque.
+- Confirmación con botón de WhatsApp y, si existe `NEXT_PUBLIC_BOOKING_URL`, botón para agendar la demo.
+- FAQs de objeciones: cómo pasar los productos y qué se necesita de la DIAN.
+- Precio de entrada (`VENDRA.priceFrom`) y testimonios (`VENDRA.testimonials`) en `src/content/products.ts`: se muestran solo cuando se llenan con datos reales.
+
 ## 3. Activación (esta semana, sin código)
 
 1. **Vercel (plan Pro):**
