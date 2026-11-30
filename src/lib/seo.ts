@@ -2,19 +2,20 @@ import type { Metadata } from 'next';
 import { CONTACT_EMAIL, LOCALE, SITE_NAME, SITE_URL } from '@/config';
 
 export const abs = (path: string) => SITE_URL + (path === '/' ? '' : path);
-const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'FlightDev | Plataformas SaaS y software empresarial en Colombia' };
+const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'FlightDev | Vendra POS y software para empresas en Colombia' };
 
 /** Per-page metadata: unique title, description, canonical, Open Graph and Twitter card. */
-export function pageMetadata({ title, description, path, type = 'website', absoluteTitle = false }: {
-  title: string; description: string; path: string; type?: 'website' | 'article'; absoluteTitle?: boolean;
+export function pageMetadata({ title, description, path, type = 'website', absoluteTitle = false, image }: {
+  title: string; description: string; path: string; type?: 'website' | 'article'; absoluteTitle?: boolean; image?: { url: string; alt: string };
 }): Metadata {
+  const og = image ? { ...OG_IMAGE, ...image } : OG_IMAGE;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     // A page-level openGraph object replaces the root one, so the shared social card is re-attached here.
-    openGraph: { title, description, url: path, type, siteName: SITE_NAME, locale: LOCALE, images: [OG_IMAGE] },
-    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
+    openGraph: { title, description, url: path, type, siteName: SITE_NAME, locale: LOCALE, images: [og] },
+    twitter: { card: 'summary_large_image', title, description, images: [og.url] },
   };
 }
 

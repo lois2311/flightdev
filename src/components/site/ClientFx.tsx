@@ -1,16 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { useTerrainDraw } from '@/lib/fx';
 import { captureAttribution } from '@/lib/attribution';
 import { track, type AnalyticsEvent } from '@/lib/analytics';
 
-/** Site-wide client behaviour: terrain draw-in, first-touch attribution, and [data-track] click events. */
+/** Site-wide client behaviour: first-touch attribution and [data-track] click events. */
 export default function ClientFx() {
-  const path = usePathname();
-  useTerrainDraw(path);
-
   useEffect(() => {
     captureAttribution();
     const onClick = (e: MouseEvent) => {

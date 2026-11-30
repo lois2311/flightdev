@@ -102,10 +102,10 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
   if (status.kind === 'sent') {
     return (
       <div role="status" className="flex flex-col gap-4 rounded-[20px] border border-voltaje/30 bg-superficie p-[clamp(22px,4vw,36px)]">
-        <span className="font-mono text-[11px] tracking-[.1em] text-voltaje">SOLICITUD RECIBIDA</span>
-        <p className="m-0 font-display text-2xl font-semibold text-hueso">Gracias, {values.firstName}. Ya tenemos tu solicitud.</p>
+        <span className="font-code text-[11px] tracking-[.1em] text-voltaje">SOLICITUD RECIBIDA</span>
+        <p className="m-0 font-grotesk text-2xl font-semibold text-hueso">Gracias, {values.firstName}. Ya tenemos tu solicitud.</p>
         <p className="m-0 max-w-[52ch] leading-relaxed text-niebla">Una persona de nuestro equipo la revisa y te escribe a <b className="text-hueso">{values.email}</b> para coordinar el siguiente paso.</p>
-        <Link href="/blog" className="w-fit text-sm font-semibold text-cielo-claro underline underline-offset-4">Mientras tanto, lee nuestros artículos</Link>
+        <Link href="/blog" className="w-fit text-sm font-semibold text-(--accent) underline underline-offset-4">Mientras tanto, lee nuestros artículos</Link>
       </div>
     );
   }
@@ -116,7 +116,7 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
 
   return (
     <form ref={formRef} onSubmit={submit} onFocus={start} noValidate aria-busy={status.kind === 'submitting'}
-      className="relative flex flex-col gap-6 rounded-[20px] border border-borde border-t-cielo-claro/35 bg-superficie p-[clamp(20px,4vw,36px)] shadow-[inset_0_1px_0_rgba(125,184,255,.15),0_40px_80px_-40px_rgba(0,0,0,.7)]">
+      className="relative flex flex-col gap-6 rounded-3xl border border-white/10 bg-superficie p-[clamp(20px,4vw,40px)]">
       {title}
       {/* Honeypot: invisible to people and assistive tech; bots fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -156,7 +156,7 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
           {PRODUCTS.map((p, i) => {
             const on = values.product === p.value;
             return (
-              <label key={p.value} className={`flex min-h-11 cursor-pointer items-center rounded-[3px] border px-4 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-cielo ${on ? 'border-cielo bg-cielo/15 text-hueso' : 'border-borde text-niebla hover:border-cielo/50'}`}>
+              <label key={p.value} className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-4 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-cielo ${on ? 'border-cielo bg-cielo/15 text-hueso' : 'border-borde text-niebla hover:border-cielo/50'}`}>
                 <input type="radio" name={id('product')} value={p.value} checked={on} data-field={i === 0 ? 'product' : undefined}
                   onChange={() => pickProduct(p.value)} onBlur={() => blur('product')} className="sr-only" />
                 {p.label}
@@ -205,7 +205,7 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
           <input type="checkbox" data-field="consent" checked={values.consent} onChange={e => set('consent', e.target.checked)} onBlur={() => blur('consent')}
             className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#B4E854]" {...aria(id('consent'), err('consent'))} />
           <span>Autorizo a FlightDev a tratar mis datos personales para responder esta solicitud, según la{' '}
-            <Link href="/politica-de-privacidad" className="text-cielo-claro underline underline-offset-2">Política de tratamiento de datos</Link>.</span>
+            <Link href="/politica-de-privacidad" className="text-(--accent) underline underline-offset-2">Política de tratamiento de datos</Link>.</span>
         </label>
         {err('consent') && <p id={`${id('consent')}-err`} className="field-error -mt-1 pl-8">{err('consent')}</p>}
         <label className="flex cursor-pointer items-start gap-3">
@@ -215,16 +215,16 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
       </div>
 
       {status.kind === 'failed' && (
-        <div role="alert" className="flex flex-col gap-2 rounded-[3px] border border-error/40 bg-error/10 px-4 py-3 text-sm text-hueso">
+        <div role="alert" className="flex flex-col gap-2 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-hueso">
           <span>{status.message}</span>
-          {status.mailto && <a href={mailto} className="w-fit font-semibold text-cielo-claro underline underline-offset-2">Escribir a {CONTACT_EMAIL}</a>}
+          {status.mailto && <a href={mailto} className="w-fit font-semibold text-(--accent) underline underline-offset-2">Escribir a {CONTACT_EMAIL}</a>}
         </div>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <span className="text-xs text-muted">Respondemos en horario hábil de Colombia.</span>
         <button type="submit" disabled={status.kind === 'submitting'}
-          className="btn cursor-pointer border-none bg-voltaje text-noche hover:bg-voltaje-hover disabled:cursor-wait disabled:opacity-70">
+          className="btn btn-primary cursor-pointer border-none disabled:cursor-wait disabled:opacity-70">
           {status.kind === 'submitting' ? 'Enviando…' : 'Enviar solicitud'}
         </button>
       </div>
@@ -239,7 +239,7 @@ function Field({ id, label, optional, error, hint, children }: { id: string; lab
     <div className="flex min-w-0 flex-col gap-2">
       <label htmlFor={id} className="field-label flex justify-between gap-3">
         <span>{label}{optional && <span className="font-normal text-muted"> (opcional)</span>}</span>
-        {hint && <span className="tnum font-mono text-[11px] text-muted">{hint}</span>}
+        {hint && <span className="tabular-nums font-code text-[11px] text-muted">{hint}</span>}
       </label>
       {children}
       {error && <p id={`${id}-err`} className="field-error">{error}</p>}

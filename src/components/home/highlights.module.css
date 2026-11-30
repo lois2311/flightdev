@@ -1,0 +1,33 @@
+/* Default: the static list (no JS, reduced motion). `.live` swaps it for the pinned reel stage. */
+.stage { display: none; }
+.live .stage { display: grid; }
+.live .list {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.pill {
+  --h: clamp(150px, 24vw, 320px);
+  position: relative;
+  height: var(--h);
+  width: calc(var(--h) * 2);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgb(10 20 40 / .45);
+}
+/* The window stays put while the reel moves, so its fade always dims the neighbours above and below. */
+.window {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(transparent 4%, #000 30%, #000 70%, transparent 96%);
+  mask-image: linear-gradient(transparent 4%, #000 30%, #000 70%, transparent 96%);
+}
+.reel { position: absolute; inset-inline: 0; top: 50%; }
+.row {
+  height: calc(var(--h) * .5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--h) * .52); line-height: 1;
+}
+
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }

@@ -1,4 +1,5 @@
 import PageHero from '@/components/site/PageHero';
+import { BrandPage } from '@/components/site/Scene';
 import AgCleanOpsSection from '@/components/AgCleanOpsSection';
 import CtaBand from '@/components/site/CtaBand';
 import { pageMetadata } from '@/lib/seo';
@@ -12,7 +13,7 @@ export const metadata = pageMetadata({
 // Only verifiable cases are published. New cases are added here when the client authorizes them.
 export default function CasesPage() {
   return (
-    <>
+    <BrandPage label="Casos de éxito">
       <PageHero
         crumbs={[{ name: 'Casos de éxito', path: '/casos-de-exito' }]}
         title={<>Proyectos reales, en producción.</>}
@@ -20,6 +21,6 @@ export default function CasesPage() {
       />
       <AgCleanOpsSection />
       <CtaBand title="¿Quieres que tu proyecto sea el siguiente caso?" text="Cuéntanos qué necesitas construir y lo revisamos contigo." />
-    </>
+    </BrandPage>
   );
 }

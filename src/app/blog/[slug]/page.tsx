@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/site/Breadcrumbs';
 import JsonLd from '@/components/site/JsonLd';
 import CtaBand from '@/components/site/CtaBand';
+import Scene, { BrandPage } from '@/components/site/Scene';
 import PostList, { formatDate } from '@/components/blog/PostList';
 import { CATEGORIES, POSTS, postBySlug, type Block } from '@/content/posts';
 import { articleLd, pageMetadata } from '@/lib/seo';
@@ -29,30 +30,28 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const more = POSTS.filter(p => p.slug !== post.slug).slice(0, 2);
 
   return (
-    <>
+    <BrandPage label="Blog">
       <JsonLd data={articleLd({ title: post.title, description: post.description, path, published: post.published })} />
-      <article className="gutter bg-noche pb-20 pt-36 sm:pt-40">
-        <div className="mx-auto flex max-w-[760px] flex-col gap-8">
+      <Scene tone="nube" pad="pb-24 pt-32 lg:pt-44">
+        <article className="mx-auto flex max-w-[760px] flex-col gap-8">
           <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: post.title, path }]} />
-          <header className="flex flex-col gap-5 border-b border-borde pb-8">
-            <span className="font-mono text-[11px] tracking-[.12em] text-cielo-claro">{CATEGORIES[post.category].toUpperCase()}</span>
-            <h1 className="m-0 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.08] tracking-[-.02em] text-hueso [text-wrap:balance]">{post.title}</h1>
-            <p className="m-0 text-lg leading-[1.6] text-niebla">{post.description}</p>
-            <span className="tnum font-mono text-xs text-muted">FlightDev · <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.minutes} min de lectura</span>
+          <header className="flex flex-col gap-5 border-b border-current/15 pb-8">
+            <span className="eyebrow">{CATEGORIES[post.category]}</span>
+            <h1 className="m-0 font-grotesk text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">{post.title}</h1>
+            <p className="m-0 text-xl leading-snug text-current/75">{post.description}</p>
+            <span className="font-code text-xs tabular-nums text-current/60">FlightDev · <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.minutes} min de lectura</span>
           </header>
           <div className="prose-fd">{post.body.map(render)}</div>
-          <Link href={post.related.href} className="w-fit rounded-[3px] border border-cielo/40 px-5 py-3 font-semibold text-cielo-claro hover:border-cielo">{post.related.label}</Link>
-        </div>
-      </article>
+          <Link href={post.related.href} className="btn btn-secondary w-fit">{post.related.label}</Link>
+        </article>
+      </Scene>
       {more.length > 0 && (
-        <section aria-labelledby="mas" className="gutter border-t border-borde bg-noche py-20">
-          <div className="mx-auto flex max-w-[1280px] flex-col gap-8">
-            <h2 id="mas" className="m-0 font-display text-2xl font-semibold text-hueso">Sigue leyendo</h2>
-            <PostList posts={more} />
-          </div>
-        </section>
+        <Scene tone="blanco" labelledBy="mas">
+          <h2 id="mas" className="h2">Sigue leyendo.</h2>
+          <div className="mt-12"><PostList posts={more} /></div>
+        </Scene>
       )}
       <CtaBand title="¿Quieres aplicarlo en tu empresa?" text="Cuéntanos tu caso y te respondemos con una recomendación concreta." />
-    </>
+    </BrandPage>
   );
 }

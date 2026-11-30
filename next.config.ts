@@ -11,6 +11,14 @@ const config: NextConfig = {
   poweredByHeader: false,
   // The project pins TypeScript 7 (native compiler, no JS API). `npm run build` runs `tsc --noEmit` first, so Next skips its own check.
   typescript: { ignoreBuildErrors: true },
+  // Pages retired in direction v4 (phase 3): their content lives in /productos and /blog.
+  async redirects() {
+    return [
+      { source: '/soluciones', destination: '/productos', permanent: true },
+      { source: '/recursos', destination: '/blog', permanent: true },
+      { source: '/v4', destination: '/', permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

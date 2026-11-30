@@ -33,10 +33,10 @@ describe('site map and pages', () => {
     }
   });
 
-  it('has exactly one h1 per page source (directly or through PageHero/LegalPage)', () => {
+  it('has exactly one h1 per page source (directly or through Hero/PageHero/LegalPage/ServicePage)', () => {
     for (const p of staticPages) {
       const src = readFileSync(p.file, 'utf8');
-      const h1s = (src.match(/<h1[\s>]/g) ?? []).length + (src.match(/<(PageHero|LegalPage|HeroSection|ServicePage)[\s/>]/g) ?? []).length;
+      const h1s = (src.match(/<h1[\s>]/g) ?? []).length + (src.match(/<(PageHero|LegalPage|Hero|ServicePage)[\s/>]/g) ?? []).length;
       expect(h1s, p.route).toBe(1);
     }
   });

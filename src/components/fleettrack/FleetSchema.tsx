@@ -16,8 +16,8 @@ export default function FleetSchema() {
             <div className="flex items-center gap-3">
               <Icon aria-hidden="true" size={22} strokeWidth={1.7} className="shrink-0 text-cielo-claro" />
               <div className="flex flex-col">
-                <span className="font-display text-lg font-semibold text-hueso">{who}</span>
-                <span className="font-mono text-[11px] tracking-[.08em] text-muted">{where.toUpperCase()}</span>
+                <span className="font-grotesk text-lg font-semibold text-hueso">{who}</span>
+                <span className="font-code text-[11px] tracking-[.08em] text-muted">{where.toUpperCase()}</span>
               </div>
             </div>
             <ul className="m-0 flex list-none flex-col gap-2 border-t border-borde p-0 pt-4 text-[15px] text-niebla">
@@ -26,7 +26,7 @@ export default function FleetSchema() {
           </div>
         ))}
       </div>
-      <figcaption className="font-mono text-xs text-muted">Esquema conceptual de los usuarios de FleetTrack Pro. No es una captura de la interfaz.</figcaption>
+      <figcaption className="font-code text-xs text-muted">Esquema conceptual de los usuarios de FleetTrack Pro. No es una captura de la interfaz.</figcaption>
     </figure>
   );
 }

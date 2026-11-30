@@ -3,20 +3,20 @@ import { CATEGORIES, type Post } from '@/content/posts';
 
 export const formatDate = (iso: string) => new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
-/** Editorial list (not cards): category, title, summary, date and reading time. */
+/** Editorial list (not cards): category, title, summary, date and reading time. Inherits the scene's colours. */
 export default function PostList({ posts, headingLevel = 'h3' }: { posts: Post[]; headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel;
   return (
-    <ul className="m-0 list-none border-t border-borde p-0">
+    <ul className="m-0 list-none border-t border-current/15 p-0">
       {posts.map(p => (
-        <li key={p.slug} className="border-b border-borde">
-          <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-8 md:grid-cols-[200px_minmax(0,1fr)_140px] md:gap-10">
-            <span className="font-mono text-[11px] tracking-[.1em] text-cielo-claro">{CATEGORIES[p.category].toUpperCase()}</span>
-            <div className="flex flex-col gap-2">
-              <H className="m-0 font-display text-[clamp(1.2rem,2vw,1.5rem)] font-semibold leading-[1.25] text-hueso group-hover:text-cielo-claro">{p.title}</H>
-              <p className="m-0 max-w-[70ch] leading-[1.6] text-muted">{p.description}</p>
+        <li key={p.slug} className="border-b border-current/15">
+          <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-9 md:grid-cols-12 md:gap-10">
+            <span className="font-code text-[11px] uppercase tracking-[.12em] text-(--accent) md:col-span-3">{CATEGORIES[p.category]}</span>
+            <div className="flex flex-col gap-2 md:col-span-7">
+              <H className="m-0 font-grotesk text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-.02em] group-hover:text-(--accent)">{p.title}</H>
+              <p className="m-0 max-w-[70ch] leading-snug text-current/70">{p.description}</p>
             </div>
-            <span className="tnum font-mono text-xs text-muted md:text-right"><time dateTime={p.published}>{formatDate(p.published)}</time> · {p.minutes} min</span>
+            <span className="font-code text-xs tabular-nums text-current/60 md:col-span-2 md:text-right"><time dateTime={p.published}>{formatDate(p.published)}</time> · {p.minutes} min</span>
           </Link>
         </li>
       ))}

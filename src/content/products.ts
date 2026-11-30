@@ -26,20 +26,31 @@ export const VENDRA = {
     { title: 'Varios puntos de venta', text: 'Una empresa, varios puntos, con precios diferenciales por punto.' },
     { title: 'Cada rol ve lo suyo', text: 'Vendedor, cajero con PIN, administrador de punto y administrador de empresa.' },
     { title: 'Sigue vendiendo sin internet', text: 'Aplicación web instalable: si se cae la red, las ventas se guardan en cola y se envían al volver.' },
+    { title: 'Factura electrónica', text: 'La caja emite la factura electrónica ante la DIAN, con su número y CUFE, al cobrar. Paquetes desde 200 documentos hasta ilimitados, o un plan según tu volumen.' },
+    { title: 'Acompañamiento personal', text: 'Una persona del equipo te acompaña en la puesta en marcha y después. No eres un ticket más en una empresa con miles de clientes.' },
     { title: 'Impresión térmica y PDF', text: 'Recibos en impresora térmica o en PDF para enviar al cliente.' },
     { title: 'Inventario por punto', text: 'Existencias por producto y punto, reposición, mermas y movimientos. Se activa por empresa.', optional: true },
   ] satisfies Feature[],
+  // Numbers shown on the home. The first is a business figure given by the team (nov 2026); the rest are product facts.
+  highlights: [
+    { value: '+5.000', text: 'facturas electrónicas emitidas con Vendra en un solo mes.' },
+    { value: '4', text: 'dígitos tiene el código que el cliente lleva a la caja. La cajera lo digita y cobra.' },
+    { value: '3', text: 'billeteras locales además del efectivo: Nequi, Daviplata y Bancolombia.' },
+    { value: '0', text: 'veces tocas el mouse para cobrar. La caja funciona con atajos de teclado.' },
+    { value: '1', text: 'solo sistema para tus puntos de venta, roles y cierre de caja.' },
+  ],
   faqs: [
     { q: '¿Vendra funciona si se cae el internet?', a: 'Sí. Vendra es una aplicación web instalable: cuando la conexión falla, las ventas quedan en cola en el equipo y se envían automáticamente cuando vuelve la red. El estado de sincronización está siempre visible.' },
     { q: '¿Sirve para un negocio con un solo punto de venta?', a: 'Sí. Funciona con un punto y crece a varios puntos de la misma empresa, cada uno con sus precios, usuarios y cierres de caja.' },
     { q: '¿Qué medios de pago puedo registrar?', a: 'Efectivo y transferencias como Nequi, Daviplata y Bancolombia. Los descuentos se aplican al momento de cobrar.' },
     { q: '¿Maneja inventario?', a: 'Vendra tiene un módulo de inventario opcional por empresa: existencias por producto y punto, reposición, mermas y movimientos. Lo activamos cuando tu operación lo necesita.' },
-    { q: '¿Vendra emite facturación electrónica?', a: 'La facturación electrónica no está incluida hoy en Vendra. Si tu negocio la necesita, cuéntanoslo en el formulario y te explicamos las opciones disponibles.' },
+    { q: '¿Vendra emite facturación electrónica?', a: 'Sí. Vendra emite la factura electrónica ante la DIAN, con su número y CUFE, en el momento de cobrar. Se contrata por paquetes: desde 200 documentos hasta documentos ilimitados, o un plan según el volumen de tu negocio.' },
+    { q: '¿Quién me ayuda a empezar?', a: 'Una persona de nuestro equipo. Configuramos contigo los puntos, los usuarios, los productos y la facturación, y sigues hablando con la misma gente después. Como no atendemos miles de clientes, cada negocio tiene acompañamiento directo.' },
     { q: '¿Necesito comprar equipos especiales?', a: 'Vendra corre en el navegador de celulares, tablets y computadores. Para recibos impresos se usa una impresora térmica compatible.' },
   ],
   seo: {
     title: 'Vendra POS: software POS para comercios en Colombia',
-    description: 'Sistema POS para comercios en Colombia: el vendedor arma el pedido y la caja cobra con un código. Varios puntos de venta, cierre de caja, Nequi y Daviplata, modo sin conexión.',
+    description: 'Sistema POS para comercios en Colombia: el vendedor arma el pedido y la caja cobra con un código. Facturación electrónica DIAN, varios puntos, cierre de caja, Nequi y Daviplata.',
   },
 } as const;
 

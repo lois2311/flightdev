@@ -140,7 +140,7 @@ export default function AgCleanOpsDemo() {
           href="https://www.cleaningserviceag.com/book"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex max-w-[420px] flex-1 items-center justify-center gap-2 rounded-lg border border-borde bg-surf-400/90 px-3.5 py-1.5 font-mono text-xs text-niebla transition-colors hover:border-cielo/50 hover:text-white"
+          className="group flex max-w-[420px] flex-1 items-center justify-center gap-2 rounded-lg border border-borde bg-surf-400/90 px-3.5 py-1.5 font-code text-xs text-niebla transition-colors hover:border-cielo/50 hover:text-white"
         >
           <Lock size={12} className="text-voltaje" />
           <span className="truncate">
@@ -150,7 +150,7 @@ export default function AgCleanOpsDemo() {
         </a>
 
         {/* Environment Badge */}
-        <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
+        <div className="flex items-center gap-2 font-code text-[11px] text-muted">
           <span className="size-2 rounded-full bg-voltaje" />
           <span className="hidden sm:inline">PRODUCCIÓN · EE. UU.</span>
         </div>
@@ -164,10 +164,10 @@ export default function AgCleanOpsDemo() {
           <div className="flex items-center justify-between border-b border-borde pb-4">
             <div className="flex items-center gap-2.5">
               <span className="grid size-9 place-items-center rounded-xl bg-cielo/15 text-cielo-claro border border-cielo/30">
-                <span className="font-display text-sm font-bold">AG</span>
+                <span className="font-grotesk text-sm font-bold">AG</span>
               </span>
               <div>
-                <span className="block font-display text-base font-bold text-hueso">AG Cleaning Service</span>
+                <span className="block font-grotesk text-base font-bold text-hueso">AG Cleaning Service</span>
                 <span className="block text-xs text-muted flex items-center gap-1.5">
                   <MapPin size={11} className="text-cielo" /> Maryland, Virginia & Washington D.C.
                 </span>
@@ -175,7 +175,7 @@ export default function AgCleanOpsDemo() {
             </div>
 
             {/* Language toggle demo */}
-            <div className="flex items-center rounded-lg border border-borde bg-superficie p-0.5 text-xs font-mono">
+            <div className="flex items-center rounded-lg border border-borde bg-superficie p-0.5 text-xs font-code">
               <button
                 type="button"
                 onClick={() => setLang('es')}
@@ -199,7 +199,7 @@ export default function AgCleanOpsDemo() {
 
           {/* Step 1: Select Service Type */}
           <div className="flex flex-col gap-2.5">
-            <div className="flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center justify-between text-xs font-code">
               <span className="tracking-[.08em] text-cielo-claro">01 · TIPO DE SERVICIO</span>
               <span className="text-muted">Tiempo estimado: {activeService.time}</span>
             </div>
@@ -221,7 +221,7 @@ export default function AgCleanOpsDemo() {
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-display text-sm font-semibold text-hueso">{s.name}</span>
+                      <span className="font-grotesk text-sm font-semibold text-hueso">{s.name}</span>
                       {active ? (
                         <CheckCircle2 size={14} className="text-cielo" />
                       ) : (
@@ -239,7 +239,7 @@ export default function AgCleanOpsDemo() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Bedrooms selector */}
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-mono tracking-[.08em] text-cielo-claro">02 · HABITACIONES</span>
+              <span className="text-xs font-code tracking-[.08em] text-cielo-claro">02 · HABITACIONES</span>
               <div className="flex items-center gap-1.5 rounded-xl border border-borde bg-superficie p-1.5">
                 {[1, 2, 3, 4, 5].map((n) => {
                   const active = bedrooms === n;
@@ -251,7 +251,7 @@ export default function AgCleanOpsDemo() {
                         setBedrooms(n);
                         setIsBooked(false);
                       }}
-                      className={`flex-1 rounded-lg py-1.5 font-mono text-xs font-semibold transition-all ${
+                      className={`flex-1 rounded-lg py-1.5 font-code text-xs font-semibold transition-all ${
                         active
                           ? 'bg-cielo text-white shadow-sm'
                           : 'text-niebla hover:bg-surf-200 hover:text-white'
@@ -266,7 +266,7 @@ export default function AgCleanOpsDemo() {
 
             {/* Frequency selector */}
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-mono tracking-[.08em] text-cielo-claro">03 · FRECUENCIA</span>
+              <span className="text-xs font-code tracking-[.08em] text-cielo-claro">03 · FRECUENCIA</span>
               <div className="flex items-center gap-1 rounded-xl border border-borde bg-superficie p-1">
                 {FREQUENCIES.map((f) => {
                   const active = freq === f.id;
@@ -294,7 +294,7 @@ export default function AgCleanOpsDemo() {
 
           {/* Step 3: Slots */}
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-mono tracking-[.08em] text-cielo-claro">04 · HORARIO DISPONIBLE</span>
+            <span className="text-xs font-code tracking-[.08em] text-cielo-claro">04 · HORARIO DISPONIBLE</span>
             <div className="grid grid-cols-3 gap-2">
               {SLOTS.map((sl) => {
                 const active = selectedSlot === sl;
@@ -306,7 +306,7 @@ export default function AgCleanOpsDemo() {
                       setSelectedSlot(sl);
                       setIsBooked(false);
                     }}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 font-mono text-xs transition-all ${
+                    className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 font-code text-xs transition-all ${
                       active
                         ? 'border-cielo bg-cielo/15 text-cielo-claro font-semibold shadow-[0_0_12px_rgba(47,140,255,.2)]'
                         : 'border-borde bg-superficie/50 text-muted hover:border-cielo/30 hover:text-hueso'
@@ -332,15 +332,15 @@ export default function AgCleanOpsDemo() {
                 borderColor: isBooked ? 'rgba(180,232,84,.5)' : undefined,
               }}
             >
-              <span className="font-mono text-[11px] tracking-[.08em] text-muted">PRECIO ESTIMADO EN TIEMPO REAL</span>
+              <span className="font-code text-[11px] tracking-[.08em] text-muted">PRECIO ESTIMADO EN TIEMPO REAL</span>
               <div className="mt-1 flex items-baseline justify-center gap-1">
-                <span className="font-mono text-lg text-voltaje">$</span>
-                <span className="tnum font-display text-4xl font-extrabold tracking-tight text-voltaje">
+                <span className="font-code text-lg text-voltaje">$</span>
+                <span className="tabular-nums font-grotesk text-4xl font-extrabold tracking-tight text-voltaje">
                   {displayPrice}
                 </span>
-                <span className="font-mono text-xs text-muted">USD</span>
+                <span className="font-code text-xs text-muted">USD</span>
               </div>
-              <span className="mt-1.5 inline-block rounded-full bg-voltaje/10 px-2.5 py-0.5 font-mono text-[10px] text-voltaje">
+              <span className="mt-1.5 inline-block rounded-full bg-voltaje/10 px-2.5 py-0.5 font-code text-[10px] text-voltaje">
                 {activeFreq.discount > 0 ? `Descuento ${Math.round(activeFreq.discount * 100)}% aplicado` : 'Tarifa estándar'}
               </span>
             </div>
@@ -351,19 +351,19 @@ export default function AgCleanOpsDemo() {
                 <span className="flex items-center gap-1.5">
                   <Calendar size={13} className="text-cielo" /> Fecha & Horario
                 </span>
-                <span className="font-mono font-medium text-hueso">Jueves · {selectedSlot}</span>
+                <span className="font-code font-medium text-hueso">Jueves · {selectedSlot}</span>
               </div>
               <div className="flex items-center justify-between border-b border-borde/70 py-1.5 text-muted">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck size={13} className="text-cielo" /> Cobertura & Seguro
                 </span>
-                <span className="font-mono font-medium text-voltaje">Garantía 100%</span>
+                <span className="font-code font-medium text-voltaje">Garantía 100%</span>
               </div>
               <div className="flex items-center justify-between border-b border-borde/70 py-1.5 text-muted">
                 <span className="flex items-center gap-1.5">
                   <CreditCard size={13} className="text-cielo" /> Pasarela
                 </span>
-                <span className="font-mono font-medium text-hueso">Stripe Elements (SSL)</span>
+                <span className="font-code font-medium text-hueso">Stripe Elements (SSL)</span>
               </div>
             </div>
           </div>
@@ -374,24 +374,24 @@ export default function AgCleanOpsDemo() {
               <button
                 type="button"
                 onClick={() => setIsBooked(true)}
-                className="group relative flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-cielo font-display text-sm font-semibold text-white transition-colors hover:bg-cielo-claro hover:text-noche"
+                className="group relative flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-cielo font-grotesk text-sm font-semibold text-white transition-colors hover:bg-cielo-claro hover:text-noche"
               >
                 <span>Confirmar & Agendar</span>
                 <CreditCard size={16} className="transition-transform group-hover:translate-x-0.5" />
               </button>
             ) : (
               <div className="flex flex-col gap-2 rounded-xl border border-voltaje/40 bg-voltaje/10 p-3.5 text-center">
-                <div className="flex items-center justify-center gap-1.5 font-display text-sm font-bold text-voltaje">
+                <div className="flex items-center justify-center gap-1.5 font-grotesk text-sm font-bold text-voltaje">
                   <CheckCircle2 size={16} />
                   <span>¡Reserva Confirmada!</span>
                 </div>
-                <span className="font-mono text-[11px] text-niebla">
+                <span className="font-code text-[11px] text-niebla">
                   Stripe Payment ID: ch_3P92k... · Confirmación enviada
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsBooked(false)}
-                  className="mt-1 font-mono text-[10px] text-muted underline hover:text-white"
+                  className="mt-1 font-code text-[10px] text-muted underline hover:text-white"
                 >
                   Reiniciar simulador
                 </button>

@@ -1,0 +1,32 @@
+/* Static (default, mobile, reduced motion, no JS): one row per step, word + text left, screen right. */
+.step {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3.5rem;
+  border-top: 1px solid rgb(255 255 255 / .08);
+}
+@media (min-width: 1024px) {
+  .step { grid-template-columns: 5fr 7fr; align-items: center; }
+  .step > [data-word], .step > [data-desc] { grid-column: 1; }
+  .step > [data-panel] { grid-column: 2; grid-row: 1 / span 2; justify-self: center; }
+}
+
+/* Pinned (desktop + motion, class set by SaleJourney): the four rows collapse into one stage.
+   Words stack in the left column, texts and screens overlap in one cell each and GSAP crossfades them. */
+.pinned { height: 100svh; display: flex; flex-direction: column; }
+.pinned .list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: repeat(4, auto) auto;
+  align-content: center;
+  column-gap: 2rem;
+}
+.pinned .step { display: contents; }
+.pinned .step > [data-word] { grid-column: 1; }
+.pinned .step:nth-child(1) > [data-word] { grid-row: 1; }
+.pinned .step:nth-child(2) > [data-word] { grid-row: 2; }
+.pinned .step:nth-child(3) > [data-word] { grid-row: 3; }
+.pinned .step:nth-child(4) > [data-word] { grid-row: 4; }
+.pinned .step > [data-desc] { grid-column: 1; grid-row: 5; margin-top: 1.75rem; }
+.pinned .step > [data-panel] { grid-column: 2; grid-row: 1 / -1; place-self: center; }
