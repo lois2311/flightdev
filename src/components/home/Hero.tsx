@@ -69,6 +69,8 @@ export default function Hero() {
             {/* The logo never sits on Voltaje (its lime facet would vanish): it rides on a Noche plate. Vendra context: no "by flightdev". */}
             <span className="inline-flex rounded-xl bg-noche px-4 py-3"><VendraLogo variant="pos" theme="dark" size={30} /></span>
             <h1 id="v4-hero-t" className="mt-6 font-grotesk text-[clamp(3.1rem,12.4vw,10.5rem)] font-semibold leading-[.9] tracking-[-.045em] lg:text-[min(8.4vw,7.6rem)]">
+              {/* The logo above says "Vendra" visually; this gives the H1 the brand name for search and screen readers. */}
+              <span className="sr-only">Vendra POS: </span>
               <span className="lg:block lg:whitespace-nowrap">Vende en el piso. </span>
               <span className="lg:block lg:whitespace-nowrap">Cobra en la caja.</span>
             </h1>

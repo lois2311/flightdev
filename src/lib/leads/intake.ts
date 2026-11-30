@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { metric } from '@vercel/functions';
+import { track } from '@vercel/analytics/server';
 import { toRpcPayload, validateLead } from './schema';
 
 export type IntakeEnv = { supabaseUrl?: string; serviceRoleKey?: string; ipSalt?: string };
@@ -14,6 +16,10 @@ const json = (status: number, body: object) =>
 const accepted = () => json(201, { ok: true });
 
 // Logs carry no PII: event, status and error code only.
+// utm_medium is visitor-controlled: only known values become a tag/property, so cardinality stays bounded.
+const MEDIUMS = new Set(['organic', 'referral', 'ai', 'direct', 'none', 'cpc', 'paid-social', 'social', 'email', 'chat', 'pos', 'offline', 'signature']);
+const channel = (medium?: string) => (medium && MEDIUMS.has(medium) ? medium : 'other');
+
 const logError = (event: string, detail: Record<string, unknown>) => console.error(JSON.stringify({ scope: 'lead-intake', event, ...detail }));
 
 // Assumes Vercel, which overwrites x-forwarded-for. Behind another proxy (e.g. Cloudflare) revisit this: the header becomes spoofable.
@@ -86,6 +92,13 @@ export async function handleLeadRequest(req: Request, env: IntakeEnv, fetchImpl:
   if (status !== 'created' && status !== 'duplicate') {
     logError('rpc_unexpected', { status });
     return json(502, { error: 'unavailable' });
+  }
+  if (status === 'created') {
+    const { product, attribution } = result.value;
+    const medium = channel(attribution.medium);
+    metric('leads.created', 1, { product, medium });
+    // Web Analytics conversion, filterable by product and channel. A failure here must never cost the visitor their lead.
+    await track('lead_created', { product, medium, landing: attribution.landingPage?.slice(0, 80) }, { request: req }).catch(() => {});
   }
   return accepted();
 }

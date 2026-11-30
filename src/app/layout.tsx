@@ -4,6 +4,8 @@ import BrandNav from '@/components/site/BrandNav';
 import SiteFooter from '@/components/site/SiteFooter';
 import ClientFx from '@/components/site/ClientFx';
 import Analytics from '@/components/site/Analytics';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import JsonLd from '@/components/site/JsonLd';
 import { LOCALE, SITE_NAME, SITE_URL } from '@/config';
 import { organizationLd, websiteLd } from '@/lib/seo';
@@ -22,7 +24,10 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
   openGraph: { siteName: SITE_NAME, locale: LOCALE, type: 'website' },
   twitter: { card: 'summary_large_image' },
-  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor: '#0A1428' };
@@ -38,6 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <ClientFx />
         <Analytics />
+        {/* Cookieless and aggregated: runs without the consent banner. */}
+        <VercelAnalytics />
+        {/* Real-user Core Web Vitals (LCP, INP, CLS): the same field data Google ranks on. */}
+        <SpeedInsights />
       </body>
     </html>
   );

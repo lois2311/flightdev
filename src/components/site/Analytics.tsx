@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
-import { GA_ID } from '@/config';
+import { GA_ID, META_PIXEL_ID } from '@/config';
 import { readConsent, writeConsent, type Consent } from '@/lib/analytics';
 
 export const CONSENT_RESET_EVENT = 'fd-consent-reset';
@@ -11,17 +12,21 @@ export const CONSENT_RESET_EVENT = 'fd-consent-reset';
 // GA honours this flag immediately, so revoking consent stops collection without waiting for a reload.
 const setGaDisabled = (off: boolean) => { if (GA_ID) (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = off; };
 
-function clearGaCookies() {
+function clearTrackingCookies() {
   const parts = location.hostname.split('.');
   const domains = ['', ...parts.map((_, i) => '; domain=.' + parts.slice(i).join('.'))];
-  for (const name of document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.startsWith('_ga'))) {
+  for (const name of document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_(ga|fbp|fbc)/.test(n))) {
     for (const d of domains) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
   }
 }
 
-/** GA4 loads only when configured AND the visitor accepted analytics cookies. No GA id → no banner, no cookies. */
+/** GA4 and the Meta Pixel load only when configured AND the visitor accepted analytics cookies. No ids → no banner, no cookies. */
 export default function Analytics() {
   const [consent, setConsent] = useState<Consent | null | 'loading'>('loading');
+  const pathname = usePathname();
+
+  // The pixel's init fires the first PageView; client-side navigations need their own (GA4 tracks history changes by itself).
+  useEffect(() => { window.fbq?.('track', 'PageView'); }, [pathname]);
 
   useEffect(() => {
     setConsent(readConsent());
@@ -30,13 +35,13 @@ export default function Analytics() {
     return () => window.removeEventListener(CONSENT_RESET_EVENT, reset);
   }, []);
 
-  if (!GA_ID || consent === 'loading') return null;
+  if ((!GA_ID && !META_PIXEL_ID) || consent === 'loading') return null;
   const choose = (c: Consent) => {
     writeConsent(c);
     setGaDisabled(c === 'denied');
-    if (c === 'denied' && window.gtag) {
-      // GA was running in this page: drop its cookies and reload so its script is gone too.
-      clearGaCookies();
+    if (c === 'denied' && (window.gtag || window.fbq)) {
+      // GA or the pixel was running in this page: drop its cookies and reload so its script is gone too.
+      clearTrackingCookies();
       location.reload();
       return;
     }
@@ -46,10 +51,17 @@ export default function Analytics() {
   if (consent === 'granted') {
     return (
       <>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`} strategy="afterInteractive" />
-        <Script id="ga-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(GA_ID)},{anonymize_ip:true});`}
-        </Script>
+        {GA_ID && <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`} strategy="afterInteractive" />
+          <Script id="ga-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(GA_ID)},{anonymize_ip:true});`}
+          </Script>
+        </>}
+        {META_PIXEL_ID && (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(META_PIXEL_ID)});fbq('track','PageView');`}
+          </Script>
+        )}
       </>
     );
   }

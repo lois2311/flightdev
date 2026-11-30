@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CONTACT_EMAIL, LOCALE, SITE_NAME, SITE_URL } from '@/config';
+import { CONTACT_EMAIL, LOCALE, SAME_AS, SITE_NAME, SITE_URL } from '@/config';
 
 export const abs = (path: string) => SITE_URL + (path === '/' ? '' : path);
 const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'FlightDev | Vendra POS y software para empresas en Colombia' };
@@ -29,6 +29,7 @@ export const organizationLd = () => ({
   logo: SITE_URL + '/favicon.svg',
   email: CONTACT_EMAIL,
   areaServed: { '@type': 'Country', name: 'Colombia' },
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
 });
 
 export const websiteLd = () => ({
@@ -48,16 +49,26 @@ export const breadcrumbLd = (crumbs: Crumb[]) => ({
   itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
 });
 
-export const softwareLd = ({ name, description, path, category }: { name: string; description: string; path: string; category: string }) => ({
+// `brand` + `alternateName` let Google and AI answers resolve "Vendra", "Vendra POS" and "POS Vendra" to the same product.
+export const softwareLd = ({ name, description, path, category, brand, alternateName, featureList, audience }: {
+  name: string; description: string; path: string; category: string;
+  brand?: string; alternateName?: readonly string[]; featureList?: readonly string[]; audience?: readonly string[];
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  '@id': abs(path) + '#software',
   name,
   description,
   url: abs(path),
   applicationCategory: category,
-  operatingSystem: 'Web',
+  operatingSystem: 'Web, Android, iOS, Windows, macOS',
   inLanguage: 'es-CO',
+  countriesSupported: 'CO',
   publisher: { '@id': SITE_URL + '/#organization' },
+  ...(brand ? { brand: { '@type': 'Brand', name: brand } } : {}),
+  ...(alternateName?.length ? { alternateName } : {}),
+  ...(featureList?.length ? { featureList } : {}),
+  ...(audience?.length ? { audience: audience.map(audienceType => ({ '@type': 'BusinessAudience', audienceType })) } : {}),
 });
 
 export const serviceLd = ({ name, description, path }: { name: string; description: string; path: string }) => ({

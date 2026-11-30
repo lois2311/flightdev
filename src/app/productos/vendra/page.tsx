@@ -13,7 +13,7 @@ import { VENDRA } from '@/content/products';
 import { breadcrumbLd, pageMetadata, softwareLd } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: VENDRA.seo.title, description: VENDRA.seo.description, path: VENDRA.path,
+  title: VENDRA.seo.title, description: VENDRA.seo.description, path: VENDRA.path, absoluteTitle: true,
   image: { url: `${VENDRA.path}/opengraph-image`, alt: 'Vendra POS: vende en el piso, cobra en la caja' },
 });
 
@@ -23,7 +23,10 @@ export default function VendraPage() {
     <BrandPage brand="vendra" label="Vendra POS">
       <TrackView product="vendra" />
       <JsonLd data={breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Productos', path: '/productos' }, { name: VENDRA.name, path: VENDRA.path }])} />
-      <JsonLd data={softwareLd({ name: VENDRA.name, description: VENDRA.seo.description, path: VENDRA.path, category: 'BusinessApplication' })} />
+      <JsonLd data={softwareLd({
+        name: VENDRA.name, description: VENDRA.seo.description, path: VENDRA.path, category: 'BusinessApplication',
+        brand: 'Vendra', alternateName: VENDRA.aliases, featureList: VENDRA.features.map(f => f.title), audience: VENDRA.segments,
+      })} />
       <Hero />
 
       <Scene tone="nube" labelledBy="para-quien" pad="pb-8 lg:py-0">

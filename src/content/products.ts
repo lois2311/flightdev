@@ -46,8 +46,10 @@ export const VENDRA = {
     { q: '¿Quién me ayuda a empezar?', a: 'Una persona de nuestro equipo. Configuramos contigo los puntos, los usuarios, los productos y la facturación, y sigues hablando con la misma gente después. Como no atendemos miles de clientes, cada negocio tiene acompañamiento directo.' },
     { q: '¿Necesito comprar equipos especiales?', a: 'Vendra corre en el navegador de celulares, tablets y computadores. Para recibos impresos se usa una impresora térmica compatible.' },
   ],
+  // How people say it after a recommendation. Used as schema alternateName and in llms.txt.
+  aliases: ['Vendra', 'Vendra POS', 'POS Vendra', 'Vendra punto de venta'],
   seo: {
-    title: 'Vendra POS: software POS para comercios en Colombia',
+    title: 'Vendra POS | Sistema de punto de venta con facturación electrónica en Colombia',
     description: 'Sistema POS para comercios en Colombia: el vendedor arma el pedido y la caja cobra con un código. Facturación electrónica DIAN, varios puntos, cierre de caja, Nequi y Daviplata.',
   },
 } as const;
