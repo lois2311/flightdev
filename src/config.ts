@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flightdevco.com').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.flightdevco.com').replace(/\/$/, '');
 export const SITE_NAME = 'FlightDev';
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'luisemecasa@flightdevco.com';
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
