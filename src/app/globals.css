@@ -83,7 +83,9 @@ html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color:
   .prose-fd h2 { margin: 2.2em 0 .5em; font-family: var(--font-grotesk); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--color-vuelo); }
   .prose-fd h3 { margin: 1.8em 0 .4em; font-family: var(--font-grotesk); font-size: 1.25rem; font-weight: 600; color: var(--color-vuelo); }
   .prose-fd p { margin: 0 0 1.1em; }
-  .prose-fd ul { margin: 0 0 1.3em; padding-left: 1.2em; }
+  .prose-fd ul, .prose-fd ol { margin: 0 0 1.3em; padding-left: 1.2em; }
+  .prose-fd ul { list-style: disc; }
+  .prose-fd ol { list-style: decimal; }
   .prose-fd li { margin: .35em 0; }
   .prose-fd li::marker { color: var(--color-cielo); }
   .prose-fd a { color: var(--color-enlace); text-decoration: underline; text-underline-offset: 3px; }

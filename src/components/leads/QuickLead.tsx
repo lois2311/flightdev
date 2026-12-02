@@ -100,7 +100,7 @@ export default function QuickLead({ product, formName }: { product: Product; for
             <input type="checkbox" data-field="consent" checked={v.consent} onChange={e => set('consent', e.target.checked)} onBlur={() => blur('consent')}
               aria-invalid={err('consent') ? true : undefined} aria-describedby={err('consent') ? `${uid}-consent-err` : undefined}
               className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#B4E854]" />
-            <span>Autorizo el tratamiento de mis datos para responder esta solicitud (<Link href="/politica-de-privacidad" className="text-voltaje underline underline-offset-2">política</Link>).</span>
+            <span>Autorizo el tratamiento de mis datos para responder esta solicitud (<Link href="/privacidad" className="text-voltaje underline underline-offset-2">política</Link>).</span>
           </label>
           {err('consent') && <p id={`${uid}-consent-err`} className="field-error pl-8">{err('consent')}</p>}
         </div>

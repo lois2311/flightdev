@@ -17,8 +17,10 @@ const config: NextConfig = {
       { source: '/soluciones', destination: '/productos', permanent: true },
       { source: '/recursos', destination: '/blog', permanent: true },
       { source: '/v4', destination: '/', permanent: false },
-      // Short link for word of mouth, cards and WhatsApp: flightdev.dev/vendra.
+      // Short link for word of mouth, cards and WhatsApp: flightdevco.com/vendra.
       { source: '/vendra', destination: '/productos/vendra', permanent: true },
+      // Short legal URLs registered with Meta (WhatsApp Tech Provider).
+      { source: '/politica-de-privacidad', destination: '/privacidad', permanent: true },
     ];
   },
   async headers() {

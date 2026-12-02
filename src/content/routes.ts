@@ -10,7 +10,8 @@ export const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: '/nosotros', priority: 0.5 },
   { path: '/contacto', priority: 0.8 },
   { path: '/blog', priority: 0.6 },
-  { path: '/politica-de-privacidad', priority: 0.2 },
+  { path: '/privacidad', priority: 0.2 },
   { path: '/politica-de-cookies', priority: 0.2 },
   { path: '/terminos', priority: 0.2 },
+  { path: '/eliminar-datos', priority: 0.2 },
 ];

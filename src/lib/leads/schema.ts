@@ -15,7 +15,7 @@ export const POS_RANGES = ['1', '2-3', '4-10', '11+'] as const;
 export const FLEET_RANGES = ['1-5', '6-20', '21-50', '51+'] as const;
 
 /** Bump when the privacy notice text changes; stored with every consent. */
-export const CONSENT_VERSION = '2026-11-29';
+export const CONSENT_VERSION = '2026-12-02';
 
 export type Attribution = {
   source?: string; medium?: string; campaign?: string; content?: string; term?: string; landingPage?: string; referrer?: string;

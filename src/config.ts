@@ -1,6 +1,6 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flightdev.dev').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flightdevco.com').replace(/\/$/, '');
 export const SITE_NAME = 'FlightDev';
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@flightdev.dev';
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'luisemecasa@flightdevco.com';
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '';
 // Official brand profiles (LinkedIn, Instagram, Google Business, Wikidata…). They tie the brand together for Google and AI answers.

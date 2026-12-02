@@ -28,7 +28,7 @@ export default function CookiesPage() {
 
       <h2>Cómo cambiar tu decisión</h2>
       <p>Puedes cambiar tu elección en cualquier momento desde el enlace «Preferencias de cookies» al final de cada página, o borrando los datos del sitio en tu navegador.</p>
-      <p>Consulta también la <Link href="/politica-de-privacidad">política de tratamiento de datos personales</Link>.</p>
+      <p>Consulta también la <Link href="/privacidad">política de tratamiento de datos personales</Link>.</p>
     </LegalPage>
   );
 }

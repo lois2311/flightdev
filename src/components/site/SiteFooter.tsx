@@ -35,9 +35,10 @@ export default function SiteFooter() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-vuelo/15 pt-6 text-sm text-vuelo/70">
           <span>© {new Date().getFullYear()} FlightDev · Manizales, Colombia</span>
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
-            <li><Link href="/politica-de-privacidad" className="hover:text-vuelo">Política de privacidad</Link></li>
+            <li><Link href="/privacidad" className="hover:text-vuelo">Política de privacidad</Link></li>
             <li><Link href="/politica-de-cookies" className="hover:text-vuelo">Cookies</Link></li>
             <li><Link href="/terminos" className="hover:text-vuelo">Términos</Link></li>
+            <li><Link href="/eliminar-datos" className="hover:text-vuelo">Eliminar datos</Link></li>
             {GA_ID && <li><CookiePreferencesButton /></li>}
           </ul>
         </div>

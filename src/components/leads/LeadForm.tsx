@@ -184,7 +184,7 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
           <input type="checkbox" data-field="consent" checked={values.consent} onChange={e => set('consent', e.target.checked)} onBlur={() => blur('consent')}
             className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#B4E854]" {...aria(id('consent'), err('consent'))} />
           <span>Autorizo a FlightDev a tratar mis datos personales para responder esta solicitud, según la{' '}
-            <Link href="/politica-de-privacidad" className="text-(--accent) underline underline-offset-2">Política de tratamiento de datos</Link>.</span>
+            <Link href="/privacidad" className="text-(--accent) underline underline-offset-2">Política de tratamiento de datos</Link>.</span>
         </label>
         {err('consent') && <p id={`${id('consent')}-err`} className="field-error -mt-1 pl-8">{err('consent')}</p>}
         <label className="flex cursor-pointer items-start gap-3">
