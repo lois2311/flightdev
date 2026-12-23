@@ -27,20 +27,26 @@
 .boardCopy h2 { max-width: 14ch; }
 .boardCopy p { max-width: 44ch; margin: 18px 0 0; font-size: 1.125rem; line-height: 1.45; color: rgb(238 242 247 / .82); text-wrap: pretty; }
 .room > img:first-child { display: block; width: 100%; height: auto; min-height: 58svh; object-fit: cover; object-position: var(--mx) 50%; }
-.room { --mx: 72.9%; --my: 55.5%; --mw: 27%; --zoom: 2.93; }
+.room { --mx: 73.1%; --my: 57%; }
 .boardNear { display: block; width: calc(100% - 40px); height: auto; margin: -56px auto 0; position: relative; border-radius: 14px; box-shadow: 0 30px 60px -20px #000; }
 .board { display: none; }
 
-/* Modules: exclusive disclosures; wide screens move the open capture to the panel. */
-.modules { margin-top: clamp(36px, 5vw, 64px); }
-.modules details { border-top: 1px solid rgb(12 35 64 / .18); }
-.modules summary { padding: 20px 0; cursor: pointer; list-style: none; font: 600 clamp(1.3rem, 1.9vw, 1.75rem)/1.15 var(--font-grotesk); letter-spacing: -.03em; color: rgb(12 35 64 / .66); transition: color .25s; }
-.modules summary::-webkit-details-marker { display: none; }
-.modules summary:hover, .modules details[open] summary { color: var(--color-vuelo); }
-.modules details p { max-width: 42ch; margin: -6px 0 22px; font-size: 1.0625rem; line-height: 1.45; color: rgb(12 35 64 / .78); }
-.panel { margin-bottom: 28px; }
-.panel img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgb(12 35 64 / .1), 0 34px 54px -34px rgb(10 26 48 / .55); }
-.also { max-width: 60ch; margin: 36px 0 0; font-size: 1.0625rem; line-height: 1.45; color: rgb(12 35 64 / .78); }
+/* Modules. Base: each step with its capture under it, already close to what the text names. */
+.modulesHead p { max-width: 40ch; margin: 18px 0 0; font-size: clamp(1.125rem, 1.3vw, 1.3rem); line-height: 1.45; color: rgb(12 35 64 / .78); }
+.modules { display: grid; gap: 72px; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; list-style: none; }
+.step h3 { max-width: 14ch; margin: 0; font: 600 clamp(1.7rem, 2.7vw, 2.75rem)/1.04 var(--font-grotesk); letter-spacing: -.035em; text-wrap: balance; }
+.step p { max-width: 38ch; margin: 14px 0 0; font-size: clamp(1.0625rem, 1.15vw, 1.2rem); line-height: 1.5; color: rgb(12 35 64 / .78); text-wrap: pretty; }
+.screen { container-type: inline-size; position: relative; aspect-ratio: 6 / 5; margin-top: 26px; overflow: hidden; border-radius: 16px; background: var(--color-nexo-noche); }
+.screen::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(12 35 64 / .16); }
+.shot { position: absolute; left: 0; top: 0; width: calc(var(--nw) * 100%); transform-origin: 0 0; transform: translate(var(--nx), var(--ny)) scale(var(--nz)); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot span { display: none; position: absolute; border-radius: 10px; outline: 2px solid var(--color-chispa); box-shadow: 0 0 0 200vmax rgb(5 12 26 / .62); }
+@media (min-width: 640px) {
+  .screen { aspect-ratio: 3 / 2; }
+  .shot { width: calc(var(--w) * 100%); transform: translate(var(--x), var(--y)) scale(var(--z)); }
+}
+.also { max-width: 60ch; margin: clamp(56px, 6vw, 88px) 0 0; font-size: 1.0625rem; line-height: 1.5; color: rgb(12 35 64 / .78); }
+.also strong { color: var(--color-vuelo); }
 
 /* FleetTrack. */
 .vans { position: relative; display: flex; align-items: flex-end; min-height: min(92svh, 60vw); padding-bottom: 48px; overflow: hidden; }
@@ -68,19 +74,16 @@
   .customer { height: auto; min-height: 960px; }
   .customer img { position: absolute; inset: 0; }
   .try { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 96px clamp(20px, 5vw, 64px); }
-  .modules { position: relative; min-height: 560px; padding-right: 60%; }
-  .panel { position: absolute; top: 0; right: 0; width: 56%; margin: 0; }
+  .modules { gap: 96px; }
+  .module { display: grid; grid-template-columns: 34fr 66fr; column-gap: clamp(40px, 5vw, 88px); align-items: center; }
+  .screen { margin: 0; }
   .problems { grid-template-columns: 42fr 58fr; }
   .problems img { height: 100%; min-height: 720px; }
   .problems > div { align-self: center; padding-left: clamp(48px, 6vw, 104px); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .panel { animation: panel .6s cubic-bezier(.16, 1, .3, 1); }
-}
-@keyframes panel { from { opacity: 0; transform: translateY(26px) rotate(1.2deg); } }
-
-/* The walk to the monitor. --mx/--my/--mw: where the monitor is in the photo (publicar.py prints it). */
+/* The walk to the monitor. Its centre in the photo is --mx, --my; with its frame it takes 29.8% of the photo's width and
+   36.6% of its height. `.board` is that part of the same photo, enlarged (CLOSE in publicar.py), so it always matches. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .arrival > img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
@@ -90,15 +93,31 @@
     .stage { position: sticky; top: 0; display: block; height: 100vh; padding: 0; overflow: hidden; }
     .stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 26 48 / .86), rgb(10 26 48 / .5) 36%, transparent 62%); animation: leave linear both; animation-timeline: --walk; animation-range: contain 8% contain 34%; }
     .boardCopy { position: absolute; z-index: 2; left: 0; top: 50%; width: 42%; translate: 0 -50%; animation: leave linear both; animation-timeline: --walk; animation-range: contain 8% contain 30%; }
-    .room { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); aspect-ratio: 16 / 9; translate: -50% -50%; animation: walk linear both; animation-timeline: --walk; animation-range: contain 6% contain 78%; }
+    .room { --wide: max(100vw, 177.78vh); position: absolute; left: 50%; top: 50%; width: var(--wide); aspect-ratio: 16 / 9; translate: -50% -50%; animation: walk linear both; animation-timeline: --walk; animation-range: contain 6% contain 78%; }
     .room > img:first-child { height: 100%; min-height: 0; }
     .boardNear { display: none; }
-    .board { display: block; position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: auto; translate: -50% -50%; border-radius: .3%; animation: sharpen linear both; animation-timeline: --walk; animation-range: contain 44% contain 66%; }
+    .board { display: block; position: absolute; left: 57.2%; top: 37.2%; width: 31.8%; height: auto; animation: sharpen linear both; animation-timeline: --walk; animation-range: contain 20% contain 36%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    .shot { animation: approach linear both; animation-timeline: view(); animation-range: entry 60% cover 46%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) {
+    .modules { grid-template-columns: 34fr 66fr; grid-template-rows: repeat(5, auto); gap: 0 clamp(40px, 5vw, 88px); margin-top: 0; timeline-scope: --modulo-1, --modulo-2, --modulo-3, --modulo-4, --modulo-5; }
+    .module { display: contents; }
+    .step { grid-area: var(--row) / 1; align-content: center; min-height: 74vh; view-timeline: var(--step); }
+    .screen { --tall: min(100vh - 150px, 660px); grid-area: 1 / 2 / -1 / 3; position: sticky; top: calc(50vh - var(--tall) / 2 + 20px); align-self: start; justify-self: end; width: min(100%, var(--tall) * 1.5); margin-block: max(28px, 37vh - var(--tall) / 2); }
+    .module:not(:first-child) .screen { animation: cover linear both; animation-timeline: var(--step); animation-range: cover 14% cover 34%; }
+    .shot { animation: approach linear both; animation-timeline: var(--step); animation-range: cover 34% cover 49%; }
+    .shot span { display: block; animation: light linear both; animation-timeline: var(--step); animation-range: cover 42% cover 50%; }
   }
 }
-@media (min-aspect-ratio: 2/1) { .room { --fit: .8; } }
-@media (max-aspect-ratio: 3/2) { .room { --fit: .86; } }
 @keyframes settle { from { scale: 1.12; } }
 @keyframes leave { to { opacity: 0; visibility: hidden; } }
 @keyframes sharpen { from { opacity: 0; } }
-@keyframes walk { to { transform: scale(calc(var(--zoom) * var(--fit, 1))) translate(calc(50% - var(--mx)), calc(50% - var(--my))); } }
+/* The monitor ends whole, between the menu and the bottom of the window, and a little straighter than in the photo. */
+@keyframes walk {
+  to { transform: translateY(12px) rotate(-2.4deg) scale(min(tan(atan2(100vh - 56px, var(--wide) * .2056)), tan(atan2(100vw - 64px, var(--wide) * .298)))) translate(calc(50% - var(--mx)), calc(50% - var(--my))); }
+}
+@keyframes approach { from { transform: none; } }
+@keyframes light { from { opacity: 0; } }
+@keyframes cover { from { clip-path: inset(100% 0 0 round 16px); } to { clip-path: inset(0 round 16px); } }

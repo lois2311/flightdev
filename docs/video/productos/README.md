@@ -7,7 +7,7 @@
 | Caja interactiva | capturas de Vendra en sus cuatro estados | `public/vendra/caja-v1` |
 | Recortes | capturas de Vendra y Nexo | `src/content/media/<producto>` |
 
-`python publicar.py <carpeta de trabajo> [film|caja|botones|recortes|fotos][:filtro]` convierte todo a WebP. Por ejemplo, `fotos:nexo/oficina` rehace una sola foto.
+`python publicar.py <carpeta de trabajo> [film|caja|botones|recortes|fotos|cerca][:filtro]` convierte todo a WebP. Por ejemplo, `fotos:nexo/oficina` rehace una sola foto.
 
 La carpeta de trabajo tiene `film/final/<producto>-<ancho|alto>`, `caps/<producto>` y `flow/<producto>/<foto>.jpeg`. No va en el repositorio.
 

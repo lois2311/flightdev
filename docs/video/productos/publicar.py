@@ -1,6 +1,6 @@
 """Turns renders, captures and generated photos into the files the product pages serve.
 
-    python publicar.py <work folder> [film|caja|recortes|fotos ...]
+    python publicar.py <work folder> [film|caja|recortes|fotos|cerca ...]
 
 The work folder holds film/final/<product>-<ancho|alto>, caps/<product> and flow/<photo>.jpeg. Nothing here is drawn by
 hand: every screen is a capture of the real product running on example data.
@@ -116,8 +116,21 @@ def fotos(only=None):
         save(im, MEDIA / f'{name}.webp', 80, 1600 if im.height > im.width else 2400)
 
 
+# name: (photo, box in fractions x0,y0,x1,y1, enlargement). The page walks up to this monitor: the photo is enlarged
+# first and the capture is warped on top at full size, so it sits in the frame and still reads.
+CLOSE = {'nexo/oficina-cerca': ('nexo/oficina', (.572, .372, .89, .765), 2.8)}
+
+
+def cerca():
+    for name, (photo, (x0, y0, x1, y1), k) in CLOSE.items():
+        im, (cap, key, _) = Image.open(W / f'flow/{photo}.jpeg').convert('RGB'), PHOTOS[photo]
+        im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        save(foto.compose(im, Image.open(W / f'caps/{cap}.png').convert('RGB'), key)[0], MEDIA / f'{name}.webp', 84)
+
+
 if __name__ == '__main__':
-    for step in sys.argv[2:] or ('film', 'caja', 'recortes', 'fotos'):
+    for step in sys.argv[2:] or ('film', 'caja', 'recortes', 'fotos', 'cerca'):
         step, _, only = step.partition(':')
         globals()[step](*([only] if only else []))
         print(step, 'ok')

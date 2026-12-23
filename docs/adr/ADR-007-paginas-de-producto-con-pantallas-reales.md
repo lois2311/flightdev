@@ -18,6 +18,7 @@ Fecha: 2026-12-23. Estado: aceptada. Continúa ADR-005 y ADR-006.
 ## Consecuencias
 
 - Si cambia la interfaz del producto hay que volver a capturar y correr `python docs/video/productos/publicar.py <carpeta de trabajo>`.
+- El tablero de Nexo se acerca con un recorte ampliado de la misma foto (`publicar.py … cerca`), así la captura queda dentro del marco del monitor en cualquier pantalla.
 - Las carpetas `public/papel/<producto>-v1` se guardan un año en el navegador: una película nueva necesita una carpeta nueva (`-v2`).
 - Los nombres de personas, placas y negocios de las capturas son inventados. Ninguna captura puede traer datos de un cliente.
 - La investigación de mercado que sustenta títulos y preguntas está en `docs/seo/COMPETIDORES_VENDRA_NEXO.md`.
