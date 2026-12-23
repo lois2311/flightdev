@@ -1,0 +1,36 @@
+.biz { height: 44px; padding: 0 16px; border: 1px solid rgb(238 242 247 / .24); border-radius: 999px; background: none; color: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.biz:hover { border-color: currentColor; }
+.biz[aria-pressed='true'] { background: var(--color-hueso); border-color: var(--color-hueso); color: var(--color-noche); }
+
+.steps { display: flex; gap: clamp(12px, 3vw, 40px); margin: 40px 0 14px; padding: 0; list-style: none; counter-reset: paso; font-family: var(--font-grotesk); font-size: clamp(.95rem, 1.5vw, 1.3rem); font-weight: 500; letter-spacing: -.01em; }
+.steps li { counter-increment: paso; padding-bottom: 8px; border-bottom: 2px solid transparent; color: rgb(238 242 247 / .58); transition: color .3s, border-color .3s; }
+.steps li::before { content: counter(paso) '. '; }
+.steps li[data-done] { color: rgb(238 242 247 / .8); }
+.steps li[aria-current] { color: var(--color-hueso); border-color: var(--color-voltaje); }
+
+/* A plain bezel: what matters is the capture inside. */
+/* As wide as it can be while the whole register still fits on screen. */
+.device { max-width: max(640px, 116svh); margin-inline: auto; padding: clamp(8px, 1.1vw, 14px); border-radius: clamp(16px, 2vw, 26px); background: #1a2b47; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 60px 90px -50px #000; }
+.screen { position: relative; overflow: hidden; border-radius: clamp(8px, 1vw, 14px); background: #f5f8fc; }
+.screen img { display: block; width: 100%; height: auto; }
+
+.spot { position: absolute; box-sizing: border-box; left: var(--dl); top: var(--dt); width: var(--dw); height: var(--dh); margin: 0; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+.spot:hover { background: rgb(76 115 24 / .07); }
+.spot:focus-visible { outline: 3px solid var(--color-cielo); outline-offset: 2px; }
+/* What to touch next. */
+.spot[data-ask] { box-shadow: 0 0 0 3px var(--color-oliva), 0 0 0 7px rgb(180 232 84 / .55); }
+.code { padding: 0; border: 2px solid var(--color-oliva); background: #fdfefe !important; color: var(--color-vuelo); font: 500 clamp(1.1rem, 2.1vw, 1.75rem)/1 var(--font-code); letter-spacing: .55em; text-indent: .55em; text-align: center; cursor: text; }
+.code[aria-invalid='true'] { border-color: #c2341d; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 56px; margin-bottom: 22px; }
+.foot p { flex: 1 1 320px; text-wrap: pretty; }
+
+@media (max-width: 767px) {
+  .device { max-width: 372px; margin-inline: auto; border-radius: 44px; padding: 10px; }
+  .screen { border-radius: 34px; }
+  .steps { justify-content: space-between; margin-top: 32px; }
+  .spot { left: var(--ml); top: var(--mt); width: var(--mw); height: var(--mh); }
+  .foot p { flex-basis: 100%; min-height: 2.8em; }
+  .foot > :global(.btn) { flex: 1; }
+  .foot { min-height: 128px; align-content: start; }
+}

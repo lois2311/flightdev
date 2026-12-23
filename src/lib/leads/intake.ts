@@ -19,7 +19,7 @@ const accepted = (quote?: string) => json(201, { ok: true, quote });
 
 // Read aloud over the phone, so no 0/O, 1/I/L or 5/S. It names a quote; it never gives access to one.
 const LETTERS = '2346789ABCDEFGHJKMNPQRTUVWXYZ';
-const quoteNumber = () => 'COT-' + Array.from({ length: 5 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
+export const quoteNumber = () => 'COT-' + Array.from({ length: 5 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
 
 // Logs carry no PII: event, status and error code only.
 // utm_medium is visitor-controlled: only known values become a tag/property, so cardinality stays bounded.

@@ -1,0 +1,226 @@
+{
+  "manifestVersion": 3,
+  "name": "Nexo",
+  "namespace": "NexoDesignSystem",
+  "files": [
+    "assets/Nexo/README.md",
+    "assets/Productos/README.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/EtapasOT/README.md",
+    "components/Marca/README.md",
+    "components/Placa/README.md",
+    "components/TarjetaOT/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Estado",
+      "summary": "Píldora de estado en mono mayúscula con punto de color; el texto siempre dice el estado, el color solo lo refuerza."
+    },
+    {
+      "name": "Button",
+      "group": "Acciones",
+      "summary": "Botón de acción con cuatro variantes; el primario toma el acento del producto activo."
+    },
+    {
+      "name": "EtapasOT",
+      "group": "Taller",
+      "summary": "Barra de etapas del ciclo de vida de una orden de trabajo en Nexo Taller."
+    },
+    {
+      "name": "Marca",
+      "group": "Marca",
+      "summary": "Logos de nexo, Nexo Taller y FleetTrack, siempre como imagen, nunca redibujados."
+    },
+    {
+      "name": "Placa",
+      "group": "Vehículo",
+      "summary": "Placa colombiana particular: la forma más rápida de reconocer un vehículo en listas, OT y turnos."
+    },
+    {
+      "name": "TarjetaOT",
+      "group": "Taller",
+      "summary": "Tarjeta de orden de trabajo para el tablero del taller: quién, qué vehículo, en qué etapa y cuánto."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Nexo",
+      "tile": "l",
+      "order": [
+        "nexo-logo-horizontal.svg",
+        "nexo-logo-horizontal-reverse.svg",
+        "nexo-logo-endorsed.svg",
+        "nexo-logo-endorsed-reverse.svg",
+        "nexo-symbol.svg",
+        "nexo-symbol-reverse.svg",
+        "nexo-symbol-mono.svg",
+        "nexo-app-icon.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Nexo/nexo-logo-horizontal.svg",
+          "id": "e0a8bef58887206950edc84144c2f623"
+        },
+        {
+          "path": "assets/Nexo/nexo-logo-horizontal-reverse.svg",
+          "id": "781f9b8d17cc2f19e35c33b1afc7726d"
+        },
+        {
+          "path": "assets/Nexo/nexo-logo-endorsed.svg",
+          "id": "cf80d74f64b8031b805a7a5464669601"
+        },
+        {
+          "path": "assets/Nexo/nexo-logo-endorsed-reverse.svg",
+          "id": "f6faf3829fcc50be2ed3ea9d7456db13"
+        },
+        {
+          "path": "assets/Nexo/nexo-symbol.svg",
+          "id": "e6cc331fa16596f6c3fea9158e451d7b"
+        },
+        {
+          "path": "assets/Nexo/nexo-symbol-reverse.svg",
+          "id": "2606e9ca58f91d9faee6f23e3afaf124"
+        },
+        {
+          "path": "assets/Nexo/nexo-symbol-mono.svg",
+          "id": "bf96182321c9702caab8894a2cc03aab"
+        },
+        {
+          "path": "assets/Nexo/nexo-app-icon.svg",
+          "id": "c91067778897fdd432d160043ce23123"
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "order": [
+        "nexo-taller-logo.svg",
+        "nexo-taller-logo-reverse.svg",
+        "nexo-taller-monogram.svg",
+        "fleettrack-logo.svg",
+        "fleettrack-logo-reverse.svg",
+        "fleettrack-monogram.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Productos/nexo-taller-logo.svg",
+          "id": "0c30a37223045745b2f33d928d413488"
+        },
+        {
+          "path": "assets/Productos/nexo-taller-logo-reverse.svg",
+          "id": "c47d08c2a070efd51570115112ceaf82"
+        },
+        {
+          "path": "assets/Productos/nexo-taller-monogram.svg",
+          "id": "d125df587a865367cf351073f0da18ad"
+        },
+        {
+          "path": "assets/Productos/fleettrack-logo.svg",
+          "id": "3521d5c8f5da8d60c51435c051322533"
+        },
+        {
+          "path": "assets/Productos/fleettrack-logo-reverse.svg",
+          "id": "9a43a5afd504f8b4645f4ad0e7074d71"
+        },
+        {
+          "path": "assets/Productos/fleettrack-monogram.svg",
+          "id": "8fbcda078d71a1ba59865384f8992e7f"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Nexo/nexo-app-icon.svg": {
+        "store": "blob",
+        "id": "c91067778897fdd432d160043ce23123",
+        "bytes": 798,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-logo-endorsed-reverse.svg": {
+        "store": "blob",
+        "id": "f6faf3829fcc50be2ed3ea9d7456db13",
+        "bytes": 12952,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-logo-endorsed.svg": {
+        "store": "blob",
+        "id": "cf80d74f64b8031b805a7a5464669601",
+        "bytes": 12937,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-logo-horizontal-reverse.svg": {
+        "store": "blob",
+        "id": "781f9b8d17cc2f19e35c33b1afc7726d",
+        "bytes": 3386,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-logo-horizontal.svg": {
+        "store": "blob",
+        "id": "e0a8bef58887206950edc84144c2f623",
+        "bytes": 3371,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-symbol-mono.svg": {
+        "store": "blob",
+        "id": "bf96182321c9702caab8894a2cc03aab",
+        "bytes": 742,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-symbol-reverse.svg": {
+        "store": "blob",
+        "id": "2606e9ca58f91d9faee6f23e3afaf124",
+        "bytes": 745,
+        "type": "image/svg+xml"
+      },
+      "assets/Nexo/nexo-symbol.svg": {
+        "store": "blob",
+        "id": "e6cc331fa16596f6c3fea9158e451d7b",
+        "bytes": 732,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/fleettrack-logo-reverse.svg": {
+        "store": "blob",
+        "id": "9a43a5afd504f8b4645f4ad0e7074d71",
+        "bytes": 11763,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/fleettrack-logo.svg": {
+        "store": "blob",
+        "id": "3521d5c8f5da8d60c51435c051322533",
+        "bytes": 11748,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/fleettrack-monogram.svg": {
+        "store": "blob",
+        "id": "8fbcda078d71a1ba59865384f8992e7f",
+        "bytes": 448,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/nexo-taller-logo-reverse.svg": {
+        "store": "blob",
+        "id": "c47d08c2a070efd51570115112ceaf82",
+        "bytes": 7763,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/nexo-taller-logo.svg": {
+        "store": "blob",
+        "id": "0c30a37223045745b2f33d928d413488",
+        "bytes": 7748,
+        "type": "image/svg+xml"
+      },
+      "assets/Productos/nexo-taller-monogram.svg": {
+        "store": "blob",
+        "id": "d125df587a865367cf351073f0da18ad",
+        "bytes": 427,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 75560
+  }
+}

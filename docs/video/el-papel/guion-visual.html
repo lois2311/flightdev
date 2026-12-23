@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El papel: guion visual</title>
+<style>
+  @font-face { font-family: Figtree; src: url(refs/figtree.woff2); font-weight: 300 900 }
+  @font-face { font-family: 'Space Grotesk'; src: url(refs/space-grotesk.woff2); font-weight: 300 700 }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: #f6f8fb; color: #0a1428; font: 400 18px/1.5 Figtree, system-ui, sans-serif }
+  main { max-width: 1280px; margin: auto; padding: 56px 24px 96px }
+  h1, h2, .titular { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -.035em; line-height: .98; text-wrap: balance }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.5rem) }
+  h2 { font-size: 1.75rem; margin: 72px 0 8px }
+  p { max-width: 62ch }
+  h1 + p { margin-top: 20px }
+  figure { margin-top: 24px }
+  .cuadro { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #c9d4e3; container-type: inline-size }
+  .cuadro img, .cuadro video { width: 100%; height: 100%; object-fit: cover; display: block }
+  .titular { pointer-events: none; position: absolute; left: 5%; top: 50%; translate: 0 -50%; width: 43%; font-size: 4.9cqw }
+  .claro { color: #eef2f7 }
+  .alto { aspect-ratio: 9/16; max-width: 400px }
+  .alto .titular { left: 7%; top: 9%; translate: none; width: 86%; font-size: 11cqw }
+  .cuadro [data-t] { opacity: 0; transition: opacity .35s }
+  .cuadro [data-t].on { opacity: 1 }
+  /* Texto real acostado sobre la hoja: la matriz sigue sus bordes. */
+  .orden { pointer-events: none; position: absolute; left: 51.1cqw; top: 10cqw; width: 24.45cqw; height: 38.5cqw; padding: 5.4cqw 2.2cqw 0 2.4cqw; transform-origin: 0 0; transform: matrix(1, .0297, -.1203, 1, 0, 0); mix-blend-mode: multiply; color: #0a1a30; font-size: 1.35cqw; line-height: 1.35 }
+  .orden strong { display: block; font: 600 4.1cqw/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.02em; margin: .5cqw 0 .7cqw }
+  .orden dl { display: grid; gap: 1.1cqw; margin-top: 2.2cqw }
+  .orden dt { color: #2f405a }
+  .orden dd { margin: 0; font-weight: 600 }
+  .alto .orden { left: 18.6cqw; top: 82cqw; width: 35.4cqw; height: 69cqw; padding: 8cqw 3cqw 0 3.4cqw; transform: matrix(1, .02, -.068, 1, 0, 0); font-size: 3.7cqw }
+  .alto .orden span, .alto .orden dl div:first-child { display: none } /* en celular solo cabe lo esencial a tamaño legible */
+  .alto .orden strong { font-size: 7cqw; margin: 1cqw 0 0 }
+  .alto .orden dl { margin-top: 5cqw }
+  figcaption { margin-top: 10px; max-width: 62ch }
+  figcaption b { font-weight: 600 }
+</style>
+</head>
+<body>
+<main>
+  <h1>El papel</h1>
+  <p>Una sola hoja es el recibo de Vendra, el avión de FlightDev y la orden de Nexo Taller. El video no tiene sonido.</p>
+  <p>Los titulares y la orden son texto de la página puesto encima, con los datos de ejemplo que ya usa la sección de Nexo.</p>
+
+  <h2>Para computador</h2>
+  <figure>
+    <div class="cuadro"><video controls muted loop playsinline preload="metadata" poster="cuadros/1.jpg" aria-label="Un recibo sale de la impresora, se pliega como avión de papel, vuela sobre una cordillera, llega a un taller y se desdobla como orden de trabajo"><source src="el-papel.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="el-papel.mp4" type="video/mp4"></video>
+      <p class="titular" data-t="0-6.2">Vende en el piso.<br>Cobra en la caja.</p>
+      <p class="titular" data-t="8.2-11.5">Software para empresas en Colombia</p>
+      <p class="titular claro" data-t="13-99">Del ingreso a la entrega.</p>
+      <div class="orden" data-t="19.3-99">Orden OT-0482<strong>KLM 482</strong><span>Mazda 3 Touring, 45.210 km</span>
+      <dl><div><dt>Trabajo</dt><dd>Cambio de pastillas y rectificación de discos</dd></div><div><dt>Total aprobado</dt><dd>$1.840.000</dd></div></dl></div></div>
+  </figure>
+
+  <h2>Para celular</h2>
+  <figure>
+    <div class="cuadro alto"><video controls muted loop playsinline preload="metadata" poster="cuadros/v1.jpg" aria-label="Un recibo sale de la impresora, se pliega como avión de papel, vuela sobre una cordillera, llega a un taller y se desdobla como orden de trabajo"><source src="el-papel-vertical.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="el-papel-vertical.mp4" type="video/mp4"></video>
+      <p class="titular" data-t="0-6.2">Vende en el piso.<br>Cobra en la caja.</p>
+      <p class="titular" data-t="7.6-11.3">Software para empresas en Colombia</p>
+      <p class="titular claro" data-t="13-99">Del ingreso a la entrega.</p>
+      <div class="orden" data-t="20.2-99">Orden OT-0482<strong>KLM 482</strong><span>Mazda 3 Touring, 45.210 km</span>
+      <dl><div><dt>Trabajo</dt><dd>Cambio de pastillas y rectificación de discos</dd></div><div><dt>Total aprobado</dt><dd>$1.840.000</dd></div></dl></div></div>
+  </figure>
+</main>
+<script>
+  // Cada texto se ve entre los segundos de su data-t.
+  for (const c of document.querySelectorAll('.cuadro')) {
+    const v = c.querySelector('video'), textos = [...c.querySelectorAll('[data-t]')]
+    const pintar = () => textos.forEach((e) => { const [a, b] = e.dataset.t.split('-'); e.classList.toggle('on', v.currentTime >= a && v.currentTime < b) })
+    v.addEventListener('timeupdate', pintar); v.addEventListener('seeked', pintar); pintar()
+  }
+</script>
+</body>
+</html>

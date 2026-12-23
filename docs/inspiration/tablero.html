@@ -1,0 +1,339 @@
+<title>Tablero de inspiración FlightDev</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: una columna de lectura; cada referencia es una ficha captura | qué copiar | dónde va. Marca FlightDev/Vendra. */
+  :root {
+    --bg: #F6F8FB;         /* Nube */
+    --surface: #FFFFFF;
+    --fg: #0A1428;         /* Noche */
+    --muted: #4A5770;
+    --line: #DCE2EC;
+    --accent: #1A66C9;     /* Azul Cielo oscurecido para texto: 4.5:1 sobre Nube */
+    --mark: #B4E854;       /* Voltaje, solo para P1 */
+    --mark-fg: #0A1428;
+    --warn: #B4531A;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --text: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0A1428; --surface: #111D35; --fg: #EEF2F8; --muted: #A3AFC4; --line: #22314F;
+    --accent: #6AAEFF; --mark: #B4E854; --mark-fg: #0A1428; --warn: #F0A46B; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0A1428; --surface: #111D35; --fg: #EEF2F8; --muted: #A3AFC4; --line: #22314F;
+    --accent: #6AAEFF; --mark: #B4E854; --mark-fg: #0A1428; --warn: #F0A46B; color-scheme: dark }
+
+  body { background: var(--bg); color: var(--fg); font: 400 16px/1.55 var(--text);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 80px; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; max-width: 18ch; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0; max-width: 68ch; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  header.top { display: grid; gap: 20px; }
+  .lede { font-size: 1.15rem; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 13px/1.4 var(--mono); color: var(--muted); }
+
+  section.group { display: grid; gap: 24px; }
+  .group-head { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 24px; }
+
+  article.ref { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .shots { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); display: block; }
+  .shots img + img { aspect-ratio: 16 / 7; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .strip figure { margin: 0; display: grid; gap: 8px; }
+  .strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); }
+  .strip figcaption { font-size: 13px; color: var(--muted); }
+  .body { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+  .tag { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 8px; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tag.p1 { background: var(--mark); color: var(--mark-fg); border-color: transparent; }
+  .src { font: 400 13px/1.4 var(--mono); color: var(--muted); }
+  dl { margin: 0; display: grid; gap: 12px; }
+  dt { font: 600 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  dd { margin: 0; }
+  code { font: 400 .88em var(--mono); background: var(--bg); padding: 3px 8px; border-radius: 4px; overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .warn { color: var(--warn); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  th { font: 600 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  ol.next { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 72ch; }
+
+  @media (max-width: 760px) { article.ref { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">FlightDev · Vendra POS · 30 nov 2026</span>
+    <h1>Qué copiar de los mejores sitios de producto, y dónde ponerlo.</h1>
+    <p class="lede">Once referencias abiertas y capturadas hoy, cada una reducida a un comportamiento concreto y al componente del sitio donde va. Ordenadas por impacto en leads contra esfuerzo. Lo que el sitio ya hace bien (puerta Vendra/FlightDev, nav que cambia de marca, WhatsApp con mensaje según la página, viaje de la venta, caja para probar) no se repite aquí.</p>
+    <div class="facts">
+      <span>11 referencias útiles</span><span>5 descartadas</span><span>capturas en <code>docs/inspiration/</code></span><span>reglas: <code>src/design/slop.test.ts</code></span>
+    </div>
+  </header>
+
+  <!-- P1 -->
+  <section class="group" aria-labelledby="p1">
+    <div class="group-head">
+      <span class="eyebrow">Prioridad 1 · días, no semanas</span>
+      <h2 id="p1">Más leads con lo que ya existe</h2>
+      <p>Cambios pequeños sobre componentes actuales. Ninguno pide backend nuevo salvo el contador, que necesita un número real de Vendra.</p>
+    </div>
+
+    <article class="ref">
+      <div class="shots"><img src="toast-hero.jpg" alt="Hero de Toast: titular Built For Busy, campo de correo con botón Get Started y la línea Under 10 employees? Shop now" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Toast</h3><span class="tag p1">P1</span><span class="tag">esfuerzo bajo</span></div>
+        <span class="src"><a href="https://pos.toasttab.com" target="_blank" rel="noopener">pos.toasttab.com</a> · competidor POS</span>
+        <dl>
+          <dt>Qué hace</dt><dd>El formulario está dentro del hero: un solo campo y un botón. Debajo, una segunda puerta según el tamaño del negocio ("¿Menos de 10 empleados?").</dd>
+          <dt>En FlightDev</dt><dd>En el hero de Vendra (<code>components/home/Hero.tsx</code>), un campo "Tu WhatsApp" + "Quiero una demo" que envía a <code>/api/leads</code> con el producto ya puesto. Debajo: "¿Tienes varios puntos de venta? Habla con ventas". Hoy el primer paso es un botón que lleva a otra sección.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="stripe-contador.jpg" alt="Hero de Stripe con la línea PBI mundial que funciona con Stripe: 1.758188857 por ciento, que avanza en vivo" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Stripe</h3><span class="tag p1">P1</span><span class="tag">esfuerzo medio</span></div>
+        <span class="src"><a href="https://stripe.com" target="_blank" rel="noopener">stripe.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>Encima del titular, una cifra que avanza en tiempo real ("PBI mundial que funciona con Stripe: 1,758…%"). Es prueba sin adjetivos.</dd>
+          <dt>En FlightDev</dt><dd>"Más de 5.000 facturas en un solo mes" (puerta y <code>Highlights.tsx</code>) pasa a "Facturas emitidas con Vendra este mes", leída del sistema de Vendra y revalidada cada hora.</dd>
+          <dt class="warn">Condición</dt><dd>La cifra tiene que ser real. Simularla con un ritmo inventado es justo lo que <code>creative-frontend</code> prohíbe. Sin pulso ni brillo (los vigila el ratchet).</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="apple-cta-fijo.jpg" alt="Página de AirPods Pro con la pastilla fija abajo a la derecha: 249 dólares y botón Buy" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Apple, AirPods Pro</h3><span class="tag p1">P1</span><span class="tag">esfuerzo bajo</span></div>
+        <span class="src"><a href="https://www.apple.com/airpods-pro/" target="_blank" rel="noopener">apple.com/airpods-pro</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>Una pastilla con precio y "Buy" acompaña todo el scroll, abajo a la derecha. Nunca hay que volver arriba para comprar.</dd>
+          <dt>En FlightDev</dt><dd>En <code>/productos/vendra</code>, el botón flotante de WhatsApp (<code>WhatsAppButton.tsx</code>) crece a "Pedir demo" + icono de WhatsApp. Conserva sus reglas actuales: aparece tras el hero y se aparta cuando hay un formulario en pantalla. Un solo flotante, no dos.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots">
+        <img src="palantir-hero.jpg" alt="Hero de Palantir con la barra superior Read CEO Alex Karp's Letter to Shareholders" loading="lazy">
+        <img src="attio-hero.jpg" alt="Hero de Attio con barra de anuncio negra arriba del menú" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="title-row"><h3>Palantir y Attio</h3><span class="tag p1">P1</span><span class="tag">esfuerzo bajo</span></div>
+        <span class="src"><a href="https://www.palantir.com" target="_blank" rel="noopener">palantir.com</a> · <a href="https://attio.com" target="_blank" rel="noopener">attio.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>Una línea encima del menú con la novedad más reciente, enlazada a contenido propio. Dice "esto se mueve" antes del primer titular.</dd>
+          <dt>En FlightDev</dt><dd>Barra que enlaza al último caso o guía (hoy: el caso AG Cleaning o "Cómo elegir un software POS"). Se puede cerrar y lo recuerda. El texto sale de <code>content/posts.ts</code>, así no queda desactualizada.</dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <!-- P2 -->
+  <section class="group" aria-labelledby="p2">
+    <div class="group-head">
+      <span class="eyebrow">Prioridad 2 · una o dos semanas</span>
+      <h2 id="p2">Que el producto se explique solo</h2>
+      <p>Comportamientos nuevos que hacen sentir el producto antes de leerlo.</p>
+    </div>
+
+    <article class="ref">
+      <div class="shots"><img src="perplexity-home.jpg" alt="Inicio de Perplexity: la pregunta Qué quieres saber, un campo de texto y dos sugerencias" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Perplexity</h3><span class="tag">P2</span><span class="tag">esfuerzo medio</span></div>
+        <span class="src"><a href="https://www.perplexity.ai" target="_blank" rel="noopener">perplexity.ai</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>El inicio es el producto: una pregunta, un campo y dos sugerencias. No hay nada que explicar porque ya lo estás usando.</dd>
+          <dt>En FlightDev</dt><dd>Encima de la caja de prueba (<code>TryCaja.tsx</code>), "¿Qué vendes?" con fichas: Tienda, Ferretería, Restaurante, Distribuidora, Varios puntos. Elegir una cambia el catálogo de la demo y el ticket de ejemplo (<code>content/vendra-sample.ts</code>). Sin IA: un chat real pide backend, costo por consulta y moderación.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="ramp-hero.jpg" alt="Hero de Ramp: Time is money. Save both, con un documento de cuenta por pagar que se procesa en el centro" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Ramp</h3><span class="tag">P2</span><span class="tag">esfuerzo medio</span></div>
+        <span class="src"><a href="https://ramp.com" target="_blank" rel="noopener">ramp.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>En el hero, un documento contable se llena solo, campo por campo, y un contador de pagos procesados vive junto al titular.</dd>
+          <dt>En FlightDev</dt><dd>El paso que falta en <code>SaleJourney.tsx</code>: el recibo térmico se convierte en la factura electrónica DIAN y sus campos aparecen en orden (NIT, IVA, CUFE). Es la salida que ya promete la dirección v4 ("el ticket se vuelve factura").</dd>
+          <dt class="warn">No copiar</dt><dd>La cinta inferior que se desplaza sola: es una marquesina y el ratchet la prohíbe.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots">
+        <img src="linear-producto.jpg" alt="Linear: la aplicación real en una ventana oscura, con un agente que comenta y abre un cambio dentro de un issue" loading="lazy">
+        <img src="cursor-hero.jpg" alt="Cursor: la aplicación de escritorio en una ventana sobre una pintura de paisaje" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="title-row"><h3>Linear y Cursor</h3><span class="tag">P2</span><span class="tag">esfuerzo medio-alto</span></div>
+        <span class="src"><a href="https://linear.app" target="_blank" rel="noopener">linear.app</a> · <a href="https://cursor.com" target="_blank" rel="noopener">cursor.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>La interfaz real, en una ventana, con cosas pasando dentro: un agente responde, un estado cambia. Cursor pone esa ventana sobre un paisaje pintado.</dd>
+          <dt>En FlightDev</dt><dd>FleetTrack hoy es una imagen fija (<code>fleettrack-command-center.webp</code>). Rehacer el panel en HTML ligero donde 2 o 3 vehículos cambian de estado (En ruta → En taller, cierre de turno). Ponerlo sobre la cordillera en dither del footer une el producto con la identidad de FlightDev. Con movimiento reducido, cuadro fijo.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="square-pos.jpg" alt="Página de POS de Square: menú Business types y titular A POS ready for what you've got sobre un video de un comercio real" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Square</h3><span class="tag">P2</span><span class="tag">esfuerzo medio-alto</span></div>
+        <span class="src"><a href="https://squareup.com/us/en/point-of-sale" target="_blank" rel="noopener">squareup.com/point-of-sale</a> · competidor POS</span>
+        <dl>
+          <dt>Qué hace</dt><dd>"Business types" es el primer ítem del menú y cada tipo de negocio tiene su página, con video de un comercio real.</dd>
+          <dt>En FlightDev</dt><dd>Rutas <code>/productos/vendra/ferreterias</code>, <code>/restaurantes</code>, <code>/distribuidoras</code> con las mismas escenas, pero datos, objeciones y preguntas frecuentes del segmento. Suma búsquedas de cola larga ("software POS para ferretería"). Las fichas de Perplexity enlazan aquí. El trabajo es sobre todo de contenido.</dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <!-- P3 -->
+  <section class="group" aria-labelledby="p3">
+    <div class="group-head">
+      <span class="eyebrow">Prioridad 3 · firma</span>
+      <h2 id="p3">Momentos que nadie más tiene</h2>
+      <p>Para las páginas de FlightDev y FleetTrack, cuando lo anterior esté en producción.</p>
+    </div>
+
+    <article class="ref">
+      <div class="shots"><img src="palantir-warp-speed.jpg" alt="Sección Warp Speed de Palantir: titular gigante y dibujos lineales de un helicóptero, un avión y un barco rotulados Defense, Commercial e Industrial" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Palantir, Warp Speed</h3><span class="tag">P3</span><span class="tag">esfuerzo medio</span></div>
+        <span class="src"><a href="https://www.palantir.com" target="_blank" rel="noopener">palantir.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>Una palabra a tamaño de cartel y, encima, dibujos lineales de un vehículo por industria con su rótulo. Explica a quién sirve sin una lista.</dd>
+          <dt>En FlightDev</dt><dd><code>/servicios/desarrollo-software</code>: un dibujo lineal por industria donde ya hay un proyecto real (transporte → FleetTrack, comercio → Vendra, aseo → AG Cleaning), con el mismo trazo de la cordillera del footer.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="zirka-hud.jpg" alt="Zirka: fondo negro, lecturas en monoespaciada en las esquinas, regla de marcas como menú y titular abajo a la izquierda" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Zirka</h3><span class="tag">P3</span><span class="tag">esfuerzo medio</span></div>
+        <span class="src"><a href="https://www.zrk.technology" target="_blank" rel="noopener">zrk.technology</a> · Awwwards Site of the Day, 9 nov 2026</span>
+        <dl>
+          <dt>Qué hace</dt><dd>Lecturas en vivo en las esquinas (coordenadas, hora, estado) y una regla de marcas como navegación. La página se lee como un instrumento.</dd>
+          <dt>En FlightDev</dt><dd>Solo en <code>/productos/fleettrack</code>, que trata de seguir vehículos: hora en Manizales, vehículos en la demo y último evento, rotulados como datos de demostración. No en el home: la v4 retiró los instrumentos de ahí.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="vercel-hero.jpg" alt="Hero de Vercel: Agentic Infrastructure, el triángulo de la marca y una fila de logos de clientes al pie" loading="lazy"></div>
+      <div class="body">
+        <div class="title-row"><h3>Vercel</h3><span class="tag">P3</span><span class="tag">esfuerzo bajo</span></div>
+        <span class="src"><a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></span>
+        <dl>
+          <dt>Qué hace</dt><dd>Hero casi vacío y, en el borde del primer pantallazo, una fila de logos de clientes.</dd>
+          <dt>En FlightDev</dt><dd>Nombres o logos de comercios que usan Vendra justo bajo el hero. Depende de tener su permiso por escrito; es la escena 5 de la v4, todavía sin aprobar.</dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <!-- Fase 2 -->
+  <section class="group" aria-labelledby="f2">
+    <div class="group-head">
+      <span class="eyebrow">Fase 2 · competencia en Colombia y LatAm</span>
+      <h2 id="f2">Cómo piden la demo los que venden POS aquí</h2>
+      <p>Revisados en texto el 30 nov 2026: Siigo, Loggro, Treinta, Clip, Shopify POS, Square, Lightspeed y Vendty. Alegra y Bold no cargaron (sus páginas se arman con JavaScript); lo que se dice de ellas viene de búsqueda.</p>
+    </div>
+    <div class="strip">
+      <figure><img src="siigo-pos-formulario.jpg" alt="Siigo POS: titular a la izquierda y formulario de asesoría gratuita de cuatro campos a la derecha del hero" loading="lazy"><figcaption>Siigo: formulario de cuatro campos en el hero, con "¿Quién eres?" para segmentar.</figcaption></figure>
+      <figure><img src="square-precios.jpg" alt="Precios de Square: tres planes, desde 0 dólares al mes, con la nota sin comisiones ocultas ni contratos forzosos" loading="lazy"><figcaption>Square: "desde $0" con la condición escrita debajo del titular.</figcaption></figure>
+      <figure><img src="vendty-hero.jpg" alt="Hero de Vendty con Agendar demo y Hablar con ventas, y un chat abierto encima del contenido" loading="lazy"><figcaption>Vendty: dos salidas (demo y ventas). Evitar: el chat que se abre solo encima del hero.</figcaption></figure>
+      <figure><img src="loggro-popup.jpg" alt="Home de Loggro tapada por un popup de Black Week con descuentos" loading="lazy"><figcaption>Loggro: el popup de campaña tapa la página al entrar. Lo que no hay que hacer.</figcaption></figure>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Qué copiar</th><th>De quién</th><th>En FlightDev</th></tr></thead>
+        <tbody>
+          <tr><td>Precio visible en pesos con un plan ancla y la condición escrita ("pago anual")</td><td>Siigo, Treinta, Square</td><td>La escena DIAN de <code>/productos/vendra</code> ya dice "Planes desde"; falta el valor en <code>VENDRA.priceFrom</code> y su condición.</td></tr>
+          <tr><td>Una página por tipo de negocio con su propio H1 y el formulario en el hero</td><td>Siigo (<code>/sistema-pos/tiendas</code>), Square, Alegra</td><td>Confirma la idea de Square en P2: <code>/productos/vendra/ferreterias</code> y siguientes, con la caja de prueba precargada con productos del rubro.</td></tr>
+          <tr><td>DIAN con datos verificables: la resolución que aplica y la diferencia entre documento equivalente POS y factura electrónica</td><td>Siigo</td><td>Preguntas frecuentes de Vendra (<code>content/products.ts</code>). Solo con la norma revisada por el equipo.</td></tr>
+          <tr><td>Formulario corto con tipo de negocio para segmentar el lead</td><td>Loggro, Siigo</td><td><b>Hecho:</b> "Tipo de negocio" opcional en el formulario del hero, sin cambiar su altura.</td></tr>
+          <tr><td>Una frase de tranquilidad bajo el botón ("sin permanencia")</td><td>Shopify, Square</td><td>Bajo "Quiero una demo", solo si es cierto para Vendra.</td></tr>
+          <tr><td>Nadie muestra "el vendedor arma el pedido y la caja cobra con un código"</td><td>Ningún competidor revisado</td><td>Es la ventaja: va en el H1 de cada página por rubro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Evitar lo que se vio: "#1" o cifras de clientes sin fuente (Siigo, Loggro), ahorros mal calculados (Treinta, Vendty), precios que se quedan en "$—" (Clip) y mensajes de WhatsApp con campañas vencidas (Vendty).</p>
+  </section>
+
+  <!-- Fase 3 -->
+  <section class="group" aria-labelledby="f3">
+    <div class="group-head">
+      <span class="eyebrow">Fase 3 · transiciones entre páginas</span>
+      <h2 id="f3">El logo y el titular de Vendra viajan de la puerta al producto</h2>
+      <p>La v4 pedía View Transitions para el logo y el titular. Ya hay un elemento compartido: la placa de Vendra y "Vende en el piso. Cobra en la caja." aparecen igual en la puerta del home y en el hero de <code>/productos/vendra</code>. En Next 16.4 no hace falta configuración: <code>&lt;ViewTransition&gt;</code> viene de React y el flag experimental se retiró en 16.3.</p>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Transición</th><th>De → a</th><th>Cuidado</th></tr></thead>
+        <tbody>
+          <tr><td>Placa del logo de Vendra</td><td><code>Door.tsx</code> y el panel de <code>/productos</code> → <code>Hero.tsx</code></td><td>El panel también se muestra en el home: el nombre de la transición solo en la puerta, o se aborta por duplicado.</td></tr>
+          <tr><td>Titular "Vende en el piso…"</td><td><code>Door.tsx</code> → h1 de <code>Hero.tsx</code></td><td>Igualar los cortes de línea para que se transforme, no que solo se funda.</td></tr>
+          <tr><td>Nav fijo</td><td>Se queda quieto</td><td>Anclarlo con su propio nombre; si no, el nav viejo se ve como fantasma encima del nuevo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Referencias: <a href="https://developer.chrome.com/blog/google-ai-mode-view-transitions-case-study" target="_blank" rel="noopener">Google, modo IA</a> (una sola transición con sentido), <a href="https://nuxt.com" target="_blank" rel="noopener">nuxt.com</a> (un único elemento compartido) y <a href="https://www.shopify.com" target="_blank" rel="noopener">shopify.com</a> (flotante que se cierra con <code>animation-timeline: scroll()</code>). Descartado: deslizar la página entera en cada navegación. Movimiento reducido = cambio instantáneo. Se verifica con <code>npm run build</code>, porque en dev la precarga no siempre forma el morph.</p>
+  </section>
+
+  <!-- Descartadas -->
+  <section class="group" aria-labelledby="no">
+    <div class="group-head">
+      <span class="eyebrow">Revisadas y descartadas</span>
+      <h2 id="no">Lo que no conviene copiar</h2>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Referencia</th><th>Qué hace</th><th>Por qué no</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.raycast.com" target="_blank" rel="noopener">Raycast</a></td><td>Botón de descarga según tu sistema operativo.</td><td>Vendra no se descarga; no hay nada que adaptar.</td></tr>
+          <tr><td>Linear, manifiesto</td><td>Titular blanco que sigue en gris en la misma frase.</td><td>Es el titular a dos colores que <code>slop.test.ts</code> mantiene en 0.</td></tr>
+          <tr><td><a href="https://secure-the-unknown.cyera.com" target="_blank" rel="noopener">Cyera AI Guardian</a> y <a href="https://opportunity.waltonfamilyfoundation.org" target="_blank" rel="noopener">Walton Family Foundation</a></td><td>Awwwards Site of the Day (11 y 28 nov 2026). Pantalla de carga WebGL antes del contenido.</td><td>Un comerciante que llega desde Google no espera una barra de carga. Rompe el presupuesto de LCP.</td></tr>
+          <tr><td>Chat con IA tipo Perplexity</td><td>Preguntas abiertas sobre el producto.</td><td>Backend, costo por consulta y moderación. Las fichas por tipo de negocio cubren la mayoría de casos.</td></tr>
+          <tr><td><a href="https://landonorris.com" target="_blank" rel="noopener">Lando Norris</a></td><td>Awwwards Site of the Day, 17 nov 2025 (sitio del año 2025 según algunas fuentes, sin confirmar).</td><td>Sitio de un piloto; nada aplicable a un POS ni a un estudio B2B.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="sig">
+    <div class="group-head">
+      <span class="eyebrow">Siguiente paso</span>
+      <h2 id="sig">Orden sugerido</h2>
+    </div>
+    <ol class="next">
+      <li><b>Hecho:</b> captura en el hero de Vendra + bifurcación por tamaño (Toast).</li>
+      <li><b>Hecho:</b> pastilla "Pedir demo" unida a WhatsApp (Apple) y línea "En el blog" bajo la puerta del home (Palantir, Attio).</li>
+      <li>Contador real de facturas (Stripe), en cuanto Vendra exponga el conteo del mes.</li>
+      <li>Fichas "¿Qué vendes?" en la caja de prueba y después las páginas por segmento (Perplexity, Square).</li>
+      <li>Pendiente de la propia v4, sin referencia nueva: transiciones nativas entre rutas (View Transitions) para logo y titular. Hoy no están.</li>
+    </ol>
+    <p class="src">Capturas tomadas el 30 nov 2026 en el navegador de la app, a 1440 × 900 escalado. El hero de Linear y el de Raycast animan su entrada y salen vacíos en captura; de Linear se usó la vista tras el primer scroll.</p>
+  </section>
+</div>

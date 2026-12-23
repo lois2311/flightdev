@@ -16,7 +16,8 @@ function pageFiles(dir: string): string[] {
 
 const routeOf = (file: string) => '/' + relative(APP, file).split(sep).slice(0, -1).join('/');
 const pages = pageFiles(APP).map(f => ({ file: f, route: routeOf(f).replace(/^\/$/, '/') }));
-const staticPages = pages.filter(p => !p.route.includes('['));
+// The team's CRM is private: it has no place in the sitemap and sends noindex (src/proxy.ts).
+const staticPages = pages.filter(p => !p.route.includes('[') && !p.route.startsWith('/crm'));
 
 describe('site map and pages', () => {
   it('lists every static page in the sitemap and nothing that does not exist', () => {
@@ -36,7 +37,7 @@ describe('site map and pages', () => {
   it('has exactly one h1 per page source (directly or through Hero/PageHero/LegalPage/ServicePage)', () => {
     for (const p of staticPages) {
       const src = readFileSync(p.file, 'utf8');
-      const h1s = (src.match(/<h1[\s>]/g) ?? []).length + (src.match(/<(PageHero|LegalPage|Hero|ServicePage|PaperHome)[\s/>]/g) ?? []).length;
+      const h1s = (src.match(/<h1[\s>]/g) ?? []).length + (src.match(/<(PageHero|LegalPage|Hero|ServicePage|PaperHome|VendraFilm|NexoFilm)[\s/>]/g) ?? []).length;
       expect(h1s, p.route).toBe(1);
     }
   });

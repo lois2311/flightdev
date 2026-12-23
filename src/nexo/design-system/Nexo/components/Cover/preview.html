@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<style>
+  .cv { position: relative; width: 960px; height: 288px; background: var(--bg-app); overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; }
+  .ink { fill: var(--text-primary); }
+  .chispa { fill: var(--accent); }
+  .ruta { fill: var(--product-fleettrack); }
+  .tint { fill: var(--accent-subtle); }
+  .dot { fill: var(--accent-text); }
+  .lane { stroke: var(--bg-app); stroke-width: 9; }
+  .cv-text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .cv-name { margin: 0; font: 700 120px/0.92 var(--font-display); letter-spacing: -0.045em; color: var(--text-primary); }
+  .cv-tag { margin: 12px 0 0; font: 400 14px/20px var(--font-ui); color: var(--text-secondary); }
+</style>
+<div class="cv">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks (band carries three lane markings in bg-app, stroke 9 = 3.2/100 of the 288 band scale): text-primary × 2 pillars (80 = space-8+space-4 … 80×288), accent band (80 wide, 130 vertical = 36/80 of 288), product-fleettrack slab (88×192), accent-subtle tile (96×176)
+      arrangement: the "El puente" symbol scaled up and bleeding top and bottom, a FleetTrack slab bleeding off the right edge, a tint tile hung from the top edge
+      pattern: checkpoint dots (the punto de control from the T and F monograms) — "the dot is the shared signal across products"
+      steps and radii: dot pitch space-5 (24px), r 3.5 as in the 64-grid monograms; square corners like the symbol's flat polygons; gaps space-4 (16px)
+    -->
+    <rect class="tint" x="504" y="0" width="96" height="176"/>
+    <g class="dot">
+      <circle cx="528" cy="24" r="3.5"/><circle cx="552" cy="24" r="3.5"/><circle cx="576" cy="24" r="3.5"/>
+      <circle cx="528" cy="48" r="3.5"/><circle cx="552" cy="48" r="3.5"/><circle cx="576" cy="48" r="3.5"/>
+      <circle cx="528" cy="72" r="3.5"/><circle cx="552" cy="72" r="3.5"/><circle cx="576" cy="72" r="3.5"/>
+      <circle cx="528" cy="96" r="3.5"/><circle cx="552" cy="96" r="3.5"/><circle cx="576" cy="96" r="3.5"/>
+      <circle cx="528" cy="120" r="3.5"/><circle cx="552" cy="120" r="3.5"/><circle cx="576" cy="120" r="3.5"/>
+      <circle cx="528" cy="144" r="3.5"/><circle cx="552" cy="144" r="3.5"/><circle cx="576" cy="144" r="3.5"/>
+    </g>
+    <rect class="ink" x="616" y="0" width="80" height="288"/>
+    <polygon class="chispa" points="696,0 776,158 776,288 696,130"/>
+    <line class="lane" x1="700.8" y1="74.5" x2="715.2" y2="102.9"/><line class="lane" x1="728.8" y1="129.8" x2="743.2" y2="158.2"/><line class="lane" x1="756.8" y1="185.1" x2="771.2" y2="213.5"/>
+    <rect class="ink" x="776" y="0" width="80" height="288"/>
+    <rect class="ruta" x="872" y="96" width="88" height="192"/>
+  </svg>
+  <div class="cv-text">
+    <h1 class="cv-name">Nexo</h1>
+    <p class="cv-tag">Del ingreso a la entrega.</p>
+  </div>
+</div>

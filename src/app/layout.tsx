@@ -8,6 +8,7 @@ import Analytics from '@/components/site/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import JsonLd from '@/components/site/JsonLd';
+import SiteOnly from '@/components/site/SiteOnly';
 import WhatsAppButton from '@/components/site/WhatsAppButton';
 import { LOCALE, SITE_NAME, SITE_URL } from '@/config';
 import { localBusinessLd, organizationLd, websiteLd } from '@/lib/seo';
@@ -42,18 +43,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-CO" data-scroll-behavior="smooth" className={`${grotesk.variable} ${figtree.variable} ${jetbrains.variable}`}>
       <body>
         <a href="#contenido" className="sr-only z-[70] rounded-xl bg-noche px-4 py-2 font-semibold text-hueso focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
-        <JsonLd data={rootLd} />
-        <BrandNav />
+        <SiteOnly><JsonLd data={rootLd} /><BrandNav /></SiteOnly>
         <main id="contenido">{children}</main>
-        <SiteFooter />
-        <ClientFx />
-        <GlassLens />
-        <WhatsAppButton />
-        <Analytics />
-        {/* Cookieless and aggregated: runs without the consent banner. */}
-        <VercelAnalytics />
-        {/* Real-user Core Web Vitals (LCP, INP, CLS): the same field data Google ranks on. */}
-        <SpeedInsights />
+        <SiteOnly>
+          <SiteFooter />
+          <ClientFx />
+          <GlassLens />
+          <WhatsAppButton />
+          <Analytics />
+          {/* Cookieless and aggregated: runs without the consent banner. */}
+          <VercelAnalytics />
+          {/* Real-user Core Web Vitals (LCP, INP, CLS): the same field data Google ranks on. */}
+          <SpeedInsights />
+        </SiteOnly>
       </body>
     </html>
   );

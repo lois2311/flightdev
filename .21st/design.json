@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "project": {
+    "name": "flightdev",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/app/globals.css",
+      "src/app/landing.module.css"
+    ],
+    "components": [
+      "src/components/ui",
+      "src/components/home"
+    ],
+    "assets": ["src/content/media/flightdev-hero.webp"],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "--color-nube": {
+        "value": "#f6f8fb",
+        "source": "src/app/globals.css"
+      },
+      "--color-horizonte": {
+        "value": "#dcebff",
+        "source": "src/app/globals.css"
+      },
+      "--color-cielo": {
+        "value": "#2f8cff",
+        "source": "src/app/globals.css"
+      },
+      "--color-cielo-claro": {
+        "value": "#7db8ff",
+        "source": "src/app/globals.css"
+      },
+      "--color-noche": {
+        "value": "#0a1428",
+        "source": "src/app/globals.css"
+      },
+      "--color-vuelo": {
+        "value": "#0c2340",
+        "source": "src/app/globals.css"
+      },
+      "--color-superficie": {
+        "value": "#10243f",
+        "source": "src/app/globals.css"
+      },
+      "--color-borde": {
+        "value": "#1e314f",
+        "source": "src/app/globals.css"
+      },
+      "--color-hueso": {
+        "value": "#eef2f7",
+        "source": "src/app/globals.css"
+      },
+      "--color-voltaje": {
+        "value": "#b4e854",
+        "source": "src/app/globals.css"
+      },
+      "--color-voltaje-hover": {
+        "value": "#c8ec83",
+        "source": "src/app/globals.css"
+      },
+      "--color-voltaje-oscuro": {
+        "value": "#7fb52e",
+        "source": "src/app/globals.css"
+      },
+      "--color-surf-200": {
+        "value": "#152a47",
+        "source": "src/app/globals.css"
+      },
+      "--color-surf-400": {
+        "value": "#0d1d35",
+        "source": "src/app/globals.css"
+      },
+      "--color-muted": {
+        "value": "#93a4bd",
+        "source": "src/app/globals.css"
+      },
+      "--color-niebla": {
+        "value": "#c9d4e3",
+        "source": "src/app/globals.css"
+      },
+      "--color-warn": {
+        "value": "#ffb547",
+        "source": "src/app/globals.css"
+      },
+      "--color-error": {
+        "value": "#ff7a66",
+        "source": "src/app/globals.css"
+      }
+    },
+    "typography": {
+      "--font-display": {
+        "value": "var(--font-archivo), ui-sans-serif, system-ui, sans-serif",
+        "source": "src/app/globals.css"
+      },
+      "--font-body": {
+        "value": "var(--font-archivo), ui-sans-serif, system-ui, sans-serif",
+        "source": "src/app/globals.css"
+      },
+      "--font-mono": {
+        "value": "var(--font-plex-mono), ui-monospace, monospace",
+        "source": "src/app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {
+      "--radius-sm": {
+        "value": "10px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-md": {
+        "value": "14px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-lg": {
+        "value": "22px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-xl": {
+        "value": "28px",
+        "source": "src/app/globals.css"
+      }
+    },
+    "shadows": {},
+    "motion": {
+      "--ease-out-expo": {
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "source": "src/app/globals.css"
+      },
+      "--ease-standard": {
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "Cta",
+      "Radar"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "id": "carrusel-ag-cleaning-service",
+      "decision": "Integrar el carrusel con refracción en Casos de éxito, dentro del bloque oscuro de AG Cleaning Service, con las cinco capturas existentes.",
+      "source": "src/app/casos-de-exito/page.tsx"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "src/components/ui"
+    },
+    {
+      "fact": "design.colorMode:dark",
+      "source": "src/app/layout.tsx"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-11-21T21:23:26.139Z"
+}

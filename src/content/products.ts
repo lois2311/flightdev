@@ -55,6 +55,8 @@ export const VENDRA = {
     { value: '3', text: 'billeteras locales además del efectivo: Nequi, Daviplata y Bancolombia.' },
   ],
   faqs: [
+    { q: '¿Qué es un software POS?', a: 'Es el programa con el que un negocio vende, cobra y registra cada venta. Una caja registradora suma y guarda el efectivo; un POS como Vendra además deja escrito qué se vendió, quién lo vendió y cómo pagó el cliente, hace el cierre de caja y emite la factura electrónica.' },
+    { q: '¿Cuándo debo entregar factura electrónica y no tiquete POS?', a: 'Cuando la venta supera 5 UVT, que en 2026 son $261.870 antes de impuestos, y siempre que el cliente la pida. En esos casos Vendra emite la factura electrónica desde la misma caja. Tu contador te confirma qué documento le corresponde a tu negocio.' },
     { q: '¿Vendra funciona si se cae el internet?', a: 'Sí. Vendra es una aplicación web instalable: cuando la conexión falla, las ventas quedan en cola en el equipo y se envían automáticamente cuando vuelve la red. El estado de sincronización está siempre visible.' },
     { q: '¿Sirve para un negocio con un solo punto de venta?', a: 'Sí. Funciona con un punto y crece a varios puntos de la misma empresa, cada uno con sus precios, usuarios y cierres de caja.' },
     { q: '¿Qué medios de pago puedo registrar?', a: 'Efectivo y transferencias como Nequi, Daviplata y Bancolombia. Los descuentos se aplican al momento de cobrar.' },
@@ -78,8 +80,8 @@ export const VENDRA = {
   // How people say it after a recommendation. Used as schema alternateName and in llms.txt.
   aliases: ['Vendra', 'Vendra POS', 'POS Vendra', 'Vendra punto de venta'],
   seo: {
-    title: 'Vendra POS | Punto de venta y factura DIAN en Colombia',
-    description: 'Sistema POS para tiendas, ferreterías y varios almacenes en Colombia: trazabilidad de ventas, cierre de caja, Nequi, Daviplata y facturación electrónica DIAN.',
+    title: 'Software POS en Colombia con factura DIAN | Vendra POS',
+    description: 'Punto de venta para tiendas y ferreterías: el vendedor arma el pedido en el celular y la caja lo cobra con un código. Nequi, cierre de caja y factura DIAN.',
   },
 } as const;
 
@@ -136,6 +138,10 @@ export const NEXO = {
     'No sabes cuánto produjo cada bahía ni cuánto costó cada vehículo hasta que cierra el mes.',
   ],
   faqs: [
+    { q: '¿Cómo elijo un software para mi taller mecánico?', a: 'Revisa cinco cosas: que la recepción se haga con fotos desde una tablet o un celular, que el cliente pueda aprobar la cotización sin llamadas, que cada orden muestre su etapa y su responsable, que los repuestos se descuenten del inventario y que facture ante la DIAN desde la misma orden. Pide una demo con un caso de tu taller, de principio a fin.' },
+    { q: '¿Qué es una orden de trabajo digital?', a: 'Es el registro de todo lo que le pasa a un vehículo en el taller: cómo llegó, qué se le encontró, qué autorizó el cliente, qué se hizo y cuánto costó. En Nexo cada orden avanza por recepción, diagnóstico, cotización, aprobación, reparación y entrega, y queda guardada en el historial de la placa.' },
+    { q: '¿Cuánto cuesta Nexo?', a: 'Se cotiza según los módulos que actives y el tamaño de tu operación. En la demo revisamos qué necesitas primero y te enviamos el valor por escrito.' },
+    { q: '¿Sirve para un taller pequeño o de motos?', a: 'Sí. Puedes empezar con recepción, órdenes y cotizaciones, y activar lo demás cuando lo necesites. Las órdenes también reciben motos.' },
     { q: '¿Puedo usar solo Nexo Taller o solo FleetTrack?', a: 'Sí. Nexo reúne los dos módulos en una sola plataforma, pero activas primero el que tu operación necesita hoy: gestión de taller, control de flotas o ambos conectados.' },
     { q: '¿Cómo aprueba una cotización mi cliente?', a: 'Desde la orden de trabajo envías un enlace por WhatsApp. Tu cliente abre la cotización en su celular, revisa las fotos anotadas de la inspección y aprueba sin crear cuenta.' },
     { q: '¿Nexo Taller emite factura electrónica ante la DIAN?', a: 'Sí. Al cerrar la orden puedes facturar electrónicamente ante la DIAN, registrar pagos en caja y llevar el control de cartera pendiente.' },
@@ -144,8 +150,8 @@ export const NEXO = {
     { q: '¿Cómo pasamos nuestros clientes, vehículos e inventario a Nexo?', a: 'En la puesta en marcha importamos tus listados contigo y configuramos tus horarios, plantillas de WhatsApp y resolución de facturación.' },
   ],
   seo: {
-    title: 'Nexo | Software de gestión para talleres y flotas en Colombia',
-    description: 'Software especializado para talleres y flotas en Colombia: órdenes de trabajo, cotizaciones por WhatsApp, control de turnos y factura electrónica DIAN.',
+    title: 'Software para talleres mecánicos en Colombia | Nexo',
+    description: 'Recibe cada carro con fotos y mapa de daños, cotiza por enlace y factura ante la DIAN. Órdenes de trabajo por etapas, citas, WhatsApp y control de flotas.',
   },
 } as const;
 

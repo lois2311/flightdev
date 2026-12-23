@@ -1,0 +1,10 @@
+.piece { width: min(372px, 88vw, max(300px, 39svh)); }
+.phone { padding: 10px; border-radius: 46px; background: #050d1a; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 50px 80px -40px rgb(5 13 26 / .7); }
+.screen { position: relative; overflow: hidden; border-radius: 36px; background: #f5f8fc; container-type: inline-size; }
+.screen img { display: block; width: 100%; height: auto; }
+.button { position: absolute; width: 41.54%; height: 5.75%; padding: 0; border: 0; border-radius: 3cqi; background: transparent 0 0 / 0 0 no-repeat; cursor: pointer; }
+.button:hover { background-color: rgb(12 35 64 / .06); }
+.button[aria-pressed='true'] { background-size: 100% 100%; }
+.button:focus-visible { outline: 3px solid var(--color-cielo); outline-offset: 2px; }
+.total { position: absolute; top: 90.9%; right: 7.1%; min-width: 38%; padding-left: 2%; background: #fff; text-align: right; font: 600 7.2cqi/1.2 var(--font-code); letter-spacing: -.02em; color: #0c2340; }
+.said { min-height: 3em; margin: 20px 0 0; text-align: center; font-size: 1.0625rem; line-height: 1.4; text-wrap: balance; }

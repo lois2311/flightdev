@@ -1,16 +1,17 @@
+import Image from 'next/image';
 import JsonLd from '@/components/site/JsonLd';
-import Hero from '@/components/home/Hero';
-import Everything from '@/components/home/Everything';
-import Highlights from '@/components/home/Highlights';
 import Scene, { BrandPage } from '@/components/site/Scene';
 import Faq from '@/components/site/Faq';
 import TrackView from '@/components/site/TrackView';
 import TrackSectionView from '@/components/site/TrackSectionView';
-import SaleJourney from '@/components/home/SaleJourney';
-import TryCaja from '@/components/home/TryCaja';
-import QueueStory from '@/components/vendra/QueueStory';
-import SegmentLinks from '@/components/vendra/SegmentLinks';
+import VendraFilm from '@/components/vendra/VendraFilm';
+import Day from '@/components/vendra/Day';
+import RealCaja from '@/components/vendra/RealCaja';
+import Features from '@/components/vendra/Features';
+import Rubros from '@/components/vendra/Rubros';
 import LeadSection from '@/components/leads/LeadSection';
+import QuickLead from '@/components/leads/QuickLead';
+import equipo from '@/content/media/vendra/equipo.webp';
 import { waLink } from '@/config';
 import { CATALOG, cop, PRICE_PROMISE, SHOW_PRICES } from '@/content/pricing';
 import { VENDRA, getVendraConversionState } from '@/content/products';
@@ -20,6 +21,12 @@ export const metadata = pageMetadata({
   title: VENDRA.seo.title, description: VENDRA.seo.description, path: VENDRA.path, absoluteTitle: true,
   image: { url: `${VENDRA.path}/opengraph-image`, alt: 'Vendra POS: vende en el piso, cobra en la caja' },
 });
+
+const [esencial] = CATALOG.vendra.plans;
+const PRICE_FAQ = SHOW_PRICES && esencial.monthly ? [{
+  q: '¿Cuánto cuesta Vendra?',
+  a: `Desde ${cop(esencial.monthly)} al mes, más ${cop(esencial.setup!)} de instalación, con el plan ${esencial.name}: un punto de venta, vendedores y cajeros sin límite y hasta 400 facturas electrónicas al año. No sumamos IVA. Los equipos, como la impresora térmica, se compran aparte si los necesitas.`,
+}] : [];
 
 // Vendra's home (ADR-005, decision 27). Vendra context end to end: no FlightDev in the nav or menu (VENDRA_BRAND_SYSTEM.md).
 export default function VendraPage() {
@@ -32,19 +39,14 @@ export default function VendraPage() {
       <JsonLd data={softwareLd({
         name: VENDRA.name, description: VENDRA.seo.description, path: VENDRA.path, category: 'BusinessApplication',
         brand: 'Vendra', alternateName: VENDRA.aliases, featureList: VENDRA.features.map(f => f.title), audience: VENDRA.segments,
+        screenshot: '/vendra/caja-v1/d-1-2-nequi.webp',
         startingPriceCop: VENDRA.startingPriceCop,
       })} />
-      <Hero />
-
-      <Scene tone="nube" labelledBy="para-quien" pad="pb-8 lg:py-0">
-        <QueueStory />
-      </Scene>
-
-      <SaleJourney />
-      <TryCaja />
-
-      <Everything />
-      <Highlights />
+      <VendraFilm />
+      <Day />
+      <RealCaja />
+      <Features />
+      <Rubros />
 
       <Scene tone="noche" id="planes" labelledBy="dian">
         <TrackSectionView event="pricing_view" product="vendra" label="vendra-planes-dian" />
@@ -52,7 +54,7 @@ export default function VendraPage() {
           <div className="flex flex-col gap-6 lg:col-span-5">
             <h2 id="dian" className="h2">La factura sale de la misma caja.</h2>
             <p className="m-0 max-w-[48ch] text-lg leading-snug text-current/75">
-              Al cobrar, Vendra emite la factura electrónica ante la DIAN con su número y CUFE. Empiezas con lo que necesitas hoy, desde una tienda pequeña hasta varios almacenes, sin pagar por volumen que no usas.
+              Al cobrar, Vendra emite la factura electrónica ante la DIAN con su número y CUFE. Empiezas con lo que necesitas hoy, desde una tienda pequeña hasta varios almacenes, sin pagar por volumen que no usas. En un solo mes, los negocios con Vendra han emitido más de 5.000.
             </p>
             {SHOW_PRICES && <p className="m-0 max-w-[48ch] text-lg leading-snug text-current/75"><b className="font-semibold text-current">{PRICE_PROMISE[0]}</b> {PRICE_PROMISE[1]}</p>}
             {conversion.hasPriceFrom && (
@@ -100,21 +102,29 @@ export default function VendraPage() {
         </div>
       </Scene>
 
-      <Scene tone="nube" labelledBy="acompanamiento">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <h2 id="acompanamiento" className="h2 lg:col-span-6">Hablas con el equipo que hace Vendra.</h2>
-          <div className="flex flex-col gap-8 lg:col-span-5 lg:col-start-8 lg:pt-3">
-            <p className="m-0 text-lg leading-snug text-current/75">
-              Las grandes empresas de facturación atienden a demasiados clientes para acompañar bien el arranque. Nosotros configuramos Vendra contigo y sigues hablando con la misma gente después.
+      <section aria-labelledby="acompanamiento" data-nav-field="dark" className="scene-dark gutter relative isolate overflow-hidden bg-noche py-24 text-hueso lg:py-36">
+        <Image src={equipo} alt="" fill sizes="100vw" className="-z-10 object-cover object-[72%_50%] max-lg:opacity-35" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(10_20_40/.94)_30%,rgb(10_20_40/.55)_62%,rgb(10_20_40/.12))]" />
+        <div className="mx-auto max-w-[1440px]">
+          <div className="flex max-w-[560px] flex-col gap-6">
+            <h2 id="acompanamiento" className="h2">Hablas con el equipo que hace Vendra</h2>
+            <p className="m-0 text-lg leading-snug text-current/85">
+              Una persona carga contigo los productos, los puntos, los usuarios y la facturación electrónica. Después sigues hablando con la misma gente.
             </p>
-            <ul className="m-0 flex list-none flex-col border-t border-current/15 p-0">
-              {['Puesta en marcha con tus productos, puntos y usuarios', 'Configuración de la facturación electrónica', 'Soporte directo con el equipo que hace Vendra'].map(t => (
-                <li key={t} className="border-b border-current/15 py-4 font-grotesk text-xl font-medium tracking-[-.01em]">{t}</li>
-              ))}
-            </ul>
+            <div className="mt-2 flex flex-col gap-4">
+              <QuickLead product="vendra" formName="vendra-equipo" />
+              <p className="m-0 text-sm text-current/85">
+                ¿Tienes 4 o más puntos de venta?{' '}
+                <a href={waLink('Hola, tengo 4 o más puntos de venta y quiero hablar de Vendra POS.')} target="_blank" rel="noopener noreferrer"
+                  data-track="whatsapp_click" data-track-label="whatsapp-multipunto" data-product="vendra" className="font-semibold underline underline-offset-4">
+                  Habla con ventas por WhatsApp
+                </a>
+              </p>
+              <p className="m-0 text-sm text-current/70">Foto ilustrativa.</p>
+            </div>
           </div>
         </div>
-      </Scene>
+      </section>
 
       {VENDRA.testimonials.length > 0 && (
         <Scene tone="nube" labelledBy="clientes">
@@ -130,9 +140,7 @@ export default function VendraPage() {
         </Scene>
       )}
 
-      <SegmentLinks />
-
-      <Faq items={VENDRA.faqs} tone="blanco" />
+      <Faq items={[...PRICE_FAQ, ...VENDRA.faqs]} tone="blanco" />
 
       <LeadSection
         title="Pide una demo de Vendra"

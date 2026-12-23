@@ -1,0 +1,131 @@
+/* The home below the quote. The paper goes on: the quote's stub, a folded strip on the dark table, and the film's night.
+   All motion runs on the browser's scroll clock (animation-timeline): no script, nothing to fall behind the finger. Where it
+   is missing, or with reduced motion, everything rests in its final pose. `clip`, never `hidden`: hidden would take the clock. */
+
+/* ---- What happens after asking ---- */
+.after { position: relative; overflow: clip; padding: 104px clamp(20px, 5vw, 64px) 132px; border-top: 2px dashed #9aa8bd; background: #fff; color: var(--color-noche); }
+.route { --rise: 350px; position: relative; max-width: 1312px; margin: 0 auto; }
+.route h2 { position: absolute; max-width: 7ch; }
+.path, .flight { position: absolute; inset: 0 0 auto; width: 100%; height: var(--rise); }
+.path { overflow: visible; stroke: #71809a; stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; padding: 0; list-style: none; }
+.steps li { --i: 0; padding-top: calc(var(--rise) * (1 - var(--i) / 3) - 26px); }
+.steps li:nth-child(2) { --i: 1; }
+.steps li:nth-child(3) { --i: 2; }
+.stop { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-noche); color: #fff; font: 600 1.25rem/1 var(--font-grotesk); box-shadow: 0 0 0 8px #fff; }
+.steps h3 { margin: 26px 0 0; font: 600 clamp(1.5rem, 2.1vw, 1.9rem)/1.08 var(--font-grotesk); letter-spacing: -.03em; text-wrap: balance; }
+.steps p { max-width: 34ch; margin: 10px 0 0; color: #48566d; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
+.flight { pointer-events: none; }
+.flight svg { position: absolute; top: 0; right: 0; translate: 50% -50%; rotate: 30deg; }
+
+/* ---- The strip ---- */
+.table { position: relative; overflow: clip; padding: clamp(120px, 13vw, 190px) clamp(20px, 5vw, 64px) clamp(150px, 15vw, 220px); background: radial-gradient(80% 60% at 30% 20%, #1d3458, var(--color-nexo-noche) 75%); color: var(--color-hueso); }
+.table::before, .table::after, .close::after { content: ''; position: absolute; inset: auto 0 -1px; z-index: 1; height: clamp(40px, 5.6vw, 82px); background: url(/papel/v2/rasgado-nube.svg) center bottom / 100% 100% no-repeat; pointer-events: none; }
+.table::before { inset: -1px 0 auto; background-image: url(/papel/v2/rasgado.svg); transform: scaleY(-1); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; max-width: 1312px; margin: 0 auto clamp(40px, 5vw, 72px); }
+.head h2 { max-width: 13ch; }
+.all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+.all:hover { text-decoration: underline; }
+
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1312px; margin: 0 auto; perspective: 1700px; perspective-origin: 50% 35%; }
+@property --fold { syntax: '<angle>'; inherits: false; initial-value: 11deg; }
+/* A strip folded by --fold: every panel is cos(fold) as wide, and two neighbours meet on the same hinge. */
+.panel {
+  position: relative; display: flex; flex-direction: column; min-height: 600px; overflow: clip; color: var(--color-noche);
+  transform-origin: left; transform: translateX(calc(var(--hinge) * 100% * (cos(var(--fold)) - 1))) rotateY(calc(var(--side) * var(--fold)));
+}
+.panel:nth-child(even) { transform-origin: right; }
+/* The light falls from the left: panels that turn away from it darken, more the more they are folded. */
+.panel::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(4 12 28 / .02), rgb(4 12 28 / .16)); }
+.panel:nth-child(even)::before { background: linear-gradient(90deg, rgb(4 12 28 / .34), rgb(4 12 28 / .1) 55%, rgb(4 12 28 / .04)); }
+.panel[data-panel='vendra'] { background: var(--color-voltaje); }
+.panel[data-panel='nexo'] { background: #18345c; color: var(--color-hueso); }
+.panel[data-panel='ag'] { background: #fff; }
+.panel[data-panel='fleet'] { background: #1f4fbe; color: #fff; }
+.words { padding: 32px 28px 28px; }
+.brand { display: flex; align-items: center; min-height: 36px; }
+.name { display: inline-flex; align-items: center; gap: 10px; font: 600 1.25rem/1 var(--font-grotesk); letter-spacing: -.02em; }
+.words h3 { margin: 28px 0 0; font: 600 clamp(1.6rem, 2.1vw, 1.95rem)/1.02 var(--font-grotesk); letter-spacing: -.035em; text-wrap: balance; }
+.words p { margin: 12px 0 0; line-height: 1.4; text-wrap: pretty; }
+.words a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; text-underline-offset: 4px; }
+.words a::after { content: ''; position: absolute; inset: 0; z-index: 2; } /* the whole panel is the link */
+.words a:focus-visible { outline: none; }
+.words a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
+.panel:hover .words a { text-decoration: underline; }
+.art { position: relative; flex: 1; min-height: 270px; }
+.art > * { position: absolute; transition: translate .5s cubic-bezier(.16, 1, .3, 1); }
+.panel:hover .art > * { translate: 0 -8px; }
+.card { left: 50%; bottom: -34px; margin-left: -140px; width: 280px; rotate: -4deg; }
+.photo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.panel:hover .photo { translate: none; }
+.phone { top: 4px; left: 28px; width: calc(100% - 56px); height: auto; border-radius: 22px 22px 0 0; box-shadow: 0 24px 50px -18px rgb(4 12 28 / .55); }
+
+/* ---- The studio ---- */
+.arrival { transform-origin: 0 100%; }
+
+/* ---- Nightfall ---- */
+.close { --tint: 100%; --cta-bg: #fff; --cta-fg: var(--color-noche); --cta-hover: #dfe8f3; position: relative; display: grid; align-items: center; overflow: clip; min-height: min(100vh, 56.25vw); padding: 120px clamp(20px, 5vw, 64px) 220px; background: #27333f; color: #fff; }
+.close picture { position: absolute; inset: -5% 0; }
+.close img { width: 100%; height: 100%; object-fit: cover; }
+.last { position: relative; width: 100%; max-width: 1312px; margin: 0 auto; }
+.last h2 { max-width: 9ch; }
+.last p { max-width: 32ch; margin: 18px 0 28px; font-size: 1.1875rem; line-height: 1.4; text-wrap: pretty; }
+.last div { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 899px) {
+  .after { padding-block: 80px 96px; }
+  .route h2 { position: static; max-width: 9ch; }
+  .path { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+  .steps li { position: relative; padding: 0 0 44px 68px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li:not(:last-child)::before { content: ''; position: absolute; top: 22px; bottom: -22px; left: 21px; border-left: 2px dotted #71809a; }
+  .stop { position: absolute; top: 0; left: 0; box-shadow: 0 0 0 6px #fff; }
+  .steps h3 { margin: 0; padding-top: 8px; font-size: 1.5rem; }
+  .flight { inset: 100px 0 0; height: auto; }
+  .flight svg { inset: auto auto 0 22px; width: 48px; translate: -50% 0; rotate: 135deg; }
+
+}
+/* The strip hangs: one panel under the other, each opening from the crease above it. */
+@media (max-width: 1099px) {
+  .strip { grid-template-columns: minmax(0, 1fr); max-width: 860px; perspective: none; }
+  .panel, .panel:nth-child(even) { min-height: 0; transform-origin: top; transform: none; }
+  .panel::before, .panel:nth-child(even)::before { background: linear-gradient(rgb(4 12 28 / .14), transparent 90px); }
+  .panel:first-child::before { background: none; }
+  .words { padding: 30px 24px 22px; }
+  .words h3 { font-size: 1.75rem; }
+  .art { flex: none; height: 270px; }
+  .phone { left: 50%; width: 270px; margin-left: -135px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .panel { flex-direction: row; }
+  .words { flex: 1.1; padding: 44px 12px 44px 40px; }
+  .art { flex: 1; height: 350px; }
+}
+@media (max-aspect-ratio: 5/4) {
+  .close { align-items: start; min-height: max(160vw, 900px); padding-block: 112px 0; }
+  .last .btn { padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .flight { animation: climb linear both; animation-timeline: view(); animation-range: cover 18% cover 78%; }
+    .arrival { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .close img { animation: sink linear both; animation-timeline: view(); }
+    .strip { view-timeline: --strip block; }
+    .panel { animation: unfold cubic-bezier(.3, .1, .4, 1) both; animation-timeline: --strip; animation-range: entry 5% cover 50%; }
+    @media (max-width: 899px) {
+      .flight { animation-name: descend; animation-range: entry 35% cover 68%; }
+    }
+    @media (max-width: 1099px) {
+      .panel { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 62%; }
+      .panel:first-child { animation: none; }
+    }
+  }
+}
+@keyframes climb { from { transform: translate(-100%, 100%); } }
+@keyframes descend { from { transform: translateY(-100%); } }
+@keyframes arrive { from { transform: translate(-34vw, 90px) rotate(-14deg) scale(.7); } }
+@keyframes sink { from { transform: translateY(-4%); } to { transform: translateY(4%); } }
+@keyframes unfold { from { --fold: 76deg; } }
+@keyframes open { from { transform: perspective(1100px) rotateX(-68deg); } to { transform: perspective(1100px) rotateX(0); } }

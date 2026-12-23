@@ -11,7 +11,7 @@
 
 .scene { position: relative; min-height: 100vh; overflow: hidden; }
 .box { position: absolute; left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); max-width: none; container-type: inline-size; }
-canvas.box, video.box, .poster { display: none; }
+canvas.box, .poster { display: none; }
 /* The card's own grain, cut from the film's original art: compression wipes it out, and it is cheaper once than in every frame. */
 .fibre, .still::after { content: ''; position: absolute; inset: 0; background: url(/papel/v2/fibra.webp) 0 0 / 170px; pointer-events: none; }
 .fibre { display: none; }
@@ -44,7 +44,7 @@ canvas.box, video.box, .poster { display: none; }
 .order .detail + .detail { margin-top: 1.3cqw; }
 .order strong { display: block; font-weight: 600; }
 
-/* Tall screens: the vertical film, text on top, one wide action at the thumb. */
+/* Tall screens: their own film, text on top, one wide action at the thumb. */
 @media (max-aspect-ratio: 5/4) {
   .worlds { --bw: max(100vw, 56.25vh); --bh: calc(var(--bw) * 1.7778); --bx: calc((100vw - var(--bw)) * .5); --by: calc((100vh - var(--bh)) * .45); }
   .copy { top: 84px; bottom: 22px; translate: none; display: flex; flex-direction: column; align-items: flex-start; width: calc(100vw - 2 * var(--edge)); max-width: 640px; }
@@ -108,17 +108,14 @@ canvas.box, video.box, .poster { display: none; }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 5/4) {
   /* lvh: the stage must not resize while the browser's bar hides. */
-  .worlds { --bw: max(100vw, 56.25lvh); --by: calc((100lvh - var(--bh)) * .45); height: 460lvh; }
+  .worlds { --bw: max(100vw, 56.25lvh); --by: calc((100lvh - var(--bh)) * .45); height: 420lvh; }
   .stop { top: 0; }
-  .stop:nth-of-type(2) { top: 100lvh; }
-  .stop:nth-of-type(3) { top: 200lvh; }
+  .stop:nth-of-type(2) { top: 105lvh; } /* inside TALL_RESTS */
+  .stop:nth-of-type(3) { top: 205lvh; }
   .stage { height: 100lvh; }
   .copy { bottom: calc(100lvh - 100svh + 22px); }
-  canvas.box, .hint { display: none; }
-  video.box { display: block; object-fit: cover; }
-  .still { display: block; opacity: 0; will-change: opacity; transition: opacity .16s; } /* over the film: it can seek unseen */
-  .still[data-show] { opacity: 1; }
-  .still[data-show='under'] { transition: opacity 0s .16s; }
-  .stage[data-film] .still { transition: none; } /* the film starts on the very picture it replaces */
+  .hint { display: none; }
+  .still { display: block; opacity: 0; } /* leaves at once: the canvas under it shows the same picture */
+  .still[data-show] { opacity: 1; transition: opacity .16s; }
 }
 @media print { .worlds { display: none; } }

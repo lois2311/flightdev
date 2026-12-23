@@ -3,11 +3,11 @@ import JsonLd from './JsonLd';
 import Scene, { type Tone } from './Scene';
 import { faqLd } from '@/lib/seo';
 
-/** Native disclosure FAQ (keyboard and no-JS friendly) plus FAQPage structured data. */
-export default function Faq({ items, title = 'Preguntas frecuentes', tone = 'blanco' }: { items: readonly { q: string; a: string }[]; title?: string; tone?: Tone }) {
+/** Native disclosure FAQ (keyboard and no-JS friendly) plus FAQPage structured data (`ld` off where the questions are quoted from another page). */
+export default function Faq({ id, items, title = 'Preguntas frecuentes', tone = 'blanco', ld = true }: { id?: string; items: readonly { q: string; a: string }[]; title?: string; tone?: Tone; ld?: boolean }) {
   return (
-    <Scene tone={tone} labelledBy="faq-t">
-      <JsonLd data={faqLd(items)} />
+    <Scene tone={tone} id={id} labelledBy="faq-t">
+      {ld && <JsonLd data={faqLd(items)} />}
       <div className="grid gap-12 lg:grid-cols-12">
         <h2 id="faq-t" className="h2 lg:col-span-5">{title}</h2>
         <div className="border-t border-current/15 lg:col-span-7">

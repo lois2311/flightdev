@@ -1,0 +1,37 @@
+.table { display: grid; gap: 88px; margin-top: clamp(48px, 7vw, 96px); }
+.shot { display: grid; gap: 26px; align-content: start; }
+.words h3 { max-width: 18ch; margin: 0; font: 600 clamp(1.65rem, 2.3vw, 2.3rem)/1.05 var(--font-grotesk); letter-spacing: -.035em; text-wrap: balance; }
+.words p { max-width: 42ch; margin: 12px 0 0; font-size: 1.125rem; line-height: 1.45; color: rgb(12 35 64 / .78); text-wrap: pretty; }
+.words .plan { margin-top: 10px; font-size: .95rem; font-weight: 600; color: var(--color-oliva); }
+.cut { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgb(12 35 64 / .1), 0 40px 60px -38px rgb(10 26 48 / .45); }
+@media (max-width: 767px) { .conversa .cut { aspect-ratio: 1; object-fit: cover; object-position: 100% 0; } } /* the replies, at a size that reads */
+
+.rest { display: grid; gap: 56px; margin-top: clamp(88px, 11vw, 150px); }
+.rest dl { margin: 0; align-self: center; }
+.rest dl > div { padding: 22px 0; border-bottom: 1px solid rgb(12 35 64 / .16); }
+.rest dt { font: 600 1.35rem/1.2 var(--font-grotesk); letter-spacing: -.02em; }
+.rest dd { max-width: 60ch; margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.45; color: rgb(12 35 64 / .78); }
+.roll { position: relative; width: min(300px, 74vw); margin-inline: auto; rotate: -3deg; filter: drop-shadow(0 24px 26px rgb(10 26 48 / .26)); }
+.roll img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 1024px) {
+  .table { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 120px 32px; }
+  .cartera { grid-column: 1 / 13; grid-template-columns: 4fr 8fr; align-items: end; gap: 48px; }
+  .medios { grid-column: 1 / 6; padding-right: 40px; }
+  .medios .cut { max-width: 400px; }
+  .productos { grid-column: 6 / 13; align-content: end; }
+  .conversa { grid-column: 1 / 13; grid-template-columns: 8fr 4fr; align-items: end; gap: 48px; }
+  .conversa .words { order: 1; }
+  .rest { grid-template-columns: 5fr 7fr; }
+}
+
+/* The cut-outs land on the table while they come into view. Browsers without scroll timelines show them in place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cut, .roll { animation: land linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .medios .cut { --turn: -5deg; }
+    .productos .cut { --turn: 3.5deg; }
+    .conversa .cut { --turn: -2.5deg; }
+  }
+}
+@keyframes land { from { transform: translateY(90px) rotate(var(--turn, 3deg)) scale(.95); } to { transform: none; } }

@@ -152,15 +152,15 @@ describe('llms.txt, sitemap, and robots', () => {
     expect(VENDRA.seo.title.length).toBeLessThanOrEqual(62);
     expect(VENDRA.seo.description.length).toBeLessThanOrEqual(162);
     expect(VENDRA.seo.title).toMatch(/POS/i);
-    expect(VENDRA.seo.title).toMatch(/punto de venta/i);
+    expect(VENDRA.seo.description).toMatch(/punto de venta/i);
     expect(VENDRA.seo.title).toMatch(/DIAN/i);
     expect(VENDRA.seo.title).toMatch(/Colombia/i);
 
     expect(NEXO.seo.title.length).toBeLessThanOrEqual(65);
     expect(NEXO.seo.description.length).toBeLessThanOrEqual(162);
     expect(NEXO.seo.title).toMatch(/talleres/i);
-    expect(NEXO.seo.title).toMatch(/gestión/i);
-    expect(NEXO.seo.description).toMatch(/Software especializado/i);
+    expect(NEXO.seo.title).toMatch(/software/i);
+    expect(NEXO.seo.description).toMatch(/órdenes de trabajo/i);
     expect(NEXO.seo.title).toMatch(/Colombia/i);
   });
 

@@ -81,31 +81,30 @@ export default function BrandNav() {
   const path = usePathname(), onHome = path === '/';
   const product = path.startsWith(VENDRA.path) ? 'vendra' : path.startsWith(NEXO.path) ? 'nexo' : null;
 
-  // What sits under the nav: hit-test a point at the left edge of the nav band on scroll (one read per frame).
+  // What sits under the nav: hit-test a point at the left edge of the nav band. A few times a second while scrolling, not
+  // on every frame: each reading makes the browser finish its layout first, and it was the page's largest cost on phones.
   useEffect(() => {
-    let raf = 0;
+    let raf = 0, timer = 0;
     const read = () => {
-      raf = 0;
+      raf = timer = 0;
       if (dialog.current?.open) return;
       const el = document.elementsFromPoint(6, 40).find(e => !e.closest('header'));
       const b = el?.closest<HTMLElement>('[data-brand]')?.dataset.brand as NavBrand | undefined;
-      if (!el || !b) return;
+      if (!el) return;
       const label = el.closest<HTMLElement>('[data-nav-label]')?.dataset.navLabel ?? '';
       const field = el.closest<HTMLElement>('[data-nav-field]')?.dataset.navField === 'dark' ? 'dark' : 'light';
-      setCtx(c => (c.brand === b && c.label === label && c.field === field ? c : { brand: b, label, field }));
+      setCtx(c => (c.brand === (b ?? c.brand) && c.label === label && c.field === field ? c : { brand: b ?? c.brand, label, field }));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read); };
+    const onScroll = () => { timer ||= window.setTimeout(read, 120); };
+    const onContext = () => { raf ||= requestAnimationFrame(read); };
     read();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-    addEventListener(NAV_CONTEXT, onScroll);
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener(NAV_CONTEXT, onScroll); cancelAnimationFrame(raf); };
+    addEventListener(NAV_CONTEXT, onContext);
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener(NAV_CONTEXT, onContext); cancelAnimationFrame(raf); clearTimeout(timer); };
   }, [path]);
 
-  // The whole page carries the active brand (selection colour, accents).
   const tone = ctx.field === 'dark' ? 'glass' : ctx.brand === 'flightdev' ? 'paper' : 'ink', theme = tone === 'paper' ? 'light' : 'dark';
-  useEffect(() => { document.documentElement.dataset.brand = ctx.brand; }, [ctx.brand]);
-  useEffect(() => () => { delete document.documentElement.dataset.brand; }, []);
 
   const menu = product ?? 'flightdev'; // outside a product the menu lists the whole site, whatever scene is behind it
   const ctaHref = onHome ? '#cotizar' : ctx.brand === 'vendra' ? `${VENDRA.path}#demo` : ctx.brand === 'nexo' ? `${NEXO.path}#demo` : '/contacto';

@@ -22,6 +22,12 @@ Estado: **modelo de datos implementado y probado; interfaz no implementada** (AD
 | `campaigns` | Nombre, producto, canal, fuente, `utm_campaign` único, presupuesto, fechas |
 | `suppression_list` | Exclusión de comunicaciones comerciales (Ley 1581) |
 
+## Primera versión del CRM (2026-12-22)
+
+Construida en `/crm` con `0003_crm.sql`: ingreso con Supabase Auth, equipo en `crm_members`, y las pantallas Hoy, Embudo, Cotizaciones, Ficha y Nuevo lead. Se activa con `docs/CRM_PUESTA_EN_MARCHA.md`.
+
+Diferencias con la tabla de abajo, que sigue como plan: un solo rol; el registro de cambios son las propias `activities`, con `actor`; sin políticas RLS, porque el navegador nunca habla con la base; y sin segundo factor todavía. Faltan asignación, clientes, números y campañas.
+
 ## Por implementar (CRM-1…CRM-6)
 
 | ID | Entregable | Detalle |

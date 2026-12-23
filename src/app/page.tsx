@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import PaperHome from '@/components/home/PaperHome';
+import Leporello from '@/components/home/Leporello';
 import FlightDevScene from '@/components/home/FlightDevScene';
+import HomeClose from '@/components/home/HomeClose';
+import Faq from '@/components/site/Faq';
 import Scene, { BrandPage } from '@/components/site/Scene';
-import ProductPanels from '@/components/site/ProductPanels';
-import NextSteps from '@/components/site/NextSteps';
-import AgCleanOpsSection from '@/components/AgCleanOpsSection';
-import PostList, { formatDate } from '@/components/blog/PostList';
+import { formatDate } from '@/components/blog/PostList';
 import { POSTS } from '@/content/posts';
+import { NEXO, VENDRA } from '@/content/products';
 import { SOFTWARE } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
 
@@ -18,52 +19,42 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-// The paper stage presents Vendra, FlightDev and Nexo with one sheet that ends as the visitor's quote; scrolling past
-// it continues into FlightDev's home.
+// What still stands between a visitor and the quote, in the words of each product's own page.
+const DOUBTS = [
+  VENDRA.faqs.find(f => f.q.includes('internet')), VENDRA.faqs.find(f => f.q.includes('equipos')), VENDRA.faqs.find(f => f.q.includes('un solo punto')),
+  NEXO.faqs.find(f => f.q.includes('solo FleetTrack')), SOFTWARE.faqs.find(f => f.q.includes('cuesta')),
+].filter(f => f !== undefined);
+
+// One sheet of paper tells the whole home: the stage, the quote it becomes, what follows, the work already done, and the night
+// flight that leads back to the quote.
 export default function HomePage() {
   const latest = [...POSTS].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
-  const [newest] = latest;
   return (
     <>
       <PaperHome />
       <BrandPage label="FlightDev">
-        {/* Announcement: a quiet seam under the quote. */}
-        {newest && (
-          <div data-nav-field="dark" className="gutter bg-noche text-sm text-niebla">
-            <Link href={`/blog/${newest.slug}`} className="mx-auto block max-w-[1440px] py-3 underline-offset-4 hover:underline">
-              En el blog: <span className="font-semibold text-hueso">{newest.title}</span>{' '}
-              <time dateTime={newest.published} className="whitespace-nowrap">· {formatDate(newest.published)}</time>
-            </Link>
-          </div>
-        )}
+        <Leporello />
         <FlightDevScene />
-
-        <Scene tone="nube" labelledBy="productos-t" pad="pb-24 lg:pb-32">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <h2 id="productos-t" className="h2 max-w-[14ch]">Productos propios, en producción.</h2>
-            <Link href="/productos" className="inline-flex items-center gap-2 font-semibold text-(--accent) underline-offset-4 hover:underline">Ver productos <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Faq title="Antes de decidir." items={DOUBTS} tone="nube" ld={false} />
+        <Scene tone="nube" labelledBy="blog-t" pad="pb-28 lg:pb-36">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <h2 id="blog-t" className="font-grotesk text-[clamp(1.7rem,2.6vw,2.4rem)] font-semibold leading-none tracking-[-.03em]">Guías para operar mejor</h2>
+              <Link href="/blog" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-(--accent) underline-offset-4 hover:underline">Ir al blog <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </div>
+            <ul className="m-0 list-none border-t border-current/15 p-0 lg:col-span-7">
+              {latest.map(p => (
+                <li key={p.slug} className="border-b border-current/15">
+                  <Link href={`/blog/${p.slug}`} className="block py-5 hover:text-(--accent)">
+                    <span className="block text-lg font-semibold leading-snug">{p.title}</span>
+                    <time dateTime={p.published} className="mt-1 block text-current/70">{formatDate(p.published)}</time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ProductPanels />
         </Scene>
-
-        <AgCleanOpsSection />
-
-        <Scene tone="nube" labelledBy="blog-t">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <h2 id="blog-t" className="h2 max-w-[14ch]">Guías para operar mejor.</h2>
-            <Link href="/blog" className="inline-flex items-center gap-2 font-semibold text-(--accent) underline-offset-4 hover:underline">Ir al blog <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </div>
-          <PostList posts={latest} headingLevel="h3" />
-        </Scene>
-
-        <NextSteps
-          title="¿Por dónde seguimos?"
-          steps={[
-            { href: SOFTWARE.path, label: 'Tengo un proyecto', text: 'Desarrollo de software y automatización para tu operación.' },
-            { href: '/productos', label: 'Busco un producto', text: 'Vendra POS para comercios y Nexo para talleres y flotas.' },
-            { href: '/nosotros', label: 'Quiero conocerlos', text: 'Quiénes somos y cómo trabajamos, desde Manizales.' },
-          ]}
-        />
+        <HomeClose />
       </BrandPage>
     </>
   );

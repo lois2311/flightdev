@@ -1,0 +1,213 @@
+/* Nexo — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --nexo-chispa: #ff6b2c; /* Chispa: el color de nexo. Banda diagonal del símbolo, botón primario, pestaña activa, foco de marca. Relleno con texto neutral-noche encima (6.1:1); nunca como texto sobre blanco (2.8:1). */
+  --nexo-chispa-profunda: #c2410c; /* Chispa profunda: Chispa cuando tiene que ser texto o ícono sobre fondos claros (5.2:1 sobre blanco, 4.9:1 sobre fd-nube) y estado presionado del botón primario. */
+  --fd-azul-vuelo: #0c2340; /* Azul Vuelo (flightdev): tinta principal en modo claro, pilares del símbolo nexo sobre fondos claros, wordmark. */
+  --fd-azul-cielo: #2f8cff; /* Azul Cielo (flightdev): ala del avión en el endoso, anillo de foco en modo claro (3.3:1 sobre blanco). Nunca texto de párrafo. */
+  --fd-azul-cielo-claro: #7db8ff; /* Azul Cielo claro (flightdev): enlaces y foco en modo oscuro, 'dev' del endoso sobre Noche. */
+  --fd-nube: #f6f8fb; /* Nube (flightdev): fondo de la app en modo claro. */
+  --fd-horizonte: #dcebff; /* Horizonte (flightdev): fila seleccionada y fondo de info en modo claro. */
+  --fd-pista: #5b6b80; /* Pista (flightdev): texto secundario en modo claro (5.1:1 sobre fd-nube). */
+  --neutral-noche: #0a1a30; /* Noche: fondo de la app en modo oscuro y texto sobre Chispa. */
+  --neutral-superficie: #10243f; /* Superficie: tarjetas y paneles en modo oscuro. */
+  --neutral-seleccion: #163052; /* Selección: fila seleccionada y superficies elevadas en modo oscuro. */
+  --neutral-linea-oscura: #22406a; /* Línea oscura: divisores y bordes de tarjeta en modo oscuro (decorativo, no para controles). */
+  --neutral-hueso: #eef2f7; /* Hueso: texto principal en modo oscuro (15.5:1 sobre Noche) y pilares del símbolo en reversa. */
+  --neutral-niebla: #93a4bd; /* Niebla: texto secundario en modo oscuro (6.2:1 sobre Superficie). */
+  --neutral-white: #ffffff; /* Blanco: tarjetas en modo claro; tinta de la F de FleetTrack. */
+  --neutral-linea-clara: #e3eaf3; /* Línea clara: divisores y bordes de tarjeta en modo claro (decorativo). */
+  --neutral-linea-clara-fuerte: #d5deea; /* Línea clara fuerte: separadores de tabla y bordes de panel en modo claro. */
+  --neutral-ink-mono: #111111; /* Tinta única: símbolo a una tinta, impresión térmica y sellos. */
+  --product-taller: var(--nexo-chispa); /* Nexo Taller: fondo del monograma T y acento del producto. Es la misma Chispa de nexo: Taller es el producto insignia. */
+  --product-fleettrack: #2563eb; /* FleetTrack (Ruta): fondo del monograma F y botón primario dentro de FleetTrack, con texto blanco (5.2:1). Valor heredado del favicon original. */
+  --product-fleettrack-deep: #1d4ed8; /* FleetTrack profundo: hover/presionado del primario de FleetTrack y texto azul sobre fondos claros (6.3:1 sobre fd-nube). */
+  --product-fleettrack-claro: #6ea0ff; /* FleetTrack claro: texto o ícono azul de FleetTrack sobre fondos oscuros (6.0:1 sobre Superficie); product-fleettrack sobre Noche solo da 3.4:1. */
+  --placa-amarilla: #d7c71f; /* Placa colombiana particular: fondo de la placa (valor tomado de PlacaColombiana de FleetTrack). Solo en el componente Placa. */
+  --placa-filete: #f5e85b; /* Filete interior de la placa colombiana. Solo en el componente Placa. */
+  --bg-app: var(--neutral-noche); /* Fondo de cada pantalla. */
+  --surface-card: var(--neutral-superficie); /* Tarjetas, paneles, tablas, modales. */
+  --surface-raised: var(--neutral-seleccion); /* Menús, popovers y elementos sobre una tarjeta (en claro se separan con borde, no con color). */
+  --surface-selected: var(--neutral-seleccion); /* Fila o ítem seleccionado; hover de filas de tabla. */
+  --border-subtle: var(--neutral-linea-oscura); /* Borde de 1 px de tarjetas y divisores. Decorativo: no usar como único borde de un control. */
+  --border-strong: var(--neutral-linea-oscura); /* Separadores de tabla y bordes de panel. */
+  --border-control: #56729c; /* Borde de inputs, selects y botón secundario (≥3:1 sobre surface-card en ambos temas). */
+  --text-primary: var(--neutral-hueso); /* Texto principal sobre bg-app, surface-card y surface-selected (≥13:1). */
+  --text-secondary: var(--neutral-niebla); /* Texto secundario, etiquetas mono, metadatos (≥5.1:1 sobre bg-app y surface-card). */
+  --text-on-accent: var(--neutral-noche); /* Texto e íconos sobre accent (Chispa): 6.1:1. Nunca blanco sobre Chispa (2.8:1). */
+  --accent: var(--nexo-chispa); /* Relleno de acento: botón primario, pestaña activa, progreso de la OT, banda del símbolo. */
+  --accent-pressed: #e85a1d; /* Botón primario presionado. */
+  --accent-text: var(--nexo-chispa); /* Chispa como texto o ícono: 5.5:1 sobre Superficie, 5.2:1 sobre blanco. */
+  --accent-subtle: #3a2418; /* Fondo tenue de acento: chip de producto Taller, resaltado de la etapa actual. */
+  --accent-subtle-fg: #ffb38f; /* Texto sobre accent-subtle (8.4:1 oscuro, 6.4:1 claro). */
+  --focus-ring: var(--fd-azul-cielo-claro); /* Anillo de foco de teclado, 2 px por fuera del control. Azul, no Chispa, para no confundir foco con selección. */
+  --text-link: var(--fd-azul-cielo-claro); /* Enlaces en texto (5.8:1 sobre blanco). */
+  --success-fg: #3dd68c; /* Texto/ícono de estado Correcto: vehículo entregado, turno a tiempo, pago recibido. */
+  --success-bg: #16302a; /* Fondo de la píldora Correcto (success-fg encima: 7.5:1 / 4.8:1). */
+  --warning-fg: #f5b417; /* Texto/ícono de Atención: esperando repuesto, mantenimiento próximo, aprobación pendiente. Ámbar, más claro que Chispa para no confundirse con la marca. */
+  --warning-bg: #3a3222; /* Fondo de la píldora Atención (6.9:1 / 5.4:1). */
+  --danger-fg: #ff6b81; /* Texto/ícono de Error: daño detectado, OT vencida, pago rechazado. Rosado-rojo para separarse de Chispa. */
+  --danger-bg: #3d2230; /* Fondo de la píldora Error (5.2:1 / 5.6:1). */
+  --info-fg: var(--fd-azul-cielo-claro); /* Texto/ícono de Info: diagnóstico en curso, nota del asesor. */
+  --info-bg: #16335a; /* Fondo de la píldora Info (6.2:1 / 13:1). */
+  --fleettrack-accent: var(--product-fleettrack); /* Acento dentro de FleetTrack: reemplaza a accent cuando data-product=fleettrack. Texto blanco encima. */
+  --fleettrack-text: var(--product-fleettrack-claro); /* Azul de FleetTrack como texto o ícono. */
+  --shadow-overlay: 0 12px 32px rgba(0,0,0,0.5); /* Solo para modales, menús y hojas que flotan. Tarjetas y paneles van con borde, sin sombra. */
+}
+[data-theme="light"] {
+  --product-taller: var(--nexo-chispa);
+  --bg-app: var(--fd-nube);
+  --surface-card: var(--neutral-white);
+  --surface-raised: var(--neutral-white);
+  --surface-selected: var(--fd-horizonte);
+  --border-subtle: var(--neutral-linea-clara);
+  --border-strong: var(--neutral-linea-clara-fuerte);
+  --border-control: #7b889c;
+  --text-primary: var(--fd-azul-vuelo);
+  --text-secondary: var(--fd-pista);
+  --text-on-accent: var(--neutral-noche);
+  --accent: var(--nexo-chispa);
+  --accent-pressed: var(--nexo-chispa-profunda);
+  --accent-text: var(--nexo-chispa-profunda);
+  --accent-subtle: #ffede3;
+  --accent-subtle-fg: #9a3412;
+  --focus-ring: var(--fd-azul-cielo);
+  --text-link: #1c63c4;
+  --success-fg: #1f7a4a;
+  --success-bg: #e6f6ee;
+  --warning-fg: #8a5a00;
+  --warning-bg: #fff3dc;
+  --danger-fg: #b42323;
+  --danger-bg: #fde8e8;
+  --info-fg: var(--fd-azul-vuelo);
+  --info-bg: var(--fd-horizonte);
+  --fleettrack-accent: var(--product-fleettrack);
+  --fleettrack-text: var(--product-fleettrack-deep);
+  --shadow-overlay: 0 12px 28px rgba(12,35,64,0.14);
+}
+:root {
+  --space-1: 4px; /* Separación entre ícono y texto. */
+  --space-2: 8px; /* Espacio dentro de píldoras y entre controles relacionados. */
+  --space-3: 12px; /* Gap de listas y de contenido de tarjeta. */
+  --space-4: 16px; /* Padding de tarjeta y de celdas. */
+  --space-5: 24px; /* Gap entre tarjetas y padding de página en móvil. */
+  --space-6: 32px; /* Padding de página en escritorio. */
+  --space-7: 48px; /* Separación entre secciones. */
+  --space-8: 64px; /* Márgenes de portada y marketing. */
+  --radius-sm: 6px; /* Píldoras de estado cuadradas, keycaps, placas pequeñas. */
+  --radius-md: 10px; /* Botones, inputs, selects. */
+  --radius-lg: 14px; /* Tarjetas y paneles; monograma de 64 px. */
+  --radius-xl: 20px; /* Modales, hojas inferiores, bloques de marketing. */
+  --radius-pill: 999px; /* Píldoras de estado redondeadas y avatares. */
+  --radius-tile: 22%; /* Esquina de los monogramas e íconos de app (14/64, 28/120). */
+  --control-sm: 32px; /* Botones y campos compactos en tablas. */
+  --control-md: 40px; /* Altura por defecto de botones y campos en escritorio. */
+  --control-lg: 48px; /* Botones en móvil y acciones principales. */
+  --control-touch: 56px; /* Tablet en bahía y app del conductor: guantes, manos sucias. */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-ui: Figtree, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display-xl: 700 56px/60px var(--font-display); /* Portadas, landing, hero de marketing. Una vez por pantalla. */
+  --text-display-lg: 700 40px/44px var(--font-display); /* Saludo del tablero y titulares de sección en marketing. */
+  --text-title: 600 28px/34px var(--font-display); /* Título de pantalla. */
+  --text-heading: 600 20px/26px var(--font-display); /* Encabezado de tarjeta o de bloque. */
+  --text-body-lg: 400 17px/26px var(--font-ui); /* Párrafos de marketing y onboarding. */
+  --text-body: 400 15px/22px var(--font-ui); /* Texto base de la interfaz. */
+  --text-body-strong: 600 15px/22px var(--font-ui); /* Nombres de servicio, clientes, ítems de lista. */
+  --text-body-sm: 400 13px/18px var(--font-ui); /* Ayudas, metadatos en prosa, celdas densas. */
+  --text-button: 600 15px/20px var(--font-ui); /* Etiquetas de botón. */
+  --text-label: 500 11px/14px var(--font-mono); /* Etiquetas en MAYÚSCULAS con separador ·, encabezados de tarjeta, metadatos. */
+  --text-data: 500 14px/20px var(--font-mono); /* Kilometraje, códigos de OT, VIN, horas, valores en tablas (cifras tabulares). */
+  --text-data-lg: 600 28px/32px var(--font-mono); /* KPI y totales de cotización. */
+  --text-placa: 700 18px/22px var(--font-mono); /* Placa dentro del componente Placa. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data-lg {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.placa {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}

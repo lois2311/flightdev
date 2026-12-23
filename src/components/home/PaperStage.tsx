@@ -24,7 +24,7 @@ const Still = ({ wide, tall, alt }: { wide: string; tall: string; alt: string })
  * The home's first screens: one sheet of paper that the visitor folds by scrolling. It leaves Vendra's printer as a
  * receipt, folds into FlightDev's plane and opens in the workshop as Nexo's work order. With reduced motion or without
  * scripting the same three scenes stack as stills (paper.module.css).
- * data-wide: screens of scroll where a text shows. data-tall: seconds of the vertical film.
+ * data-wide: screens of scroll where a text shows. data-tall: seconds of the phones' film.
  */
 export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) => void }) {
   const root = useRef<HTMLElement>(null);
@@ -42,7 +42,6 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
           <img src={`${DIR}/001.webp`} alt="" fetchPriority="high" />
         </picture>
         <canvas width={1920} height={1080} aria-hidden="true" className={s.box} />
-        <video muted playsInline preload="none" poster={`${DIR}/v0.webp`} aria-hidden="true" tabIndex={-1} className={s.box} />
         <div aria-hidden="true" className={s.fibre} />
 
         <article data-scene="vendra" data-brand="vendra" data-nav-label="Vendra POS" data-nav-field="light" className={`${s.scene} scene-light bg-voltaje text-noche`}>
@@ -57,7 +56,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
               </p>
             </div>
           </div>
-          <div data-copy data-on="" data-wide="-1,1.5" data-tall="-1,2.9" className={s.copy}>
+          <div data-copy data-on="" data-wide="-1,1.5" data-tall="-1,5.2" className={s.copy}>
             {/* Named like Vendra's hero: on "Conocer Vendra" the plate and the line travel into the product page. */}
             <ViewTransition name="vendra-logo" share="morph" default="none">
               <span className={`${s.logo} inline-flex w-fit rounded-xl bg-noche px-4 py-3`}><VendraLogo variant="pos" theme="dark" size={24} /></span>
@@ -76,7 +75,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
 
         <article data-scene="proyectos" data-brand="flightdev" data-nav-label="Software para empresas" data-nav-field="light" className={`${s.scene} scene-light bg-nube text-noche`}>
           <div className={s.box}><Still wide="217" tall="v2" alt="Un avión de papel azul sobre una cordillera de papel" /></div>
-          <div data-copy data-wide="2.45,3.5" data-tall="7.6,11.3" className={s.copy}>
+          <div data-copy data-wide="2.45,3.5" data-tall="6.4,11.6" className={s.copy}>
             <FlightDevLogo height={34} className={s.logo} />
             <h2>Software para empresas en Colombia</h2>
             <p>Construimos el proceso que no cabe en ninguna herramienta del mercado.</p>
@@ -99,7 +98,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
               <p className={`${s.line} ${s.detail}`}>Total aprobado<strong>$1.840.000</strong></p>
             </div>
           </div>
-          <div data-copy data-wide="4,99" data-tall="13,99" className={s.copy}>
+          <div data-copy data-wide="4,99" data-tall="12.5,99" className={s.copy}>
             <NexoTallerLogo theme="dark" height={40} className={s.logo} />
             <h2>Del ingreso a la entrega.</h2>
             <p>Cada placa avanza de recepción a entrega. Tu cliente aprueba desde su celular.</p>

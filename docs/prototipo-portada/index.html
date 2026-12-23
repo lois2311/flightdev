@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prototipo de portada | flightdev</title>
+<!-- Prototipo desechable. Los precios son propuestas sin aprobar (docs/FLIGHTDEV_COMMERCE_ROADMAP.md, sección 6). -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vivo')</script>
+<link rel="preload" href="../video/el-papel/refs/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portada.css">
+</head>
+<body>
+<a class="saltar" href="#cotizar">Ir a la cotización</a>
+
+<header class="barra" data-tono="dia">
+  <a class="marca" href="#vendra" data-parada="0" aria-label="flightdev, inicio">
+    <svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><path fill="#2f8cff" d="M4 50 96 8 40 64z"/><path class="pliegue" d="M40 64 96 8 54 94z"/></svg>
+    <span>flightdev</span>
+  </a>
+  <nav aria-label="Productos">
+    <a href="#vendra" data-parada="1" aria-current="true">Vendra</a>
+    <a href="#medida" data-parada="2">A la medida</a>
+    <a href="#nexo" data-parada="3">Nexo<span class="largo">&nbsp;Taller</span></a>
+  </nav>
+  <a class="boton" href="#cotizar">Cotizar</a>
+</header>
+
+<main>
+  <section class="mundos" aria-label="Productos">
+    <div class="escenario">
+      <canvas class="lienzo" width="1920" height="1080" aria-hidden="true"></canvas>
+      <video class="lienzo" muted playsinline poster="cuadros/v0.webp" aria-hidden="true" tabindex="-1"></video>
+
+      <!-- data-u: pantallas de scroll en computador. data-t: segundos del video en celular. -->
+      <article class="escena" id="vendra">
+        <div class="lienzo">
+          <picture class="fija"><source media="(max-aspect-ratio: 5/4)" srcset="cuadros/v1.webp"><img src="cuadros/049.webp" alt="Un recibo de papel en blanco sobre fondo verde lima"></picture>
+          <div class="hoja recibo" data-u=".7-1.42" data-t="2.1-2.35">
+            <img class="linea" src="logos/vendra.svg" alt="Vendra" width="418" height="80">
+            <p class="linea plan">Plan Comercio</p>
+            <p class="linea detalle">1 punto de venta</p>
+            <p class="linea detalle">Factura electrónica, hasta 400 documentos al año</p>
+            <p class="linea total"><span>Al mes</span> <strong>$80.000</strong></p>
+          </div>
+        </div>
+        <div class="texto on" data-u="-1-1.5" data-t="0-2.9">
+          <h1>Vende en el piso. Cobra en la caja.</h1>
+          <p>Con Vendra, el vendedor no deja al cliente para ir a cobrar y las filas se mueven.</p>
+          <div class="acciones"><a class="boton" href="#cotizar" data-producto="vendra">Cotizar Vendra</a><a class="enlace" href="https://www.flightdevco.com/productos/vendra">Conocer Vendra</a></div>
+        </div>
+        <p class="pista on" data-u="-1-.25" data-t="-1-0">Baja para imprimir el recibo</p>
+      </article>
+
+      <article class="escena" id="medida">
+        <div class="lienzo"><picture class="fija"><source media="(max-aspect-ratio: 5/4)" srcset="cuadros/v2.webp"><img src="cuadros/217.webp" alt="Un avión de papel azul sobre una cordillera de papel" loading="lazy"></picture></div>
+        <div class="texto" data-u="2.45-3.5" data-t="7.6-11.3">
+          <h2>Software para empresas en Colombia</h2>
+          <p>Construimos a la medida el proceso que no cabe en ninguna herramienta del mercado.</p>
+          <div class="acciones"><a class="boton" href="#cotizar" data-producto="medida">Contar mi proyecto</a><a class="enlace" href="https://www.flightdevco.com/servicios/desarrollo-software">Cómo trabajamos</a></div>
+        </div>
+      </article>
+
+      <article class="escena noche" id="nexo">
+        <div class="lienzo">
+          <picture class="fija"><source media="(max-aspect-ratio: 5/4)" srcset="cuadros/v3.webp"><img src="cuadros/493.webp" alt="Una hoja en una tabla con gancho, junto a un taller de papel" loading="lazy"></picture>
+          <div class="hoja orden" data-u="4.55-99" data-t="20.4-99">
+            <p class="linea detalle">Orden OT-0482</p>
+            <p class="linea placa">KLM 482</p>
+            <p class="linea detalle carro">Mazda 3 Touring, 45.210 km</p>
+            <p class="linea detalle trabajo">Trabajo<strong>Cambio de pastillas y rectificación de discos</strong></p>
+            <p class="linea detalle">Total aprobado<strong>$1.840.000</strong></p>
+          </div>
+        </div>
+        <div class="texto" data-u="4-99" data-t="13-99">
+          <h2>Del ingreso a la entrega.</h2>
+          <p>Nexo Taller lleva cada placa por recepción, cotización, reparación y entrega. Tu cliente aprueba desde su celular.</p>
+          <div class="acciones"><a class="boton" href="#cotizar" data-producto="nexo">Cotizar Nexo Taller</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cotizar" id="cotizar" data-producto="vendra" aria-labelledby="t-cotizar">
+    <form class="opciones">
+      <h2 id="t-cotizar">Arma tu cotización.</h2>
+      <p class="bajada">Ves el precio completo antes de dejar tus datos.</p>
+      <fieldset><legend>¿Qué necesitas?</legend><div class="pestanas" data-grupo="producto"></div></fieldset>
+      <fieldset><legend data-leyenda>Elige el plan</legend><div class="planes" data-grupo="plan"></div></fieldset>
+      <fieldset data-pago><legend>¿Cómo prefieres pagar?</legend><div class="pestanas" data-grupo="pago"></div></fieldset>
+    </form>
+    <div class="mesa">
+      <div class="papel">
+        <img data-logo src="logos/vendra.svg" alt="Vendra" width="418" height="80">
+        <p class="marca" data-marca hidden></p>
+        <p class="fecha" data-fecha></p>
+        <div data-lineas></div>
+        <p class="gran-total"><span data-total-nombre>Primer pago</span> <output data-total>$480.000</output></p>
+        <p class="despues" data-despues></p>
+        <a class="boton" data-pedir href="#" target="_blank" rel="noopener">Pedirla por WhatsApp</a>
+        <button type="button" class="enlace" data-pdf>Guardar en PDF</button>
+      </div>
+      <p class="aviso">Prototipo. Precios propuestos, sin aprobar. IVA por confirmar.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>flightdev. Software hecho en Colombia.</p>
+  <ul><li><a href="https://www.flightdevco.com/productos/vendra">Vendra</a></li><li><a href="https://www.flightdevco.com/servicios/desarrollo-software">Desarrollo de software</a></li><li><a href="https://www.flightdevco.com/casos-de-exito">Casos de éxito</a></li><li><a href="https://www.flightdevco.com/blog">Blog</a></li><li><a href="https://www.flightdevco.com/contacto">Contacto</a></li></ul>
+</footer>
+<script src="portada.js"></script>
+</body>
+</html>

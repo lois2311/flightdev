@@ -138,8 +138,8 @@ export const breadcrumbLd = (crumbs: Crumb[]) => ({
 });
 
 // `brand` + `alternateName` let Google and AI answers resolve "Vendra", "Vendra POS" and "POS Vendra" to the same product.
-export const softwareLd = ({ name, description, path, category, brand, alternateName, featureList, audience, startingPriceCop }: {
-  name: string; description: string; path: string; category: string;
+export const softwareLd = ({ name, description, path, category, brand, alternateName, featureList, audience, screenshot, startingPriceCop }: {
+  name: string; description: string; path: string; category: string; screenshot?: string;
   brand?: string; alternateName?: readonly string[]; featureList?: readonly string[]; audience?: readonly string[];
   startingPriceCop?: number;
 }) => ({
@@ -160,6 +160,7 @@ export const softwareLd = ({ name, description, path, category, brand, alternate
   ...(alternateName?.length ? { alternateName: [...alternateName] } : {}),
   ...(featureList?.length ? { featureList: [...featureList] } : {}),
   ...(audience?.length ? { audience: audience.map(audienceType => ({ '@type': 'BusinessAudience', audienceType })) } : {}),
+  ...(screenshot ? { screenshot: abs(screenshot) } : {}),
   ...(typeof startingPriceCop === 'number' && startingPriceCop > 0
     ? { offers: { '@type': 'Offer', price: startingPriceCop, priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: abs(path) } }
     : {}),

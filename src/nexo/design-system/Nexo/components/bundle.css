@@ -1,0 +1,78 @@
+/* Nexo — componentes. Carga después de tokens.css. Solo usa tokens. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+body { background: var(--bg-app); color: var(--text-primary); font-family: var(--font-ui); margin: 0; -webkit-font-smoothing: antialiased; }
+
+/* Producto: cambia el acento */
+[data-product="fleettrack"] {
+  --accent: var(--fleettrack-accent);
+  --accent-pressed: var(--product-fleettrack-deep);
+  --accent-text: var(--fleettrack-text);
+  --text-on-accent: var(--neutral-white);
+}
+
+/* Logos que cambian con el tema */
+[data-theme="light"] .nx-only-dark, :root:not([data-theme="light"]) .nx-only-light { display: none !important; }
+
+/* ── Botón ── */
+.nx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: var(--control-md); padding: 0 var(--space-4);
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  font: 600 15px/20px var(--font-ui); cursor: pointer; white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.nx-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nx-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.nx-btn--primary { background: var(--accent); color: var(--text-on-accent); }
+.nx-btn--primary:active { background: var(--accent-pressed); }
+.nx-btn--secondary { background: transparent; color: var(--text-primary); border-color: var(--border-control); }
+.nx-btn--secondary:hover { background: var(--surface-selected); }
+.nx-btn--ghost { background: transparent; color: var(--accent-text); }
+.nx-btn--ghost:hover { background: var(--accent-subtle); }
+.nx-btn--danger { background: var(--danger-bg); color: var(--danger-fg); }
+.nx-btn--sm { height: var(--control-sm); padding: 0 var(--space-3); font-size: 13px; }
+.nx-btn--lg { height: var(--control-lg); padding: 0 var(--space-5); }
+.nx-btn--touch { height: var(--control-touch); padding: 0 var(--space-5); font-size: 17px; width: 100%; }
+.nx-btn .nx-kbd { font: 500 11px/1 var(--font-mono); opacity: .7; }
+
+/* ── Badge de estado ── */
+.nx-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
+  border-radius: var(--radius-pill); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--surface-selected); color: var(--text-secondary); white-space: nowrap;
+}
+.nx-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.nx-badge--plain::before { display: none; }
+.nx-badge--success { background: var(--success-bg); color: var(--success-fg); }
+.nx-badge--warning { background: var(--warning-bg); color: var(--warning-fg); }
+.nx-badge--danger  { background: var(--danger-bg);  color: var(--danger-fg); }
+.nx-badge--info    { background: var(--info-bg);    color: var(--info-fg); }
+.nx-badge--accent  { background: var(--accent-subtle); color: var(--accent-subtle-fg); }
+
+/* ── Placa colombiana ── */
+.nx-placa {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 92px; padding: 4px 10px 3px; border-radius: var(--radius-sm);
+  background: var(--placa-amarilla); color: var(--neutral-ink-mono);
+  border: 2px solid var(--neutral-ink-mono); box-shadow: inset 0 0 0 2px var(--placa-filete);
+  font: 700 18px/22px var(--font-mono); letter-spacing: .08em;
+}
+.nx-placa small { font: 600 8px/10px var(--font-mono); letter-spacing: .3em; }
+.nx-placa--sm { min-width: 70px; font-size: 14px; line-height: 18px; padding: 2px 8px; }
+.nx-placa--sm small { display: none; }
+
+/* ── Etapas de la OT ── */
+.nx-etapas { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nx-etapas li { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.nx-etapas li::before { content: ""; height: 4px; border-radius: 2px; background: var(--border-subtle); }
+.nx-etapas li span { font: 500 10px/12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-etapas li.is-done::before { background: var(--accent); opacity: .55; }
+.nx-etapas li.is-current::before { background: var(--accent); }
+.nx-etapas li.is-current span { color: var(--accent-text); font-weight: 600; }
+
+/* ── Tarjeta ── */
+.nx-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.nx-card__label { font: 500 11px/14px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
+.nx-meta { font: 500 11px/14px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
+.nx-data { font: 500 14px/20px var(--font-mono); font-feature-settings: "tnum", "zero"; }

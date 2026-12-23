@@ -1,0 +1,98 @@
+[
+  {
+    "cuadro": 1,
+    "prompt": "Keep this photo exactly the same: same dark navy cardstock printer, same camera, same lighting, same lime green backdrop and floor. Change only the paper in the slot: it is one single sheet, bright white, with a clean straight top edge. Remove the blue sliver that shows behind it; there is no blue anywhere in the picture and nothing blue on the printer. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-1.jpeg"
+    ]
+  },
+  {
+    "cuadro": 3,
+    "prompt": "Keep this photo exactly the same: same half-folded paper dart, same position, same angle, same size, same colours, same lime green backdrop tone. Change only one thing: the dart is floating high in the air, far from any surface, so there is no shadow of it anywhere: remove the dark shadow at the lower right and leave smooth even lime green backdrop there. No floor, no horizon line, no gradient to another colour. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-3.jpeg"
+    ]
+  },
+  {
+    "cuadro": 4,
+    "prompt": "A sharp origami paper dart plane with exactly the silhouette and colours of the reference logo image: a long pointed arrowhead seen from above, the left wing vivid azure blue, the right wing very dark midnight navy, one straight central crease, plain unprinted paper. It flies towards the upper right in the right half of the frame, high above a layered mountain range made of torn and folded cardstock in soft pale blues and whites, with one broad snow-capped volcano among the peaks and small cardstock clouds. The left half of the frame is calm, open, very pale sky blue with no objects. Bright clear morning feeling. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere. One reference image is a plain flat colour swatch: the sky must match that exact colour; do not draw the swatch itself.",
+    "reference_images": [
+      "C:/FrontProyects/flightdev/docs/video/el-papel/refs/avion.png",
+      "C:/FrontProyects/flightdev/docs/video/el-papel/refs/cielo.png"
+    ]
+  },
+  {
+    "cuadro": 5,
+    "prompt": "Keep the miniature cardstock car repair workshop, the camera, the lamp, the floor and the dark midnight navy backdrop of the first reference photo exactly the same. Change only the paper plane: it is now arriving, gliding down to land, its sharp nose pointing to the LOWER RIGHT towards the car, its tail towards the upper left, seen slightly from the side, smaller and closer to the workshop, in the upper right half of the frame. Same origami paper dart: left wing vivid azure blue, right wing dark navy, plain unprinted paper. A warm orange light from the work lamp and a thin bright rim light trace the edges of the dark wing so its whole silhouette reads clearly against the dark backdrop. The left half of the frame stays empty. Handcrafted miniature set made of matte cardstock, macro studio photography, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-5.jpeg"
+    ]
+  },
+  {
+    "cuadro": 6,
+    "prompt": "Same miniature cardstock car repair workshop as in the reference image: a simple rounded compact car of plain dark blue paper on a small orange two-post lift, one orange paper work lamp glowing warmly, deep midnight navy surroundings, no people. In the foreground, right half of the frame, a plain orange cardstock clipboard stands slightly tilted towards the camera holding one single unfolded sheet of smooth bright white paper, completely blank, with sharp fold creases still visible from having been a paper plane and one lower corner curling up to show the vivid azure blue back. The car is softly out of focus behind it. The entire left half of the frame is empty dark midnight navy backdrop. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere. One reference image is a plain flat colour swatch: the empty backdrop must match that exact colour; do not draw the swatch itself.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-5.jpeg",
+      "C:/FrontProyects/flightdev/docs/video/el-papel/refs/noche.png"
+    ]
+  },
+  {
+    "cuadro": "v1",
+    "aspect_ratio": "9:16",
+    "prompt": "Vertical 9:16 recomposition of the first reference photo, for a phone screen. Exactly the same dark navy cardstock receipt printer with one single white sheet just peeking out of its slot, same angle, same lighting, same lime green backdrop and floor. The printer is centred horizontally in the lower half of the frame and fills about three quarters of the width. The whole upper half of the frame is empty, plain, seamless lime green backdrop. No horizon line, nothing blue anywhere. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-1.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v1b",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first vertical photo exactly as it is: the same dark navy cardstock receipt printer with one white sheet just peeking out of its slot, same size, same position, same angle, same light on the printer. Change only the background: it becomes one single perfectly even flat lime green everywhere, exactly the same tone as the background of the second reference photo, from the top edge to the bottom edge, with no gradient, no darker top, no vignette, no horizon line and no visible floor edge. Only a small soft contact shadow directly under the printer. The top edge of the white sheet is one clean straight line. Absolutely NO text, letters, numerals, logos or symbols anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-v1.jpeg",
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-v3.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v3",
+    "aspect_ratio": "9:16",
+    "prompt": "Vertical 9:16 recomposition of the first reference photo, for a phone screen. Exactly the same half-folded paper dart: vivid azure blue folded wings, white open tail with the zigzag torn edge, nose pointing to the upper right. It floats centred in the lower half of the frame and fills about three quarters of the width. The whole upper half of the frame is empty. The background is one single even flat lime green everywhere, the same tone as the backdrop of the second reference photo, with no shadow of the dart, no gradient to another colour, no horizon line, no printer. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-3.jpeg",
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-v1.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v3b",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep this vertical photo exactly as it is: the same half-folded paper dart, same size, same position, same pose, same light on the paper. Change only the plain background: it becomes one very soft, seamless diagonal blend from lime green in the lower left corner to pale sky blue in the upper right corner. No horizon line, no shadow, no other objects. Absolutely NO text, letters, numerals, logos or symbols anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-v3.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v4",
+    "aspect_ratio": "9:16",
+    "prompt": "Vertical 9:16 recomposition of the first reference photo, for a phone screen. Exactly the same origami paper plane, one wing vivid azure blue and one wing very dark navy, nose pointing to the upper right, centred just below the middle of the frame and filling about two thirds of the width. Below it, in the bottom quarter, the same layered papercraft mountain range with the one broad snow-capped volcano and small cardstock clouds. The whole upper half of the frame is empty, calm, pale sky blue. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-4.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v5",
+    "aspect_ratio": "9:16",
+    "prompt": "Vertical 9:16 recomposition of the first reference photo, for a phone screen. Exactly the same miniature cardstock car repair workshop: the plain dark blue paper car raised on the small orange two-post lift, the small tool cabinet, the orange work lamp glowing warmly, now large across the bottom third of the frame. Above it, just below the middle of the frame, the same paper plane arrives with its nose pointing down to the lower right, a thin warm rim light along its dark wing. The whole upper half of the frame is empty deep midnight navy backdrop. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-5.jpeg"
+    ]
+  },
+  {
+    "cuadro": "v6",
+    "aspect_ratio": "9:16",
+    "prompt": "Vertical 9:16 recomposition of the first reference photo, for a phone screen. Exactly the same plain orange cardstock clipboard holding one single blank white sheet with sharp fold creases and its lower right corner curling up to show the vivid azure blue back. It stands slightly tilted, centred in the lower 60 percent of the frame, filling about two thirds of the width. Behind it, softly out of focus at the bottom right, part of the same workshop of the second reference photo: dark blue paper car on the orange lift and the glowing orange lamp. The upper 40 percent of the frame is empty deep midnight navy backdrop. Handcrafted miniature set made entirely of matte cardstock and folded paper, crisp creases, visible paper fibre, macro studio photography, soft large key light from the upper left, editorial stop-motion look. Every surface is plain and unprinted: absolutely NO text, letters, words, numerals, labels, logos, symbols, licence plates or codes anywhere.",
+    "reference_images": [
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-6.jpeg",
+      "C:/Users/luise/flow-mcp-out/ElPapel/cuadro-v5.jpeg"
+    ]
+  }
+]

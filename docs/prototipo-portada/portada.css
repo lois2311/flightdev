@@ -1,0 +1,177 @@
+@font-face { font-family: Figtree; src: url(../video/el-papel/refs/figtree.woff2); font-weight: 300 900; font-display: swap }
+@font-face { font-family: 'Space Grotesk'; src: url(../video/el-papel/refs/space-grotesk.woff2); font-weight: 300 700; font-display: swap }
+:root {
+  --noche: #0a1428; --nexo: #0a1a30; --hueso: #eef2f7; --papel: #fff; --gris: #48566d; --filo: #d5dde8;
+  --cielo: #2f8cff; --enlace: #1c63c4; --voltaje: #b4e854; --chispa: #ff6b2c;
+  --orilla: clamp(20px, 4.6vw, 88px); --sale: cubic-bezier(.16, 1, .3, 1);
+  /* La caja del video cubre la pantalla; todo lo que va sobre la hoja se mide contra ella (cqw). */
+  --bw: max(100vw, 177.78vh); --bx: calc((100vw - var(--bw)) * .72); --by: calc((100vh - var(--bw) * .5625) * .5);
+}
+*, ::before, ::after { box-sizing: border-box }
+* { margin: 0 }
+html { background: var(--papel); scroll-padding-top: 0 }
+html.vivo { scroll-behavior: smooth }
+body { color: var(--noche); font: 400 1.0625rem/1.5 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+h1, h2 { font: 600 1em/.98 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.04em; text-wrap: balance }
+a { color: inherit }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--cielo); outline-offset: 3px; border-radius: 6px }
+.saltar { position: fixed; z-index: 20; left: 16px; top: -80px; padding: 12px 18px; background: var(--noche); color: #fff; border-radius: 8px }
+.saltar:focus { top: 12px }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--noche); color: #fff; font: 600 1.0625rem/1 Figtree, sans-serif; text-decoration: none; white-space: nowrap; transition: background .18s, color .18s, transform .18s var(--sale) }
+.boton:hover { background: #1b2c4c }
+.boton:active { transform: scale(.97) }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 1rem/1.2 Figtree, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer }
+.enlace:hover { text-decoration-thickness: 2px }
+
+/* Barra */
+.barra { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; padding: 0 var(--orilla); background: #fff; transition: color .35s, background .35s }
+.vivo .barra { position: fixed; inset: 0 0 auto; background: transparent }
+.vivo .barra[data-tono=papel] { background: rgb(255 255 255 / .94) }
+.barra[data-tono=noche] { color: var(--hueso) }
+.marca { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 1.25rem/1 'Space Grotesk', sans-serif; letter-spacing: -.03em; text-decoration: none }
+.pliegue { fill: #0c2340; transition: fill .35s }
+[data-tono=noche] .pliegue { fill: #7db8ff }
+.barra nav { display: flex; gap: clamp(14px, 2.4vw, 36px); margin-left: auto }
+.barra nav a { position: relative; display: flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none }
+.barra nav a::after { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--sale) }
+.barra nav a:hover::after, .barra nav a[aria-current]::after { transform: scaleX(1) }
+.barra .boton { min-height: 44px; padding: 0 22px }
+.barra[data-tono=noche] .boton, .noche .boton { background: var(--chispa); color: var(--nexo) }
+.barra[data-tono=noche] .boton:hover, .noche .boton:hover { background: #ff8450 }
+
+/* Escenario */
+.escena { position: relative; min-height: 100vh; overflow: hidden }
+.noche { color: var(--hueso) }
+.lienzo { position: absolute; left: var(--bx); top: var(--by); width: var(--bw); height: calc(var(--bw) * .5625); container-type: inline-size }
+canvas.lienzo, video.lienzo { display: none; object-fit: cover }
+.fija, .fija img { display: block; width: 100%; height: 100% }
+.vivo .mundos { height: 750vh }
+.vivo .escenario { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #a9d65c }
+.vivo canvas.lienzo { display: block; background: url(cuadros/001.webp) center/cover }
+.vivo .escena { position: absolute; inset: 0; min-height: 0; pointer-events: none }
+.vivo .fija { display: none }
+
+.texto { position: absolute; left: var(--orilla); top: 50%; translate: 0 -50%; container-type: inline-size; width: min(620px, calc(var(--bx) + var(--bw) * .455 - var(--orilla))) }
+.texto h1, .texto h2 { font-size: 12.4cqi }
+.texto p { max-width: 34ch; margin-top: 22px; font-size: clamp(1.125rem, 1.3vw, 1.5rem); line-height: 1.42; text-wrap: pretty }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 30px }
+.pista { position: absolute; left: var(--orilla); bottom: 34px; font-weight: 500 }
+.vivo .texto, .vivo .pista { opacity: 0; transform: translateY(26px); transition: opacity .16s, transform .2s ease-in }
+.vivo .texto.on, .vivo .pista.on { opacity: 1; transform: none; transition: opacity .5s .06s, transform .8s .06s var(--sale) }
+.vivo .texto.on a { pointer-events: auto }
+
+/* Tinta sobre la hoja: la matriz sigue los bordes del papel en el cuadro quieto. */
+.hoja { position: absolute; transform-origin: 0 0; mix-blend-mode: multiply; color: var(--nexo); line-height: 1.3 }
+.recibo { left: 47.6cqw; top: 10.6cqw; width: 26.3cqw; height: 37cqw; padding: 3.4cqw 2.7cqw; font-size: 1.32cqw }
+.recibo img { width: 11cqw; height: auto }
+.recibo .plan { margin: 3cqw 0 .9cqw; font: 600 2.2cqw/1.1 'Space Grotesk', sans-serif; letter-spacing: -.03em }
+.recibo .detalle + .detalle { margin-top: .4cqw }
+.recibo .total { margin-top: 2.4cqw; padding-top: 1.5cqw; border-top: .12cqw dashed #6b7a92; white-space: nowrap }
+.recibo .total strong { display: block; font: 600 4.9cqw/1.05 'Space Grotesk', sans-serif; letter-spacing: -.05em }
+.orden { left: 51.1cqw; top: 10cqw; width: 24.45cqw; height: 38.5cqw; padding: 5.4cqw 2.2cqw 0 2.4cqw; transform: matrix(1, .0297, -.1203, 1, 0, 0); font-size: 1.35cqw }
+.orden .placa { margin: .5cqw 0 .7cqw; font: 600 4.1cqw/1 'Space Grotesk', sans-serif; letter-spacing: -.02em }
+.orden .trabajo { margin: 2.2cqw 0 1.1cqw }
+.orden strong { display: block; font-weight: 600 }
+/* Se imprime a pasos, como una térmica; al plegarse la hoja, la tinta sale de una. */
+.vivo .hoja { visibility: hidden; transition: visibility 0s .12s } .vivo .hoja.on { visibility: visible; transition: none }
+.vivo .linea { clip-path: inset(0 0 100% 0); opacity: 0; transition: opacity .1s, clip-path 0s .1s }
+.vivo .on .linea { clip-path: inset(-10%); opacity: 1; transition: clip-path .26s steps(5) }
+.vivo .on .linea:nth-child(2) { transition-delay: .12s } .vivo .on .linea:nth-child(3) { transition-delay: .24s }
+.vivo .on .linea:nth-child(4) { transition-delay: .36s } .vivo .on .linea:nth-child(5) { transition-delay: .5s }
+
+/* Cotización: la hoja rasgada sube y tapa el escenario */
+.cotizar { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); background: var(--papel) }
+.vivo .cotizar { margin-top: -100vh }
+.vivo .cotizar::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: clamp(44px, 6.2vw, 90px); background: url(logos/rasgado.svg) center bottom/100% 100% no-repeat; pointer-events: none }
+.opciones { padding: 108px var(--orilla) 64px }
+.opciones h2 { font-size: clamp(2.5rem, 4vw, 4.2rem) }
+.bajada { margin-top: 16px; font-size: 1.1875rem; color: var(--gris) }
+fieldset { min-width: 0; margin-top: 32px; padding: 0; border: 0 }
+legend { padding: 0; margin-bottom: 12px; font-weight: 600 }
+label { cursor: pointer }
+input { appearance: none; position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+label:has(:focus-visible) { outline: 3px solid var(--cielo); outline-offset: 3px }
+.pestanas { display: inline-flex; flex-wrap: wrap; gap: 8px }
+.pestanas label { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--filo); border-radius: 999px; font-weight: 500; transition: background .18s, color .18s, border-color .18s }
+.pestanas label:hover { border-color: var(--noche) }
+.pestanas label:has(:checked) { background: var(--noche); border-color: var(--noche); color: #fff }
+.planes { border-top: 1.5px solid var(--noche) }
+.planes label { position: relative; display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 14px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--filo) }
+.planes label::before { content: ''; width: 20px; height: 20px; border: 1.5px solid #71809a; border-radius: 50%; transition: border-width .18s, border-color .18s }
+.planes label:has(:checked)::before { border: 6px solid var(--noche) }
+.planes b { font: 600 1.25rem/1.2 'Space Grotesk', sans-serif; letter-spacing: -.02em }
+.planes .precio { font-weight: 600; font-variant-numeric: tabular-nums }
+.planes small { grid-column: 2 / -1; font-size: 1rem; color: var(--gris); text-wrap: pretty }
+
+.mesa { position: relative; display: grid; align-content: center; justify-items: center; gap: 22px; min-height: 100vh; padding: 104px 24px 40px; background: radial-gradient(90% 70% at 30% 30%, #bdea68, #a5d357 70%); transition: background-color .35s }
+[data-producto=medida] .mesa { background: radial-gradient(90% 70% at 30% 25%, #e3f2fb, #bfdcec 75%) }
+[data-producto=nexo] .mesa { background: radial-gradient(90% 70% at 30% 25%, #1d3458, #0a1a30 75%); color: var(--hueso) }
+.papel { position: relative; width: min(440px, 100%); padding: 40px 36px 34px; color: var(--nexo); --esquina: 54px;
+  background: linear-gradient(90deg, transparent 49.7%, rgb(20 40 80 / .07) 50%, transparent 52%), linear-gradient(transparent 49.8%, rgb(20 40 80 / .06) 50%, transparent 51.5%), linear-gradient(118deg, #fff 40%, #f1f4f8 60%, #fbfcfe);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--esquina)), calc(100% - var(--esquina)) 100%, 0 100%) }
+.papel:has([data-pdf][hidden]) { padding-bottom: 76px }
+.papel::after { content: ''; position: absolute; right: 0; bottom: 0; width: var(--esquina); height: var(--esquina); background: linear-gradient(135deg, #1a78c2 8%, #58b4f0 50%, transparent 50.5%) }
+.papel img { display: block; width: auto; height: 34px }
+.fecha { margin: 14px 0 22px; color: var(--gris) }
+.papel dl { display: grid; grid-template-columns: 1fr auto; gap: 9px 18px; padding: 18px 0; border-top: 1.5px dashed #9aa8bd }
+.papel dt.fuerte { font-weight: 600; grid-column: 1 / -1 } .papel dt.nota { grid-column: 1 / -1; color: var(--gris); text-wrap: balance }
+.papel dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums }
+.gran-total { padding-top: 18px; border-top: 1.5px dashed #9aa8bd }
+.gran-total output { display: block; font: 600 clamp(2.5rem, 4.2vw, 3.4rem)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.despues { min-height: 1.5em; margin: 6px 0 22px; color: var(--gris) }
+.papel .boton { width: 100%; background: var(--noche); color: #fff } .papel .boton:hover { background: #1b2c4c }
+.papel .enlace { margin-top: 6px }
+.imprime { animation: imprime .42s steps(9) }
+@keyframes imprime { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+.aviso { max-width: 440px; font-size: 1rem; text-align: center }
+
+footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 36px var(--orilla); background: var(--noche); color: var(--hueso) }
+footer p { align-self: center }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 0; list-style: none }
+footer a { display: flex; align-items: center; min-height: 44px; text-underline-offset: 4px }
+
+/* Celular y vertical: el video corre solo de escena en escena */
+@media (max-aspect-ratio: 5/4) {
+  :root { --bw: max(100vw, 56.25vh); --bw: max(100vw, 56.25lvh); --bx: calc((100vw - var(--bw)) * .5); --by: calc((100vh - var(--bw) * 1.7778) * .45); --by: calc((100lvh - var(--bw) * 1.7778) * .45) }
+  .lienzo { height: calc(var(--bw) * 1.7778) }
+  .vivo .mundos { height: 460vh; height: 460lvh }
+  .vivo .escenario { height: 100vh; height: 100lvh }
+  .vivo .cotizar { margin-top: -100vh; margin-top: -100lvh }
+  .vivo canvas.lienzo { display: none } .vivo video.lienzo { display: block; transition: opacity .16s }
+  .pista { display: none }
+  .texto { top: 84px; bottom: calc(100vh - 100svh + 22px); bottom: calc(100lvh - 100svh + 22px); translate: none; display: flex; flex-direction: column; width: calc(100vw - 2 * var(--orilla)); max-width: 640px }
+  .texto h1, .texto h2 { font-size: clamp(2.1rem, 12.6cqi, 5rem) }
+  .texto p { max-width: 38ch; margin-top: 14px; font-size: clamp(1.0625rem, 2.6vw, 1.5rem) }
+  .acciones { margin-top: auto } .acciones .boton { width: 100% } .acciones .enlace { display: none }
+  .recibo { left: 40cqw; top: 68.9cqw; width: 36.5cqw; height: 57.9cqw; padding: 5cqw 3cqw 0 3.4cqw; transform: matrix(.989, .153, -.323, .946, 0, 0); font-size: 3.5cqw }
+  .recibo img { width: 19cqw } .recibo .plan { margin: 4cqw 0 0; font-size: 4cqw } .recibo .detalle { display: none }
+  .recibo .total { margin-top: 5cqw; padding-top: 3cqw } .recibo .total strong { font-size: 7.3cqw }
+  .orden { left: 18.6cqw; top: 82cqw; width: 35.4cqw; height: 69cqw; padding: 8cqw 3cqw 0 3.4cqw; transform: matrix(1, .02, -.068, 1, 0, 0); font-size: 3.7cqw }
+  .orden .carro, .orden .trabajo { display: none } .orden .placa { margin: 1cqw 0 5cqw; font-size: 7cqw }
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .barra { height: 64px; gap: 12px; padding: 0 14px } .barra .marca span { display: none }
+  .barra nav { gap: clamp(9px, 3.2vw, 24px); margin: auto; font-size: .9375rem; white-space: nowrap } .barra .boton { padding: 0 15px; font-size: .9375rem }
+  .cotizar { grid-template-columns: minmax(0, 1fr) } .opciones { padding: 84px 20px 56px } .mesa { min-height: 0; padding: 56px 16px 48px } .papel { padding: 34px 26px 30px }
+}
+@media (max-width: 389px) { .barra .largo { display: none } }
+@media (max-width: 349px) { .barra { gap: 8px; padding: 0 12px } .barra nav, .barra .boton { font-size: .875rem } .barra .boton { padding: 0 12px } }
+@media (max-aspect-ratio: 5/4) and (max-height: 640px) { .texto p { display: none } }
+@media (max-width: 599px) { .pestanas { gap: 6px } .pestanas label { padding: 0 14px } }
+
+/* Celular acostado */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .texto { top: 74px; translate: none } .texto h1, .texto h2 { font-size: 10.6cqi } .texto p { margin-top: 12px; font-size: 1rem } .acciones { margin-top: 16px } .acciones .enlace, .pista { display: none } .acciones .boton { min-height: 46px }
+}
+
+/* Sin movimiento: tres escenas quietas, una debajo de otra */
+html:not(.vivo) .barra { color: var(--noche) } html:not(.vivo) .pista { display: none }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important } }
+
+@media print {
+  body > *:not(main), .mundos, .opciones, .aviso, .papel .boton, .papel .enlace, .cotizar::before { display: none !important }
+  .cotizar { display: block; margin: 0 !important } .mesa { display: block; min-height: 0; padding: 0; background: none !important; color: #000 } .papel { width: 100%; clip-path: none; background: none } .papel::after { display: none }
+}
