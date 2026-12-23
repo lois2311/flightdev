@@ -59,6 +59,8 @@ const YEARLY_DISCOUNT = 0.15;
 export const planOf = (product: ProductId, id: string): Plan => CATALOG[product].plans.find(p => p.id === id) ?? CATALOG[product].plans[0];
 export const cop = (n: number) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('es-CO')}`;
 
+export const QUOTE_DAYS = 15;
+
 export type Quote = { total: number | null; lines: { label: string; amount: number }[]; note: string };
 
 /** First payment for a plan. `total: null` means there is no public price: the page offers a conversation instead of a number. */

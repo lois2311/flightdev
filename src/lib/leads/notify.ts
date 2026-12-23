@@ -1,4 +1,5 @@
-import { PRODUCTS, type LeadInput } from './schema';
+import { cop } from '@/content/pricing';
+import { PRODUCTS, type LeadInput, type QuoteRecord } from './schema';
 
 export type NotifyEnv = { resendKey?: string; to?: string; from?: string };
 
@@ -12,18 +13,24 @@ const digits = (phone: string) => {
  * Plain text on purpose: every field is visitor input, so there is no HTML to inject into.
  * Never throws: a failed notification must not fail the lead (it is already stored in Supabase).
  */
-export async function notifyNewLead(v: LeadInput, env: NotifyEnv, fetchImpl: typeof fetch = fetch): Promise<boolean> {
+export async function notifyNewLead(v: LeadInput, env: NotifyEnv, fetchImpl: typeof fetch = fetch, quote?: QuoteRecord): Promise<boolean> {
   if (!env.resendKey || !env.to) return false;
   const product = PRODUCTS.find(p => p.value === v.product)?.label ?? v.product;
   const name = [v.firstName, v.lastName].filter(Boolean).join(' ');
-  const reply = `https://wa.me/${digits(v.phone)}?text=${encodeURIComponent(`Hola ${v.firstName}, te escribo de ${product} por la solicitud que nos dejaste.`)}`;
+  const reply = `https://wa.me/${digits(v.phone)}?text=${encodeURIComponent(`Hola ${v.firstName}, te escribo de ${product} por ${quote ? `la cotización ${quote.number} que pediste` : 'la solicitud que nos dejaste'}.`)}`;
   const a = v.attribution;
   const line = (label: string, value?: string) => (value ? `${label}: ${value}` : null);
   const text = [
-    `Nuevo lead: ${product}`,
+    `${quote ? 'Nueva cotización' : 'Nuevo lead'}: ${product}`,
     '',
+    ...(quote ? [
+      `Número: ${quote.number}`,
+      `Plan: ${quote.plan_name}`,
+      quote.total === null ? 'Precio: por definir con el cliente' : `Primer pago: ${cop(quote.total)} (pago ${quote.pay}), válida hasta ${quote.valid_until}`,
+      '',
+    ] : []),
     line('Nombre', name),
-    line('Negocio', v.company + (v.businessType ? ` (${v.businessType})` : '')),
+    line('Negocio', v.company && v.company + (v.businessType ? ` (${v.businessType})` : '')),
     line('WhatsApp', v.phone),
     line('Responder por WhatsApp', reply),
     line('Correo', v.email),
@@ -45,7 +52,7 @@ export async function notifyNewLead(v: LeadInput, env: NotifyEnv, fetchImpl: typ
         to: env.to.split(',').map(s => s.trim()),
         ...(v.email ? { reply_to: v.email } : {}),
         // Subject lines carry no contact data, so inbox previews and notifications stay discreet.
-        subject: `Nuevo lead de ${product}: ${v.company}`.slice(0, 120),
+        subject: (quote ? `Nueva cotización de ${product}: ${quote.plan_name}, ${quote.number}` : `Nuevo lead de ${product}: ${v.company}`).slice(0, 120),
         text,
       }),
       signal: AbortSignal.timeout(8000),

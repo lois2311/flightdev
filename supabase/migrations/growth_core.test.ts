@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { quoteRecord, toRpcPayload, validateLead } from '@/lib/leads/schema';
 
 const MIGRATION = ['./0001_growth_core.sql', './0002_phone_first_leads.sql'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 const IP = 'a'.repeat(64);
@@ -112,6 +113,21 @@ describe('0001_growth_core migration', () => {
     expect(await createLead({ ...phoneOnly, phone: '+57 3155508627', ip_hash: 'b'.repeat(64) })).toBe('duplicate');
     expect(await createLead({ ...phoneOnly, phone: '3001112233', ip_hash: 'c'.repeat(64) })).toBe('created');
     expect(await count('contacts')).toBe(2);
+  });
+
+  it('keeps a quote on the lead, and a second one from the same person in the history', async () => {
+    const send = (plan: string, number: string) => {
+      const r = validateLead({ firstName: 'Ana', phone: '3001234567', consent: true, quote: { product: 'vendra', plan, pay: 'mensual' } });
+      if (!r.ok) throw new Error('fixture must be valid');
+      return createLead(toRpcPayload(r.value, IP, quoteRecord(r.value.quote!, number)));
+    };
+    expect(await send('comercio', 'COT-AAAAA')).toBe('created');
+    expect(await send('conversa', 'COT-BBBBB')).toBe('duplicate');
+    const { rows } = await db.query<{ n: string; total: number }>(`select details #>> '{quote,number}' as n, (details #>> '{quote,total}')::int as total from leads`);
+    expect(rows).toEqual([{ n: 'COT-AAAAA', total: 499_900 }]);
+    const again = (await db.query<{ body: string }>(`select body from activities where type = 'form_resubmission'`)).rows[0].body;
+    expect(JSON.parse(again).details.quote).toMatchObject({ number: 'COT-BBBBB', plan: 'conversa', total: 869_900 });
+    expect(await count('companies')).toBe(0);
   });
 
   it('gives client roles no table access and no RPC access', async () => {

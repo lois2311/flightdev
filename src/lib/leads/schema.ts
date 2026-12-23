@@ -1,4 +1,5 @@
 // Lead contract shared by the form (progressive validation) and the API route (authoritative validation).
+import { CATALOG, planOf, quote, QUOTE_DAYS, type Pay, type ProductId } from '@/content/pricing';
 
 export const PRODUCTS = [
   { value: 'vendra', label: 'Vendra POS' },
@@ -21,6 +22,11 @@ export type Attribution = {
   source?: string; medium?: string; campaign?: string; content?: string; term?: string; landingPage?: string; referrer?: string;
 };
 
+/** What the visitor chose on the home's quote. The browser never sends an amount: the server works it out again. */
+export type QuoteChoice = { product: ProductId; plan: string; pay: Pay };
+/** Nexo is stored under the key its pipeline already has. */
+export const LEAD_PRODUCT: Record<ProductId, Product> = { vendra: 'vendra', software: 'software', nexo: 'fleettrack' };
+
 export type LeadInput = {
   firstName: string;
   lastName: string;
@@ -37,6 +43,7 @@ export type LeadInput = {
   consent: boolean;
   marketingOptIn: boolean;
   attribution: Attribution;
+  quote?: QuoteChoice;
 };
 
 export type FieldErrors = Partial<Record<keyof LeadInput, string>>;
@@ -50,6 +57,12 @@ const ATTR_KEYS = ['source', 'medium', 'campaign', 'content', 'term', 'landingPa
 // eslint-disable-next-line no-control-regex
 const str = (v: unknown) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uD800-\uDFFF]/gu, '').trim() : '');
 const oneOf = <T extends readonly string[]>(list: T, v: string) => v === '' || (list as readonly string[]).includes(v);
+
+function readQuote(raw: unknown): QuoteChoice | null {
+  const q = raw as Partial<Record<keyof QuoteChoice, unknown>>, product = str(q.product) as ProductId;
+  if (!Object.hasOwn(CATALOG, product) || !CATALOG[product].plans.some(p => p.id === q.plan)) return null;
+  return { product, plan: q.plan as string, pay: q.pay === 'anual' ? 'anual' : 'mensual' };
+}
 
 export function validateLead(raw: unknown): Validation {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -73,13 +86,17 @@ export function validateLead(raw: unknown): Validation {
   };
 
   const e: FieldErrors = {};
+  if (r.quote && typeof r.quote === 'object') {
+    const q = readQuote(r.quote);
+    if (q) { v.quote = q; v.product = LEAD_PRODUCT[q.product]; } else e.quote = 'Vuelve a elegir el plan.';
+  }
   if (!v.firstName) e.firstName = 'Escribe tu nombre.';
   else if (v.firstName.length > 80) e.firstName = 'Máximo 80 caracteres.';
   if (v.lastName.length > 80) e.lastName = 'Máximo 80 caracteres.';
-  if (!v.company) e.company = 'Escribe el nombre de tu empresa o negocio.';
+  if (!v.company && !v.quote) e.company = 'Escribe el nombre de tu empresa o negocio.';
   else if (v.company.length > 120) e.company = 'Máximo 120 caracteres.';
   if (!v.phone) e.phone = 'Escribe tu WhatsApp para responderte.';
-  else if (!PHONE_RE.test(v.phone)) e.phone = 'Revisa el número (solo dígitos, espacios o +).';
+  else if (!PHONE_RE.test(v.phone) || v.phone.replace(/\D/g, '').length < 7) e.phone = 'Revisa el número (solo dígitos, espacios o +).';
   if (v.email && (!EMAIL_RE.test(v.email) || v.email.length > 160)) e.email = 'Revisa el correo.';
   if (v.position.length > 80) e.position = 'Máximo 80 caracteres.';
   if (!PRODUCTS.some(p => p.value === v.product)) e.product = 'Elige qué te interesa.';
@@ -89,16 +106,27 @@ export function validateLead(raw: unknown): Validation {
   if (!oneOf(FLEET_RANGES, v.vehicles)) e.vehicles = 'Elige una opción de la lista.';
   if (!oneOf(FLEET_RANGES, v.drivers)) e.drivers = 'Elige una opción de la lista.';
   const needsMessage = v.product === 'software' || v.product === 'automation' || v.product === 'other';
-  if (needsMessage && v.message.length < 10) e.message = 'Cuéntanos un poco más (mínimo 10 caracteres).';
+  if (needsMessage && !v.quote && v.message.length < 10) e.message = 'Cuéntanos un poco más (mínimo 10 caracteres).';
   if (v.message.length > 1500) e.message = 'Máximo 1.500 caracteres.';
   if (!v.consent) e.consent = 'Necesitamos tu autorización para tratar tus datos y responderte.';
 
   return Object.keys(e).length ? { ok: false, errors: e } : { ok: true, value: v };
 }
 
+/** The quote as it stood that day, prices included: a later tariff must not rewrite what the client was offered. */
+export function quoteRecord(c: QuoteChoice, number: string, now = Date.now()) {
+  const q = quote(c.product, c.plan, c.pay), priced = q.total !== null;
+  return {
+    number, product: c.product, plan: c.plan, plan_name: planOf(c.product, c.plan).name, pay: priced ? c.pay : null, ...q,
+    valid_until: priced ? new Date(now + QUOTE_DAYS * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }) : null,
+  };
+}
+export type QuoteRecord = ReturnType<typeof quoteRecord>;
+
 /** Shape stored by public.create_lead (snake_case, product-specific details in jsonb). */
-export function toRpcPayload(v: LeadInput, ipHash: string | null) {
-  const details: Record<string, string> = {};
+export function toRpcPayload(v: LeadInput, ipHash: string | null, record?: QuoteRecord) {
+  const details: Record<string, string | QuoteRecord> = {};
+  if (record) details.quote = record;
   if (v.product === 'vendra' && v.pointsOfSale) details.points_of_sale = v.pointsOfSale;
   if (v.product === 'fleettrack' && v.vehicles) details.vehicles = v.vehicles;
   if (v.product === 'fleettrack' && v.drivers) details.drivers = v.drivers;

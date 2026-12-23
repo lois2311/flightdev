@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { waLink } from '@/config';
 import { track } from '@/lib/analytics';
 import { readAttribution } from '@/lib/attribution';
+import { postLead } from '@/lib/leads/post';
 import { FLEET_BUSINESS, VENDRA_BUSINESS, validateLead, type Product } from '@/lib/leads/schema';
-import { postLead } from './LeadForm';
 
 type Key = 'firstName' | 'company' | 'phone' | 'consent';
 const ORDER: Key[] = ['firstName', 'company', 'phone', 'consent'];

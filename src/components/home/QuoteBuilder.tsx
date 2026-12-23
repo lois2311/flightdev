@@ -8,11 +8,12 @@ import FlightDevLogo from '@/components/site/FlightDevLogo';
 import TrackSectionView from '@/components/site/TrackSectionView';
 import VendraLogo from '@/components/vendra/VendraLogo';
 import { NexoTallerLogo } from '@/components/nexo/NexoMarks';
-import { CONTACT_EMAIL, SITE_URL, waLink } from '@/config';
-import { CATALOG, cop, planOf, PRICE_PROMISE, PRICES_APPROVED, quote, SHOW_PRICES, type Pay, type ProductId } from '@/content/pricing';
+import { CONTACT_EMAIL, SITE_URL } from '@/config';
+import { CATALOG, cop, planOf, PRICE_PROMISE, PRICES_APPROVED, quote, QUOTE_DAYS, SHOW_PRICES, type Pay, type ProductId } from '@/content/pricing';
 import { NEXO, VENDRA } from '@/content/products';
 import { SOFTWARE } from '@/content/services';
 import { NAV_CONTEXT, reducedMotion } from '@/lib/fx';
+import QuoteRequest from './QuoteRequest';
 import s from './quote.module.css';
 
 const PRODUCTS: { id: ProductId; caption: string; page: string; more: string; logo: (height: number) => ReactNode }[] = [
@@ -47,16 +48,16 @@ export default function QuoteBuilder({ product, onProduct }: { product: ProductI
   const [pay, setPay] = useState<Pay>('mensual');
   const [touched, setTouched] = useState(false);
   const [until, setUntil] = useState('');
+  const [numbers, setNumbers] = useState<Record<string, string>>({}); // one per quote already sent in this visit
   const item = CATALOG[product], brand = PRODUCTS.find(p => p.id === product)!, plan = planOf(product, picked[product] ?? item.preferred), q = quote(product, plan.id, pay);
-  const priced = q.total !== null;
+  const priced = q.total !== null, id = `${product}-${plan.id}-${pay}`, number = numbers[id];
 
   // The page is static: the date belongs to the visitor's day, not to the build's.
-  useEffect(() => setUntil(new Date(Date.now() + 15 * 864e5).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })), []);
+  useEffect(() => setUntil(new Date(Date.now() + QUOTE_DAYS * 864e5).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })), []);
   useEffect(() => { dispatchEvent(new Event(NAV_CONTEXT)); }, [product]); // the nav takes the chosen product's brand
 
-  const message = priced
-    ? `Hola, quiero esta cotización: ${item.name}, plan ${plan.name}, pago ${pay}. Primer pago: ${cop(q.total!)}.`
-    : product === 'software' ? `Hola, quiero hablar de un proyecto: ${plan.name}.` : `Hola, quiero cotizar ${item.name}, plan ${plan.name}.`;
+  const ask = priced ? 'Quiero esta cotización' : product === 'software' ? 'Quiero hablar de un proyecto' : 'Quiero cotizar';
+  const detail = product === 'software' ? plan.name : `${item.name}, plan ${plan.name}${priced ? `, pago ${pay}. Primer pago: ${cop(q.total!)}` : ''}`;
 
   return (
     <section id="cotizar" aria-labelledby="cotizar-t" data-own-whatsapp data-brand={product === 'software' ? 'flightdev' : product} data-nav-label="Cotización" data-nav-field="light" className={`${s.quote} scene-light`}>
@@ -105,9 +106,9 @@ export default function QuoteBuilder({ product, onProduct }: { product: ProductI
       </form>
 
       <div className={s.desk} data-product={product}>
-        <div className={`${s.sheet} ${priced ? '' : s.noPdf}`}>
+        <div className={s.sheet}>
           {brand.logo(product === 'vendra' ? 34 : 38)}
-          <p className={s.date}>{priced ? `Cotización válida ${until ? `hasta el ${until}` : 'por 15 días'}` : 'Propuesta por definir'}</p>
+          <p className={s.date}>{number && <><b>{priced ? 'Cotización' : 'Solicitud'} {number}</b><br /></>}{priced ? `${number ? 'Válida' : 'Cotización válida'} ${until ? `hasta el ${until}` : `por ${QUOTE_DAYS} días`}` : 'Propuesta por definir'}</p>
           <div key={`${plan.id}-${pay}`} className={touched ? s.print : ''}>
             <dl>
               <dt className={s.strong}>{product === 'software' ? plan.name : `Plan ${plan.name}`}</dt>
@@ -117,10 +118,7 @@ export default function QuoteBuilder({ product, onProduct }: { product: ProductI
           </div>
           <p className={s.total}>{priced ? 'Primer pago' : 'Precio'} <strong>{priced ? <Amount value={q.total!} /> : 'A cotizar'}</strong></p>
           <p className={s.after}>{q.note}{priced && plan.extra && <><br />{plan.extra}</>}{plan.apart && <><br /><b>Se paga aparte:</b> {plan.apart}</>}</p>
-          <a href={waLink(message)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="cotizador" data-product={product} className={`btn ${s.send}`}>
-            {priced ? 'Pedirla por WhatsApp' : 'Hablar por WhatsApp'}
-          </a>
-          {priced && <button type="button" onClick={savePdf} className={s.pdf}>Guardar en PDF</button>}
+          <QuoteRequest choice={{ product, plan: plan.id, pay }} priced={priced} ask={ask} detail={detail} number={number} onNumber={n => setNumbers(p => ({ ...p, [id]: n }))} onPdf={savePdf} />
           <p className={s.issuer}>Cotización de FlightDev, Manizales, Colombia. {CONTACT_EMAIL}. {SITE_URL.replace(/^https?:\/\//, '')}</p>
         </div>
         {priced && !PRICES_APPROVED && <p className={s.draft}>Precios propuestos, sin aprobar. Solo se ven en desarrollo.</p>}

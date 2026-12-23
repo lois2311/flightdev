@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleLeadRequest } from './intake';
-import { validateLead } from './schema';
+import { quoteRecord, validateLead } from './schema';
 import { notifyNewLead } from './notify';
 
 const ENV = { supabaseUrl: 'https://db.example.co', serviceRoleKey: 'service-key', ipSalt: 'salt' };
@@ -93,7 +93,61 @@ describe('handleLeadRequest', () => {
   });
 });
 
+describe('a quote from the home', () => {
+  const QUOTE = { firstName: 'Ana', phone: '3001234567', consent: true, elapsedMs: 9000, website: '', quote: { product: 'vendra', plan: 'comercio', pay: 'mensual', total: 1 } };
+
+  it('is stored with the server price, never the one the browser sent, and answers with its number', async () => {
+    const fetchImpl = rpc(200, { status: 'created' });
+    const res = await handleLeadRequest(post(QUOTE), ENV, fetchImpl);
+    const { quote } = await res.json();
+    expect(quote).toMatch(/^COT-[2-9A-Z]{5}$/);
+    const { payload } = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(payload).toMatchObject({ product_interest: 'vendra', first_name: 'Ana', details: { quote: { number: quote, plan: 'comercio', pay: 'mensual', total: 499_900 } } });
+    expect(payload.details.quote.lines).toHaveLength(2);
+  });
+
+  it('needs no company or message, and files Nexo under its own pipeline without a price', async () => {
+    const fetchImpl = rpc(200, { status: 'created' });
+    for (const [product, plan] of [['nexo', 'profesional'], ['software', 'saas']]) {
+      expect((await handleLeadRequest(post({ ...QUOTE, quote: { product, plan } }), ENV, fetchImpl)).status).toBe(201);
+    }
+    const sent = (fetchImpl.mock.calls as unknown as [string, RequestInit][]).map(c => JSON.parse(c[1].body as string).payload);
+    expect(sent.map(p => [p.product_interest, p.details.quote.total, p.details.quote.valid_until])).toEqual([['fleettrack', null, null], ['software', null, null]]);
+  });
+
+  it('rejects a plan that does not exist and still asks for name, WhatsApp and consent', () => {
+    for (const quote of [{ product: 'vendra', plan: 'gratis' }, { product: 'constructor', plan: 'x' }, {}]) {
+      const r = validateLead({ ...QUOTE, quote });
+      expect(r.ok ? {} : r.errors).toHaveProperty('quote');
+    }
+    const r = validateLead({ quote: QUOTE.quote });
+    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(['consent', 'firstName', 'phone']);
+  });
+
+  it('gives dropped spam a number too, so a bot cannot tell', async () => {
+    const fetchImpl = rpc(200, { status: 'created' });
+    const res = await handleLeadRequest(post({ ...QUOTE, website: 'http://spam' }), ENV, fetchImpl);
+    expect((await res.json()).quote).toMatch(/^COT-/);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('reaches the sales inbox with number, plan and price', async () => {
+    const r = validateLead(QUOTE);
+    if (!r.ok) throw new Error('fixture must be valid');
+    const send = vi.fn(async () => new Response('{}', { status: 200 }));
+    await notifyNewLead(r.value, { resendKey: 're_test', to: 'ventas@x.co' }, send, quoteRecord(r.value.quote!, 'COT-AB3CD', Date.parse('2026-12-22T15:00:00Z')));
+    const body = JSON.parse((send.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.subject).toContain('COT-AB3CD');
+    expect(body.text).toContain('$499.900 (pago mensual), válida hasta 2027-01-06');
+    expect(body.text).not.toContain('Negocio');
+  });
+});
+
 describe('validateLead', () => {
+  it('asks again for a phone the database would refuse', () => {
+    for (const phone of ['-------', '(300) 12', '   ']) expect(validateLead({ ...VALID, phone }).ok).toBe(false);
+  });
+
   it('requires a message only for open-ended products', () => {
     const r = validateLead({ ...VALID, product: 'software', businessType: '' });
     expect(r.ok ? {} : r.errors).toHaveProperty('message');

@@ -1,7 +1,7 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomInt } from 'node:crypto';
 import { metric, waitUntil } from '@vercel/functions';
 import { track } from '@vercel/analytics/server';
-import { toRpcPayload, validateLead } from './schema';
+import { quoteRecord, toRpcPayload, validateLead } from './schema';
 import { notifyNewLead, type NotifyEnv } from './notify';
 
 export type IntakeEnv = { supabaseUrl?: string; serviceRoleKey?: string; ipSalt?: string; notify?: NotifyEnv };
@@ -14,7 +14,12 @@ const RPC_TIMEOUT_MS = 8000;
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 // Same answer for created, duplicate and silently-dropped spam: the endpoint never reveals what it stored.
-const accepted = () => json(201, { ok: true });
+// A quote gets its number even when nothing was stored, for the same reason.
+const accepted = (quote?: string) => json(201, { ok: true, quote });
+
+// Read aloud over the phone, so no 0/O, 1/I/L or 5/S. It names a quote; it never gives access to one.
+const LETTERS = '2346789ABCDEFGHJKMNPQRTUVWXYZ';
+const quoteNumber = () => 'COT-' + Array.from({ length: 5 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
 
 // Logs carry no PII: event, status and error code only.
 // utm_medium is visitor-controlled: only known values become a tag/property, so cardinality stays bounded.
@@ -56,10 +61,12 @@ export async function handleLeadRequest(req: Request, env: IntakeEnv, fetchImpl:
 
   const honeypot = typeof body.website === 'string' && body.website.trim() !== '';
   const tooFast = typeof body.elapsedMs !== 'number' || body.elapsedMs < MIN_FILL_MS;
-  if (honeypot || tooFast) return accepted();
+  const number = body.quote ? quoteNumber() : undefined;
+  if (honeypot || tooFast) return accepted(number);
 
   const result = validateLead(body);
   if (!result.ok) return json(400, { error: 'validation', fields: result.errors });
+  const record = result.value.quote && number ? quoteRecord(result.value.quote, number) : undefined;
 
   if (!env.supabaseUrl || !env.serviceRoleKey || !env.ipSalt) {
     logError('not_configured', {});
@@ -74,7 +81,7 @@ export async function handleLeadRequest(req: Request, env: IntakeEnv, fetchImpl:
     res = await fetchImpl(`${env.supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/create_lead`, {
       method: 'POST',
       headers: { apikey: env.serviceRoleKey, authorization: `Bearer ${env.serviceRoleKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ payload: toRpcPayload(result.value, ipHash) }),
+      body: JSON.stringify({ payload: toRpcPayload(result.value, ipHash, record) }),
       signal: AbortSignal.timeout(RPC_TIMEOUT_MS),
     });
   } catch (err) {
@@ -97,11 +104,11 @@ export async function handleLeadRequest(req: Request, env: IntakeEnv, fetchImpl:
   if (status === 'created') {
     const { product, attribution } = result.value;
     const medium = channel(attribution.medium);
-    metric('leads.created', 1, { product, medium });
+    metric('leads.created', 1, { product, medium, kind: record ? 'quote' : 'form' });
     // Speed to lead: sales hears about it within seconds. Runs after the response, so the visitor never waits on email.
-    waitUntil(notifyNewLead(result.value, env.notify ?? {}));
+    waitUntil(notifyNewLead(result.value, env.notify ?? {}, fetch, record));
     // Web Analytics conversion, filterable by product and channel. A failure here must never cost the visitor their lead.
     await track('lead_created', { product, medium, landing: attribution.landingPage?.slice(0, 80) }, { request: req }).catch(() => {});
   }
-  return accepted();
+  return accepted(number);
 }
