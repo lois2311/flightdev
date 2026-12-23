@@ -30,7 +30,7 @@ export default function GlassLens() {
   return (
     <svg aria-hidden="true" width="0" height="0" className="pointer-events-none absolute">
       <filter id="lente" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feImage href="/papel/v1/lente.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feImage href="/papel/v2/lente.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
         {SPLIT.map(({ channel, scale, keep }) => [
           <feDisplacementMap key={`${channel}-bend`} in="SourceGraphic" in2="map" scale={scale} xChannelSelector="R" yChannelSelector="G" />,
           <feColorMatrix key={channel} type="matrix" values={keep} result={channel} />,

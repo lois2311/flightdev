@@ -4,7 +4,7 @@
   position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); scroll-margin-top: -96px;
   background: #fff; color: var(--color-noche); font-size: 1.0625rem; line-height: 1.5;
 }
-.quote::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: clamp(44px, 6.2vw, 90px); background: url(/papel/v1/rasgado.svg) center bottom / 100% 100% no-repeat; pointer-events: none; }
+.quote::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: clamp(44px, 6.2vw, 90px); background: url(/papel/v2/rasgado.svg) center bottom / 100% 100% no-repeat; pointer-events: none; }
 .quote p, .quote dl, .quote dd { margin: 0; }
 
 .choices { padding: 108px var(--edge) 64px; }

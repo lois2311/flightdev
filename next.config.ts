@@ -29,7 +29,7 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
-      // The home's film frames never change under the same folder: a new film goes in /papel/v2.
+      // The home's film frames never change under the same folder: a new film goes in the next one (/papel/v3).
       { source: '/papel/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },

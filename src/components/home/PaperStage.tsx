@@ -14,9 +14,9 @@ import s from './paper.module.css';
 const RECEIPT = planOf('vendra', 'comercio');
 
 const Still = ({ wide, tall, alt }: { wide: string; tall: string; alt: string }) => (
-  <picture className={s.still}>
+  <picture data-still className={s.still}>
     <source media={TALL} srcSet={`${DIR}/${tall}.webp`} />
-    <img src={`${DIR}/${wide}.webp`} alt={alt} loading="lazy" />
+    <img src={`${DIR}/${wide}.webp`} srcSet={`${DIR}/${wide}.webp 1920w, ${DIR}/x/${wide}.webp 2560w`} sizes="100vw" alt={alt} loading="lazy" fetchPriority="low" />
   </picture>
 );
 
@@ -43,6 +43,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
         </picture>
         <canvas width={1920} height={1080} aria-hidden="true" className={s.box} />
         <video muted playsInline preload="none" poster={`${DIR}/v0.webp`} aria-hidden="true" tabIndex={-1} className={s.box} />
+        <div aria-hidden="true" className={s.fibre} />
 
         <article data-scene="vendra" data-brand="vendra" data-nav-label="Vendra POS" data-nav-field="light" className={`${s.scene} scene-light bg-voltaje text-noche`}>
           <div className={s.box}>

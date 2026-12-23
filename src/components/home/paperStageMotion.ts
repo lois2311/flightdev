@@ -1,11 +1,12 @@
 // Scroll engine for the home's paper stage. One sheet is Vendra's receipt, FlightDev's plane and Nexo's work order.
 // Wide screens: scroll position picks a frame of the film and draws it on a canvas (reversible, never blocks scroll).
-// Tall screens: each scene has its second of the vertical film; the video plays up to it.
-// Assets live in public/papel/v1 (cached for a year: a new film needs a new folder). Recipe: docs/video/el-papel/GUION.md.
+// Tall screens: each scene rests on a still. Going down, the vertical film plays from one to the next; going up crosses
+// to the still at once, because a phone takes up to a second to seek and nothing may wait for that.
+// Assets live in public/papel/v2 (cached for a year: a new film needs a new folder). Recipe: docs/video/el-papel/GUION.md.
 
 import { NAV_CONTEXT } from '@/lib/fx';
 
-export const DIR = '/papel/v1';
+export const DIR = '/papel/v2';
 /** Same query as the `max-aspect-ratio` blocks in paper.module.css. */
 export const TALL = '(max-aspect-ratio: 5/4)';
 const FPS = 24;
@@ -13,6 +14,9 @@ const FPS = 24;
 /** Frames of the 24 fps film that exist on disk: all of them where the sheet folds, one of every two or four elsewhere. */
 export const FRAMES: readonly number[] = [[1, 100, 1], [101, 180, 2], [181, 250, 4], [251, 384, 2], [385, 440, 1], [441, 501, 2]]
   .flatMap(([from, to, step]) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step));
+
+/** Frames where a scene is read standing still. They also exist at 2560 px (/x) for dense screens: moving, 1920 is plenty. */
+export const SHARP: readonly number[] = FRAMES.filter(n => n === 20 || n === 49 || (n >= 193 && n <= 255) || (n >= 481 && n <= 493));
 
 // Screens scrolled -> second of the film. Where the second barely moves, the sheet waits still to be read.
 const ROUTE: readonly (readonly [number, number])[] = [[0, 0.8], [0.7, 2], [1.5, 2], [2.6, 8], [3.4, 10.6], [4.55, 20], [5.5, 20.5]];
@@ -46,7 +50,10 @@ export function mountPaperStage(root: HTMLElement): () => void {
   /* ---- Frames ---- */
   // Kept as Blobs: createImageBitmap(blob) decodes off the main thread; from an image element it blocks it (15 fps against 60).
   const blobs = new Map<number, Blob>(), bitmaps = new Map<number, ImageBitmap | null>();
-  let drawn = 1, decoding = 0, loading = false, opening = 0;
+  let drawn = 1, decoding = 0, loading = false, opening = 0, crisp = 0;
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const dense = !saver && canvas.clientWidth * devicePixelRatio > 1920;
+  if (dense) { canvas.width = 2560; canvas.height = 1440; }
   const load = (n: number) => blobs.has(n) ? undefined : fetch(`${DIR}/${String(n).padStart(3, '0')}.webp`, { signal })
     .then(r => (r.ok ? r.blob() : Promise.reject(r.status))).then(b => { blobs.set(n, b); wake(); }).catch(() => {});
 
@@ -63,7 +70,6 @@ export function mountPaperStage(root: HTMLElement): () => void {
     requestAnimationFrame(open);
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true, signal }));
     // A sparse pass first, so a jump to any scene has something close to draw. Data savers stop there.
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const queue = [...FRAMES.filter((_, i) => i % 8 === 0), ...(saver ? [] : FRAMES)];
     await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length && !signal.aborted) await load(queue.shift()!); }));
   }
@@ -89,41 +95,59 @@ export function mountPaperStage(root: HTMLElement): () => void {
       if (b && Math.abs(n - target) < Math.abs(best - target)) best = n;
       if (Math.abs(FRAMES.indexOf(n) - i) > reach && n !== best) release(n);
     }
-    if (best !== drawn) { ctx.drawImage(bitmaps.get(best)!, 0, 0); drawn = best; canvas.dataset.ready = ''; }
+    if (best !== drawn) { ctx.drawImage(bitmaps.get(best)!, 0, 0, canvas.width, canvas.height); drawn = best; crisp = 0; canvas.dataset.ready = ''; }
+  }
+  /** The scroll stopped on a scene: the same frame again, with every pixel the screen has. */
+  async function sharpen(n: number) {
+    crisp = n;
+    const b = await fetch(`${DIR}/x/${String(n).padStart(3, '0')}.webp`, { signal }).then(r => r.blob()).then(createImageBitmap).catch(() => null);
+    if (b && crisp === n) ctx.drawImage(b, 0, 0, canvas.width, canvas.height);
+    b?.close();
   }
   const release = (n: number) => { bitmaps.get(n)?.close(); bitmaps.delete(n); };
 
   /* ---- Vertical film ---- */
-  const poster = root.querySelector('source')!;
-  let scene = -1, film: Promise<void> | null = null, filmUrl = '', rewinding = false;
-  // Fetched whole (1 MB): going back to a scene needs seeking, and this way it never waits on the network.
-  const loadFilm = () => film ??= fetch(`${DIR}/vertical${video.canPlayType('video/mp4; codecs="av01.0.08M.08"') ? '.av1' : ''}.mp4`, { signal })
-    .then(r => r.blob()).then(b => new Promise<void>(done => {
-      for (const n of [1, 2, 3]) new Image().src = `${DIR}/v${n}.webp`; // the stills a rewind crosses to
-      video.addEventListener('loadeddata', () => done(), { once: true, signal });
+  const stills = [...root.querySelectorAll<HTMLElement>('[data-still]')];
+  let scene = -1, still = -1, ready = false, filmUrl = '';
+  /** Shows still `n`, or the film with -1. Those before it stay ready underneath, so a crossfade never lets the film through. */
+  const cover = (n: number) => {
+    still = n;
+    stage.toggleAttribute('data-film', n < 0);
+    stills.forEach((el, i) => { if (i > n) delete el.dataset.show; else el.dataset.show = i === n ? 'top' : 'under'; });
+    wake();
+  };
+  /** The scene as a picture, now. The film finds its place underneath, however long the phone takes. */
+  function rest(n: number) {
+    cover(n);
+    video.pause();
+    if (ready && Math.abs(video.currentTime - TALL_STOPS[n]) > 0.05) video.currentTime = TALL_STOPS[n];
+  }
+  // Fetched whole (1 MB), so that playing never waits on the network.
+  const loadFilm = () => {
+    if (filmUrl) return;
+    filmUrl = 'loading';
+    fetch(`${DIR}/vertical${video.canPlayType('video/mp4; codecs="av01.0.08M.08"') ? '.av1' : ''}.mp4`, { signal }).then(r => r.blob()).then(b => {
+      video.addEventListener('loadeddata', () => { ready = true; if (still < 0) void go(scene); else rest(still); }, { once: true, signal });
       video.src = filmUrl = URL.createObjectURL(b);
       video.load();
-    }));
-  async function playTo(next: number) {
-    if (next === scene) return;
+    }).catch(() => { if (scene >= 0) rest(scene); }); // the stills tell the same story
+  };
+  async function go(next: number) {
+    const from = scene, stop = TALL_STOPS[next], at = video.currentTime;
     scene = next;
-    try { await loadFilm(); } catch { return; } // the poster and every text stay
-    if (next !== scene || signal.aborted) return;
-    const stop = TALL_STOPS[next], gap = stop - video.currentTime; // the browser rounds the second it was sent to
-    if (gap > 0.05) {
-      video.playbackRate = Math.min(4, Math.max(1.2, gap / 3.6)); // every step takes about 3.6 s
-      try { await video.play(); } catch { if (next === scene) video.currentTime = stop; } // low-power mode refuses autoplay
-    } else if (gap < -0.05 && !rewinding) {
-      video.pause(); rewinding = true;
-      poster.srcset = `${DIR}/v${next + 1}.webp`; // what shows through while the film rewinds
-      video.style.opacity = '0';
-      setTimeout(() => {
-        video.addEventListener('seeked', () => { rewinding = false; video.style.opacity = ''; const now = scene; scene = -1; void playTo(now); }, { once: true, signal });
-        video.currentTime = TALL_STOPS[scene];
-      }, 160);
+    if (!ready && from < 0 && next === 0) return; // first load: the poster stays until the printer can run
+    const placed = still < 0 || Math.abs(at - TALL_STOPS[still]) < 0.1; // the film is where the picture says
+    if (!ready || next < from || video.seeking || !placed || at > stop) return rest(next);
+    video.playbackRate = Math.min(4, Math.max(1.2, (stop - at) / 3.6)); // every step takes about 3.6 s
+    try {
+      await video.play();
+      if (next === scene) cover(-1);
+    } catch {
+      if (next === scene) rest(next); // low-power mode refuses autoplay
     }
-    wake();
   }
+  // The phone stops the film on its own (another tab, a call): never leave a half-folded sheet without its text.
+  video.addEventListener('pause', () => { if (still < 0 && ready && scene >= 0) rest(scene); }, { signal });
 
   /* ---- One clock ---- */
   let at: number | null = null, raf = 0, before = 0, world = -1;
@@ -135,19 +159,18 @@ export function mountPaperStage(root: HTMLElement): () => void {
     if (box.bottom < 0) {
       bitmaps.forEach((_, n) => release(n));
       at = target;
-      // Out of sight below the stage: the film waits on its last scene, the first one seen on the way back up.
-      if (video.readyState && !rewinding) { video.pause(); scene = 2; if (Math.abs(video.currentTime - TALL_STOPS[2]) > 0.05) video.currentTime = TALL_STOPS[2]; }
+      // Out of sight below the stage: it waits on its last scene, the first one seen on the way back up.
+      if (tall.matches && still !== 2) { scene = 2; rest(2); }
       return;
     }
     let second: number, behind = 0;
     if (tall.matches) {
       at = target;
-      void playTo(Math.min(2, Math.round(target)));
-      second = rewinding ? -9 : video.currentTime;
-      if (!video.paused) {
-        if (second >= TALL_STOPS[scene]) { video.pause(); if (second > TALL_STOPS[scene] + 0.03) video.currentTime = second = TALL_STOPS[scene]; } // fast playback overshoots
-        wake();
-      }
+      loadFilm();
+      const next = Math.min(2, Math.round(target));
+      if (next !== scene) void go(next);
+      else if (still < 0 && !video.paused) { if (video.currentTime >= TALL_STOPS[scene]) rest(scene); else wake(); }
+      second = still < 0 ? video.currentTime : TALL_STOPS[still];
     } else {
       void loadFrames();
       const from = at ?? target;
@@ -160,11 +183,11 @@ export function mountPaperStage(root: HTMLElement): () => void {
     }
     // The picture can lag behind the scroll: a scene's text waits for it, unless there is nothing left to wait for.
     const settled = at === target && !decoding;
+    if (settled && dense && !tall.matches && opening === 1 && crisp !== drawn && SHARP.includes(drawn)) void sharpen(drawn);
     for (const c of cues) {
       const [from, to] = tall.matches ? c.tall : c.wide, x = tall.matches ? second : at;
       c.el.toggleAttribute('data-on', x >= from && x < to && (behind <= c.lag || (settled && c.lag === LAG.text)));
     }
-    if (rewinding) return;
     const w = second > 12.1 ? 2 : second > 6 ? 1 : 0;
     if (w !== world) {
       world = w;
@@ -184,6 +207,6 @@ export function mountPaperStage(root: HTMLElement): () => void {
 
   return () => {
     ac.abort(); cancelAnimationFrame(raf); bitmaps.forEach((_, n) => release(n)); blobs.clear();
-    video.pause(); if (filmUrl) URL.revokeObjectURL(filmUrl);
+    video.pause(); URL.revokeObjectURL(filmUrl);
   };
 }
