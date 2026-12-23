@@ -19,7 +19,8 @@
     "lucide-react": "^1.51.0",
     "next": "^16.4.6",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.16",
@@ -27,6 +28,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"

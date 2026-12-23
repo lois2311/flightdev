@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>FleetTrack Pro</title>
+  <rect width="64" height="64" rx="14" fill="#2563EB"></rect>
+  <rect x="16" y="14" width="8" height="36" fill="#ffffff"></rect>
+  <path d="M 16 14 L 48 14 L 40 22 L 24 22 Z" fill="#ffffff"></path>
+  <path d="M 16 28 L 40 28 L 34 35 L 24 35 Z" fill="#ffffff"></path>
+  <circle cx="48" cy="50" r="3.5" fill="#ffffff"></circle>
+</svg>

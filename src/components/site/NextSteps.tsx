@@ -11,7 +11,7 @@ export default function NextSteps({ title, steps, cta = 'Cuéntanos tu proyecto'
     <Scene tone="noche" labelledBy="sigue-t">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <h2 id="sigue-t" className="h2 max-w-[14ch]">{title}</h2>
-        <Cta href="/contacto" label={cta} track="click_contact" />
+        <Cta href="/contacto" label={cta} track="contact_click" />
       </div>
       <ul className="m-0 mt-14 grid list-none gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 p-0 lg:grid-cols-12">
         {steps.map((s, i) => (

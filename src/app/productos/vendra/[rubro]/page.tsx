@@ -8,7 +8,7 @@ import LeadSection from '@/components/leads/LeadSection';
 import SegmentLinks from '@/components/vendra/SegmentLinks';
 import { VENDRA } from '@/content/products';
 import { VENDRA_SEGMENTS, segmentBySlug, segmentPath } from '@/content/vendra-segments';
-import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbLd, pageMetadata, webPageAboutSoftwareLd } from '@/lib/seo';
 
 type Props = { params: Promise<{ rubro: string }> };
 
@@ -34,7 +34,10 @@ export default async function VendraSegmentPage({ params }: Props) {
   return (
     <BrandPage brand="vendra" label="Vendra POS">
       <TrackView product="vendra" />
-      <JsonLd data={breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Productos', path: '/productos' }, { name: VENDRA.name, path: VENDRA.path }, { name: s.label, path }])} />
+      <JsonLd data={[
+        breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Productos', path: '/productos' }, { name: VENDRA.name, path: VENDRA.path }, { name: s.label, path }]),
+        webPageAboutSoftwareLd({ name: s.seo.title, description: s.seo.description, path, softwarePath: VENDRA.path }),
+      ]} />
 
       <Scene tone="voltaje" labelledBy="rubro-t" pad="pb-16 pt-32 lg:pb-24 lg:pt-44">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -65,7 +68,20 @@ export default async function VendraSegmentPage({ params }: Props) {
             </li>
           ))}
         </ol>
-        <Link href={VENDRA.path} className="btn btn-secondary mt-12 w-fit">Ver cómo funciona Vendra completo</Link>
+        <div className="mt-12 flex flex-wrap gap-3">
+          <a href="#demo" data-track="product_cta_click" data-track-label={`vendra-${s.slug}-demo`} data-product="vendra"
+            className="btn btn-primary">
+            Pedir demo para {s.yours}
+          </a>
+          <Link href={`${VENDRA.path}#planes`} data-track="product_cta_click" data-track-label={`vendra-${s.slug}-planes`} data-product="vendra"
+            className="btn btn-secondary">
+            Consultar planes y facturación DIAN
+          </Link>
+          <Link href={VENDRA.path} data-track="product_cta_click" data-track-label={`vendra-${s.slug}-completo`} data-product="vendra"
+            className="btn btn-secondary">
+            Ver cómo funciona Vendra completo
+          </Link>
+        </div>
       </Scene>
 
       <SegmentLinks current={s.slug} title="Otros tipos de negocio." />

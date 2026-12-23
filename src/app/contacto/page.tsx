@@ -1,12 +1,12 @@
 import PageHero from '@/components/site/PageHero';
 import Scene, { BrandPage } from '@/components/site/Scene';
 import LeadForm from '@/components/leads/LeadForm';
-import { CONTACT_EMAIL } from '@/config';
+import { BUSINESS, waLink } from '@/config';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Contacto: habla con nuestro equipo',
-  description: 'Solicita una demostración de Vendra POS o FleetTrack Pro, o cuéntanos tu proyecto de software o automatización. Te responde una persona del equipo de FlightDev.',
+  description: 'Solicita una demostración de Vendra POS o Nexo (Taller y FleetTrack), o cuéntanos tu proyecto de software o automatización. Te responde una persona del equipo de FlightDev.',
   path: '/contacto',
 });
 
@@ -39,10 +39,21 @@ export default function ContactPage() {
                 ))}
               </ol>
             </div>
-            <div className="flex flex-col gap-2 border-t border-current/20 pt-6">
-              <span className="eyebrow">¿Prefieres el correo?</span>
-              <a href={`mailto:${CONTACT_EMAIL}`} data-track="click_contact" data-track-label="email" className="w-fit font-semibold text-(--accent) underline-offset-4 hover:underline">{CONTACT_EMAIL}</a>
-              <span className="text-sm text-current/70">Manizales, Colombia. Atendemos empresas en todo el país.</span>
+            <div className="flex flex-col gap-2.5 border-t border-current/20 pt-6">
+              <span className="eyebrow">Contacto directo</span>
+              <a href={`mailto:${BUSINESS.email}`} data-track="contact_click" data-track-label="contacto-email" className="w-fit font-semibold text-(--accent) underline-offset-4 hover:underline">{BUSINESS.email}</a>
+              {BUSINESS.phoneE164 && (
+                <a href={`tel:${BUSINESS.phoneE164}`} data-track="contact_click" data-track-label="contacto-phone" className="w-fit font-semibold text-current underline-offset-4 hover:underline">{BUSINESS.phoneDisplay}</a>
+              )}
+              {BUSINESS.whatsappNumber && (
+                <a href={waLink('Hola, vengo de la página de contacto de FlightDev y quiero hablar con el equipo.')} target="_blank" rel="noopener noreferrer"
+                  data-track="whatsapp_click" data-track-label="contacto-whatsapp" className="w-fit font-semibold text-(--accent) underline-offset-4 hover:underline">
+                  Escribir por WhatsApp
+                </a>
+              )}
+              <span className="text-sm text-current/70">
+                {BUSINESS.streetAddress ? `${BUSINESS.streetAddress}, ` : ''}{BUSINESS.locality}, {BUSINESS.region}, {BUSINESS.countryName}. Atendemos comercios en el Eje Cafetero y toda Colombia.
+              </span>
             </div>
           </aside>
         </div>

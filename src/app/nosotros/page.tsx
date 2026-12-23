@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 });
 
 const WAYS = [
-  { title: 'Operamos lo que construimos', text: 'Vendra y FleetTrack son nuestros. Sabemos lo que cuesta mantener software en producción y diseñamos pensando en ese costo desde el primer día.' },
+  { title: 'Operamos lo que construimos', text: 'Vendra y Nexo son nuestros. Sabemos lo que cuesta mantener software en producción y diseñamos pensando en ese costo desde el primer día.' },
   { title: 'Cada semana, algo que se puede usar', text: 'Ves software funcionando en lugar de informes de avance. Las decisiones se toman con algo real en la pantalla.' },
   { title: 'Primero el proceso', text: 'Empezamos por las personas, los pasos y los números del negocio. La herramienta se elige después.' },
 ];

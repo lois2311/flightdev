@@ -69,7 +69,9 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
     setStatus({ kind: 'submitting' });
     track('form_submit', { form: formName, product: values.product });
     const outcome = await postLead(payload, honeypot.current?.value ?? '', startedAt.current);
-    if (outcome.kind === 'sent') track('lead_created', { form: formName, product: values.product });
+    if (outcome.kind === 'sent') {
+      track('lead_created', { form: formName, product: values.product, lead_type: formName === 'contacto' ? 'contacto' : 'demo' });
+    }
     else if (outcome.fields) setTouched(Object.fromEntries(outcome.fields.map(k => [k, true])));
     setStatus(outcome);
   };
@@ -81,9 +83,9 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
         <p className="m-0 font-grotesk text-2xl font-semibold text-hueso">Gracias, {values.firstName}. Ya tenemos tu solicitud.</p>
         <p className="m-0 max-w-[52ch] leading-relaxed text-niebla">Una persona de nuestro equipo te escribe por WhatsApp al <b className="text-hueso">{values.phone}</b> para coordinar el siguiente paso.</p>
         <div className="flex flex-wrap gap-3">
-          {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener" data-track="click_demo" data-track-label="booking" className="btn btn-primary">Agendar la demo ahora</a>}
+          {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-track="product_cta_click" data-track-label="booking" data-product={values.product || undefined} className="btn btn-primary">Agendar la demo ahora</a>}
           <a href={waLink(`Hola, soy ${values.firstName} de ${values.company}. Acabo de pedir información sobre ${PRODUCTS.find(p => p.value === values.product)?.label ?? 'sus productos'}.`)}
-            target="_blank" rel="noopener" data-track="click_contact" data-track-label="whatsapp-gracias" className={`btn ${BOOKING_URL ? 'btn-secondary text-hueso' : 'btn-primary'}`}>Escribirnos ya por WhatsApp</a>
+            target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="whatsapp-gracias" data-product={values.product || undefined} className={`btn ${BOOKING_URL ? 'btn-secondary text-hueso' : 'btn-primary'}`}>Escribirnos ya por WhatsApp</a>
         </div>
       </div>
     );
@@ -172,10 +174,10 @@ export default function LeadForm({ product, formName = 'contacto', title }: { pr
         </div>
       )}
 
-      <Field id={id('message')} label={openEnded ? 'Cuéntanos qué necesitas' : '¿Qué necesitas resolver?'} optional={!openEnded} error={err('message')}
+        <Field id={id('message')} label={openEnded ? 'Cuéntanos qué necesitas' : '¿Qué necesitas resolver?'} optional={!openEnded} error={err('message')}
         hint={`${values.message.length} / 1500`}>
         <textarea id={id('message')} data-field="message" rows={4} maxLength={1500} className="field resize-y px-4 py-3 leading-normal"
-          placeholder={isFleet ? 'Ej: controlar gastos y mantenimiento de 12 vehículos' : isVendra ? 'Ej: agilizar la caja en temporada alta' : 'Ej: conectar nuestro sistema de pedidos con la facturación'}
+          placeholder={isFleet ? 'Ej: ordenar las OT de 4 bahías o controlar el mantenimiento de 12 vehículos' : isVendra ? 'Ej: agilizar la caja en temporada alta' : 'Ej: conectar nuestro sistema de pedidos con la facturación'}
           value={values.message} onChange={e => set('message', e.target.value)} onBlur={() => blur('message')} {...aria(id('message'), err('message'))} />
       </Field>
 

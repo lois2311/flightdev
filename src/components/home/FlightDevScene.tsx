@@ -48,7 +48,7 @@ export default function FlightDevScene() {
           <p className="mt-6 max-w-md text-lg leading-snug text-vuelo/80 [text-wrap:pretty]">
             FlightDev es un estudio de software de Manizales. Además de Vendra, creamos productos y desarrollamos software para empresas que necesitan operar mejor.
           </p>
-          <Link href="/contacto" data-track="click_contact" data-track-label="v4 flightdev" className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-cielo px-5 font-semibold text-white transition-colors hover:bg-[#1f7bf0]">
+          <Link href="/contacto" data-track="contact_click" data-track-label="home-flightdev" className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-cielo px-5 font-semibold text-white transition-colors hover:bg-[#1f7bf0]">
             Cuéntanos tu proyecto <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>

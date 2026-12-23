@@ -14,7 +14,7 @@ export default function OpengraphImage() {
         <svg width="72" height="72" viewBox="0 0 100 100"><polygon points={m.a} fill="#1C63C4" /><polygon points={m.b} fill={m.ca} /></svg>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <span style={{ fontSize: 76, fontWeight: 700, lineHeight: 1, letterSpacing: -3 }}>Software que se usa todos los días.</span>
-          <span style={{ fontSize: 30, color: '#4A5A72' }}>Vendra POS, FleetTrack Pro y desarrollo de software. Manizales, Colombia.</span>
+          <span style={{ fontSize: 30, color: '#4A5A72' }}>Vendra POS, Nexo (Taller y Flotas) y desarrollo de software. Manizales, Colombia.</span>
         </div>
         <span style={{ fontSize: 120, fontWeight: 700, letterSpacing: -6, lineHeight: 0.8, marginBottom: -40 }}>flightdev</span>
       </div>

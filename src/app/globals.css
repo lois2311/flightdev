@@ -23,6 +23,29 @@
   --color-niebla: #c9d4e3;
   --color-warn: #ffb547;
   --color-error: #ff7a66;
+  /* Nexo (Taller + FleetTrack) */
+  --color-chispa: #ff6b2c;
+  --color-chispa-hover: #e85a1d;
+  --color-chispa-profunda: #c2410c;
+  --color-chispa-subtle: #3a2418;
+  --color-chispa-subtle-fg: #ffb38f;
+  --color-nexo-noche: #0a1a30;
+  --color-nexo-superficie: #10243f;
+  --color-nexo-seleccion: #163052;
+  --color-nexo-linea: #22406a;
+  --color-nexo-control: #56729c;
+  --color-ruta: #2563eb;
+  --color-ruta-deep: #1d4ed8;
+  --color-ruta-claro: #6ea0ff;
+  --color-placa: #d7c71f;
+  --color-placa-filete: #f5e85b;
+  --color-nx-success-fg: #3dd68c;
+  --color-nx-success-bg: #16302a;
+  --color-nx-warning-fg: #f5b417;
+  --color-nx-warning-bg: #3a3222;
+  --color-nx-danger-fg: #ff6b81;
+  --color-nx-danger-bg: #3d2230;
+  --color-nx-info-bg: #16335a;
 }
 
 /* Vendra's official families (VENDRA_BRAND_SYSTEM.md), loaded with next/font in app/layout.tsx. */
@@ -44,6 +67,7 @@ body {
 ::selection { background: #dcebff; color: var(--color-vuelo); }
 /* The active brand (set by BrandNav from the section under the nav) recolours page-wide details. */
 html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color: var(--color-noche); }
+html[data-brand='nexo'] ::selection { background: var(--color-chispa); color: var(--color-nexo-noche); }
 :focus-visible { outline: 2px solid var(--color-cielo); outline-offset: 2px; }
 
 /* Scenes (components/site/Scene.tsx) set the field; accent and primary action follow brand and field.
@@ -52,6 +76,8 @@ html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color:
 .scene-dark { --accent: var(--color-cielo-claro); --cta-bg: var(--color-cielo); --cta-fg: #fff; --cta-hover: #1f7bf0; }
 [data-brand='vendra'] .scene-light, [data-brand='vendra'].scene-light { --accent: var(--color-oliva); --cta-bg: var(--color-noche); --cta-fg: var(--color-voltaje); --cta-hover: var(--color-vuelo); }
 [data-brand='vendra'] .scene-dark, [data-brand='vendra'].scene-dark { --accent: var(--color-voltaje); --cta-bg: var(--color-voltaje); --cta-fg: var(--color-noche); --cta-hover: var(--color-voltaje-hover); }
+[data-brand='nexo'] .scene-light, [data-brand='nexo'].scene-light { --accent: var(--color-chispa-profunda); --cta-bg: var(--color-chispa); --cta-fg: var(--color-nexo-noche); --cta-hover: var(--color-chispa-hover); }
+[data-brand='nexo'] .scene-dark, [data-brand='nexo'].scene-dark { --accent: var(--color-chispa); --cta-bg: var(--color-chispa); --cta-fg: var(--color-nexo-noche); --cta-hover: var(--color-chispa-hover); }
 
 @layer components {
   .gutter { padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); }
@@ -65,6 +91,28 @@ html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color:
   .btn-primary:hover { background: var(--cta-hover); }
   .btn-secondary { border: 1px solid color-mix(in oklab, currentColor 25%, transparent); }
   .btn-secondary:hover { border-color: currentColor; }
+
+  /* Liquid glass: the actions that float over the film and the nav's. The lens lives in components/site/GlassLens.tsx.
+     --glass is the tint and --glow the light under the pointer. Each pair was measured to keep its text at 4.5:1 over
+     every field it crosses: under white text the light has to stay low. */
+  .glass {
+    --glass: rgb(255 255 255 / .18); position: relative; isolation: isolate; border: 0; border-radius: 999px; background: var(--glass);
+    backdrop-filter: blur(8px) saturate(1.65);
+    box-shadow: 0 10px 26px -10px rgb(0 0 0 / .3), 0 2px 6px -1px rgb(0 0 0 / .12), inset 0 1.5px 2px rgb(255 255 255 / .5), inset 0 -1.5px 2px rgb(0 0 0 / .18);
+    transition: scale .35s cubic-bezier(.16, 1, .3, 1), background-color .5s, color .5s;
+  }
+  [data-lens] .glass { backdrop-filter: url(#lente) blur(1.5px) saturate(1.65) brightness(1.03); }
+  .btn-primary.glass { --glass: color-mix(in oklab, var(--cta-bg) var(--tint, 84%), transparent); background: var(--glass); }
+  .glass::before, .glass::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; }
+  .glass::before {
+    padding: 1.5px; background: linear-gradient(135deg, rgb(255 255 255 / .95), rgb(255 255 255 / .22) 38%, rgb(255 255 255 / .08) 62%, rgb(255 255 255 / .8));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .glass::after { opacity: 0; background: radial-gradient(circle at var(--x, 50%) var(--y, 0), rgb(255 255 255 / var(--glow, .5)), rgb(255 255 255 / calc(var(--glow, .5) * .3)) 40%, transparent 70%); transition: opacity .28s; }
+  .glass:hover::after { opacity: .55; }
+  .glass:active { scale: .965; transition-duration: .12s; }
+  .glass:active::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .glass:active { scale: none; } }
 
   /* Form fields live on dark cards (LeadForm). */
   .field {
@@ -94,6 +142,12 @@ html[data-brand='vendra'] ::selection { background: var(--color-voltaje); color:
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* "Guardar en PDF" on the home's quote prints the sheet alone. */
+@media print {
+  html[data-print='quote'], html[data-print='quote'] body { background: #fff; }
+  html[data-print='quote'] :is(body, main) > :not(#cotizar, :has(#cotizar)) { display: none !important; }
 }
 
 /* View Transitions (v4): only Vendra's plate and headline travel between routes; the nav stays put; everything else

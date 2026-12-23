@@ -17,14 +17,21 @@ const config: NextConfig = {
       { source: '/soluciones', destination: '/productos', permanent: true },
       { source: '/recursos', destination: '/blog', permanent: true },
       { source: '/v4', destination: '/', permanent: false },
-      // Short link for word of mouth, cards and WhatsApp: flightdevco.com/vendra.
+      // Short link for word of mouth, cards and WhatsApp: flightdevco.com/vendra and /nexo.
       { source: '/vendra', destination: '/productos/vendra', permanent: true },
+      { source: '/nexo', destination: '/productos/nexo', permanent: true },
+      // FleetTrack now lives inside Nexo alongside Nexo Taller.
+      { source: '/productos/fleettrack', destination: '/productos/nexo', permanent: true },
       // Short legal URLs registered with Meta (WhatsApp Tech Provider).
       { source: '/politica-de-privacidad', destination: '/privacidad', permanent: true },
     ];
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // The home's film frames never change under the same folder: a new film goes in /papel/v2.
+      { source: '/papel/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
   },
 };
 

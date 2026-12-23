@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import Door from '@/components/home/Door';
+import PaperHome from '@/components/home/PaperHome';
 import FlightDevScene from '@/components/home/FlightDevScene';
 import Scene, { BrandPage } from '@/components/site/Scene';
 import ProductPanels from '@/components/site/ProductPanels';
@@ -12,22 +12,22 @@ import { SOFTWARE } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'FlightDev | Software para empresas y Vendra POS en Colombia',
-  description: 'Estudio de software en Manizales. Vendra POS, punto de venta con factura electrónica DIAN, FleetTrack Pro y desarrollo de software y automatización para empresas en Colombia.',
+  title: 'FlightDev | Software para empresas, Vendra POS y Nexo en Colombia',
+  description: 'Estudio de software en Manizales. Vendra POS, Nexo para talleres automotrices y flotas (Taller y FleetTrack), y desarrollo de software y automatización para empresas en Colombia.',
   path: '/',
   absoluteTitle: true,
 });
 
-// Option A (ADR-005, decision 27): the door splits Vendra and FlightDev; Vendra's home is /productos/vendra and
-// scrolling past the door continues into FlightDev's home.
+// The paper stage presents Vendra, FlightDev and Nexo with one sheet that ends as the visitor's quote; scrolling past
+// it continues into FlightDev's home.
 export default function HomePage() {
   const latest = [...POSTS].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const [newest] = latest;
   return (
     <>
-      <Door />
+      <PaperHome />
       <BrandPage label="FlightDev">
-        {/* Announcement: a quiet seam under the door, clear of the fixed nav and the split stage. */}
+        {/* Announcement: a quiet seam under the quote. */}
         {newest && (
           <div data-nav-field="dark" className="gutter bg-noche text-sm text-niebla">
             <Link href={`/blog/${newest.slug}`} className="mx-auto block max-w-[1440px] py-3 underline-offset-4 hover:underline">
@@ -60,7 +60,7 @@ export default function HomePage() {
           title="¿Por dónde seguimos?"
           steps={[
             { href: SOFTWARE.path, label: 'Tengo un proyecto', text: 'Desarrollo de software y automatización para tu operación.' },
-            { href: '/productos', label: 'Busco un producto', text: 'Vendra POS para comercios y FleetTrack Pro para flotas.' },
+            { href: '/productos', label: 'Busco un producto', text: 'Vendra POS para comercios y Nexo para talleres y flotas.' },
             { href: '/nosotros', label: 'Quiero conocerlos', text: 'Quiénes somos y cómo trabajamos, desde Manizales.' },
           ]}
         />

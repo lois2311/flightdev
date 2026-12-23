@@ -1,5 +1,5 @@
 import { CalendarClock, Car, ChartColumn, Fuel, LayoutDashboard, Send, Target, Users, Wrench } from 'lucide-react';
-import FleetTrackWordmark from '@/components/fleettrack/FleetTrackWordmark';
+import { FleetTrackMonogram } from '@/components/nexo/NexoMarks';
 import FleetTable from '@/components/fleettrack/FleetTable';
 import { FLEET_KPIS } from '@/content/fleettrack-sample';
 
@@ -22,8 +22,9 @@ export default function FleetPanel() {
     <div className="overflow-hidden rounded-[18px] border border-borde bg-surf-400 text-hueso">
       <div className="flex items-center justify-between gap-4 border-b border-borde bg-noche px-4 py-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <FleetTrackWordmark className="text-lg" />
-          <span className="truncate text-sm text-muted max-sm:hidden">Transportes del Eje</span>
+          <FleetTrackMonogram size={26} />
+          <span className="font-grotesk text-base font-semibold tracking-[-.01em] text-hueso">FleetTrack</span>
+          <span className="truncate text-sm text-muted max-sm:hidden">· Transportes del Eje</span>
         </div>
         <span className="shrink-0 rounded-md border border-borde px-2 py-1 font-code text-[11px] text-niebla">Datos de ejemplo</span>
       </div>

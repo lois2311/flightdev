@@ -85,17 +85,24 @@ export default function Hero() {
             <p className="m-0 text-lg leading-snug [text-wrap:pretty]">
               Vendra es el punto de venta que separa vender de cobrar: el vendedor arma el pedido junto al cliente y la caja lo cobra con un código de 4 dígitos.
             </p>
-            <a href="#viaje" className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">
-              Ver cómo funciona <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#viaje" data-track="product_cta_click" data-track-label="hero-ver-como-funciona" data-product="vendra"
+                className="inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">
+                Ver cómo funciona <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <a href="#planes" data-track="product_cta_click" data-track-label="hero-consultar-planes" data-product="vendra"
+                className="inline-flex h-12 items-center gap-2 rounded-xl border border-noche/25 px-5 font-semibold transition-colors hover:border-noche">
+                Planes y DIAN
+              </a>
+            </div>
           </div>
           {/* Toast pattern: the demo request starts here, with only what the API needs. The full form stays at #demo. */}
           <div className="relative z-20 flex flex-col gap-3 lg:col-span-5 lg:col-start-8">
             <QuickLead product="vendra" formName="vendra-hero" />
             <p className="m-0 text-sm">
               ¿Tienes 4 o más puntos de venta?{' '}
-              <a href={waLink('Hola, tengo 4 o más puntos de venta y quiero hablar de Vendra POS.')} target="_blank" rel="noopener"
-                data-track="click_contact" data-track-label="whatsapp-multipunto" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
+              <a href={waLink('Hola, tengo 4 o más puntos de venta y quiero hablar de Vendra POS.')} target="_blank" rel="noopener noreferrer"
+                data-track="whatsapp_click" data-track-label="whatsapp-multipunto" data-product="vendra" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
                 Habla con ventas por WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </p>

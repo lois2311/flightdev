@@ -8,8 +8,8 @@ import { AUTOMATION, SOFTWARE } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Productos SaaS para comercio y transporte',
-  description: 'Portafolio de FlightDev: Vendra POS, punto de venta y caja para comercios, y FleetTrack Pro, gestión de flotas para empresas de transporte en Colombia.',
+  title: 'Productos SaaS para comercio, talleres y flotas',
+  description: 'Portafolio de FlightDev: Vendra POS para comercios y Nexo, que reúne gestión de talleres automotrices (Nexo Taller) y control de flotas (FleetTrack) en Colombia.',
   path: '/productos',
 });
 

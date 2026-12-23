@@ -12,3 +12,11 @@ harness/out
 next-env.d.ts
 *.tsbuildinfo
 !.env.example
+
+# Costs and margins: this repo is public
+docs/privado/
+
+# Internal strategy and planning: same reason
+docs/growth-strategy/
+docs/growth-execution/
+docs/FLIGHTDEV_COMMERCE_ROADMAP.md

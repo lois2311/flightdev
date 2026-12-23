@@ -3,7 +3,7 @@ export const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: '/', priority: 1 },
   { path: '/productos', priority: 0.9 },
   { path: '/productos/vendra', priority: 0.9 },
-  { path: '/productos/fleettrack', priority: 0.9 },
+  { path: '/productos/nexo', priority: 0.9 },
   { path: '/servicios/desarrollo-software', priority: 0.8 },
   { path: '/servicios/automatizacion', priority: 0.8 },
   { path: '/casos-de-exito', priority: 0.6 },

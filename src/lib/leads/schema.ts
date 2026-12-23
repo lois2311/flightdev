@@ -2,7 +2,7 @@
 
 export const PRODUCTS = [
   { value: 'vendra', label: 'Vendra POS' },
-  { value: 'fleettrack', label: 'FleetTrack Pro' },
+  { value: 'fleettrack', label: 'Nexo (Taller y Flotas)' },
   { value: 'software', label: 'Desarrollo de software' },
   { value: 'automation', label: 'Automatización e integraciones' },
   { value: 'other', label: 'Otro / aún no lo sé' },
@@ -10,7 +10,7 @@ export const PRODUCTS = [
 export type Product = (typeof PRODUCTS)[number]['value'];
 
 export const VENDRA_BUSINESS = ['Tienda o minimercado', 'Ferretería', 'Restaurante o cafetería', 'Distribuidora', 'Otro comercio'] as const;
-export const FLEET_BUSINESS = ['Transporte especial', 'Transporte corporativo', 'Flota en plataformas de movilidad', 'Empresa con flota propia', 'Otro'] as const;
+export const FLEET_BUSINESS = ['Taller automotriz', 'Taller y flota propia', 'Transporte especial', 'Transporte corporativo', 'Flota en plataformas de movilidad', 'Empresa con flota propia', 'Otro'] as const;
 export const POS_RANGES = ['1', '2-3', '4-10', '11+'] as const;
 export const FLEET_RANGES = ['1-5', '6-20', '21-50', '51+'] as const;
 

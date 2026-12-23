@@ -29,7 +29,7 @@ export const SOFTWARE: Service = {
   offer: [
     { title: 'Software interno y operativo', text: 'Herramientas para el equipo: flujos de aprobación, gestión de operaciones, inventarios, agendas.' },
     { title: 'Portales para clientes y aliados', text: 'Accesos para que tus clientes consulten, soliciten o paguen sin llamar.' },
-    { title: 'Plataformas SaaS', text: 'Producto multiempresa con roles y permisos, como Vendra POS y FleetTrack Pro.' },
+    { title: 'Plataformas SaaS', text: 'Producto multiempresa con roles y permisos, como Vendra POS y Nexo (Taller y FleetTrack).' },
     { title: 'Modernización de aplicaciones', text: 'Migramos aplicaciones heredadas a la web por etapas, sin detener la operación.' },
   ],
   process: [

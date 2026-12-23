@@ -15,7 +15,7 @@ export default function ServicePage({ s }: { s: Service }) {
         crumbs={[{ name: s.name, path: s.path }]}
         title={s.h1}
         lead={s.lead}
-        actions={<Cta href="#demo" label="Cuéntanos tu caso" track="click_contact" product={s.product} />}
+        actions={<Cta href="#demo" label="Cuéntanos tu caso" track="product_cta_click" product={s.product} />}
       />
 
       <Scene tone="blanco" labelledBy="cuando">

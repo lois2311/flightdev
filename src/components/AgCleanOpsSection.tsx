@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import Scene from './site/Scene';
+import CaseCarousel, { type CaseCover } from './cases/CaseCarousel';
 import shotHome from '@/content/media/agcleanops-home.webp';
 import shotBook from '@/content/media/agcleanops-reserva.webp';
 import shotServices from '@/content/media/agcleanops-servicios.webp';
@@ -17,33 +18,42 @@ const FACTS = [
   ['Idiomas', 'Inglés y español'],
 ] as const;
 
+const CAPTURES = [
+  { image: shotHome, alt: 'Portada de AG Cleaning Service: The Elite Standard of Clean, con el cotizador por código postal y el equipo de limpieza' },
+  { image: shotMobileBook, alt: 'Reserva en el celular con el total de 350 dólares fijo abajo' },
+  { image: shotMobileHome, alt: 'Portada de AG Cleaning Service en el celular, con el campo de código postal' },
+  { image: shotBook, alt: 'Paso de inmueble en la reserva: cuatro habitaciones, dos baños y el resumen de precio en 350 dólares' },
+  { image: shotServices, alt: 'Página de servicios de AG Cleaning Service con la limpieza estándar y lo que incluye' },
+] as const satisfies readonly CaseCover[];
+const [home, mobileBooking, mobileQuote, booking, services] = CAPTURES;
+
 const CHAPTERS = [
   {
     title: 'Precio en un minuto con el código postal.',
     text: 'La portada pide un solo dato. Con el código postal confirma que la casa está en la zona de servicio (Celina, Prosper, Pilot Point, Aubrey, Frisco o Plano) y entrega un rango de precio sin crear cuenta.',
-    shot: <Phone src={shotMobileHome} alt="Portada de AG Cleaning Service en el celular, con el campo de código postal" className="mx-auto w-[min(72%,300px)]" />,
+    shot: <Phone src={mobileQuote.image} alt={mobileQuote.alt} className="mx-auto w-[min(72%,300px)]" />,
   },
   {
     title: 'Reserva en seis pasos, con el precio en vivo.',
     text: 'Servicio, inmueble, adicionales, agenda, datos y pago. Cada habitación o baño que sumas recalcula el total al lado del formulario, y el pago se cobra con Stripe al final.',
-    shot: <Browser src={shotBook} path="/book" alt="Paso de inmueble en la reserva: cuatro habitaciones, dos baños y el resumen de precio en 350 dólares" />,
+    shot: <Browser src={booking.image} path="/book" alt={booking.alt} />,
   },
   {
     title: 'Servicios con lo que incluyen, en inglés y en español.',
     text: 'Limpieza estándar, profunda y de mudanza, cada una con su duración, su precio desde y la lista de tareas. Todo el sitio cambia de idioma con un botón.',
-    shot: <Browser src={shotServices} path="/services" alt="Página de servicios de AG Cleaning Service con la limpieza estándar y lo que incluye" />,
+    shot: <Browser src={services.image} path="/services" alt={services.alt} />,
   },
 ];
 
-function Browser({ src, path, alt, sizes = '(min-width: 1024px) 760px, 92vw', priority }: {
-  src: StaticImageData; path: string; alt: string; sizes?: string; priority?: boolean;
+function Browser({ src, path, alt, sizes = '(min-width: 1024px) 760px, 92vw' }: {
+  src: StaticImageData; path: string; alt: string; sizes?: string;
 }) {
   return (
     <div className="overflow-hidden rounded-[20px] bg-[#0f1c33] shadow-[0_50px_100px_-40px_rgba(4,10,24,.75)] ring-1 ring-white/10">
       <div aria-hidden="true" className="flex h-10 items-center px-4">
         <span className="mx-auto w-[min(100%,340px)] truncate rounded-full bg-white/[.07] px-4 py-1 text-center font-code text-[11px] text-hueso/60">cleaningserviceag.com{path}</span>
       </div>
-      <Image src={src} alt={alt} sizes={sizes} priority={priority} placeholder="blur" className="block h-auto w-full" />
+      <Image src={src} alt={alt} sizes={sizes} placeholder="blur" className="block h-auto w-full" />
     </div>
   );
 }
@@ -80,15 +90,21 @@ export default function AgCleanOpsSection({ detailed = false }: { detailed?: boo
           </dl>
         </div>
 
-        <figure className="relative m-0 mt-16 pb-[14%] sm:pb-[8%]">
-          <div className="w-full lg:w-[86%]">
-            <Browser src={shotHome} path="/" sizes="(min-width: 1440px) 1130px, (min-width: 1024px) 80vw, 92vw" priority={detailed}
-              alt="Portada de AG Cleaning Service: The Elite Standard of Clean, con el cotizador por código postal y el equipo de limpieza" />
-          </div>
-          <Phone src={shotMobileBook} alt="Reserva en el celular con el total de 350 dólares fijo abajo"
-            className="absolute bottom-0 right-0 w-[30%] max-w-[300px] sm:w-[24%] lg:right-[2%] lg:w-[21%]" />
-          <figcaption className="mt-6 font-code text-xs text-hueso/55 max-w-[62%]">Capturas del sitio en producción, en escritorio y celular.</figcaption>
-        </figure>
+        {detailed ? (
+          <figure className="m-0 mt-16">
+            <CaseCarousel covers={CAPTURES} />
+            <figcaption className="mt-2 text-center font-code text-xs text-hueso/55">Capturas del sitio en producción, en escritorio y celular.</figcaption>
+          </figure>
+        ) : (
+          <figure className="relative m-0 mt-16 pb-[14%] sm:pb-[8%]">
+            <div className="w-full lg:w-[86%]">
+              <Browser src={home.image} path="/" sizes="(min-width: 1440px) 1130px, (min-width: 1024px) 80vw, 92vw" alt={home.alt} />
+            </div>
+            <Phone src={mobileBooking.image} alt={mobileBooking.alt}
+              className="absolute bottom-0 right-0 w-[30%] max-w-[300px] sm:w-[24%] lg:right-[2%] lg:w-[21%]" />
+            <figcaption className="mt-6 font-code text-xs text-hueso/55 max-w-[62%]">Capturas del sitio en producción, en escritorio y celular.</figcaption>
+          </figure>
+        )}
       </Scene>
 
       {detailed && (

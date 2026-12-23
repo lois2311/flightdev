@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { GA_ID, META_PIXEL_ID } from '@/config';
-import { readConsent, writeConsent, type Consent } from '@/lib/analytics';
+import { hasConsentTracking, readConsent, writeConsent, type Consent } from '@/lib/analytics';
 
 export const CONSENT_RESET_EVENT = 'fd-consent-reset';
 
@@ -35,7 +35,7 @@ export default function Analytics() {
     return () => window.removeEventListener(CONSENT_RESET_EVENT, reset);
   }, []);
 
-  if ((!GA_ID && !META_PIXEL_ID) || consent === 'loading') return null;
+  if (!hasConsentTracking() || consent === 'loading') return null;
   const choose = (c: Consent) => {
     writeConsent(c);
     setGaDisabled(c === 'denied');

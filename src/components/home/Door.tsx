@@ -129,7 +129,7 @@ export default function Door() {
               <h2 className="mt-6 max-w-[12ch] font-grotesk text-[clamp(2rem,4.4vw,4.6rem)] font-semibold leading-[.95] tracking-[-.04em] [text-wrap:balance]">Vende en el piso. Cobra en la caja.</h2>
             </ViewTransition>
             <p className="mt-5 max-w-md leading-snug text-noche/75 max-lg:hidden lg:text-lg">Punto de venta con factura electrónica DIAN. Más de 5.000 facturas emitidas con Vendra en un solo mes.</p>
-            <Link href={VENDRA.path} data-track="view_product" data-product={VENDRA.slug} className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
+            <Link href={VENDRA.path} data-track="product_cta_click" data-track-label="door-vendra" data-product={VENDRA.slug} className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-xl bg-noche px-5 font-semibold text-voltaje transition-colors hover:bg-vuelo">
               Entrar a Vendra POS <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>

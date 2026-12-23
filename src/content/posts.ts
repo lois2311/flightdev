@@ -62,7 +62,7 @@ export const POSTS: Post[] = [
     title: 'Cómo organizar vehículos, conductores y turnos en una empresa de transporte',
     description: 'Una guía práctica para pasar de cuadernos y chats a una operación de flota ordenada: hoja de vida del vehículo, turnos, ingresos y gastos, y mantenimiento preventivo.',
     category: 'flotas',
-    related: { label: 'Conoce FleetTrack Pro', href: '/productos/fleettrack' },
+    related: { label: 'Conoce Nexo (Taller y FleetTrack)', href: '/productos/nexo' },
     published: '2026-11-16',
     minutes: 7,
     body: [
@@ -84,7 +84,7 @@ export const POSTS: Post[] = [
       ] },
       { p: 'No necesitas medir veinte cosas. Con estos cuatro indicadores, tomados de datos que se registran solos en la operación diaria, ya tienes una visión mucho más clara que la de la mayoría de flotas.' },
       { h2: 'Por dónde empezar' },
-      { p: 'Empieza por los vehículos y los turnos: sin eso no hay datos para lo demás. Después agrega ingresos y gastos, y por último mantenimiento y servicios. FleetTrack Pro está construido justamente en ese orden. Si quieres ver cómo quedaría tu flota, agenda una demostración con tus propios vehículos.' },
+      { p: 'Empieza por los vehículos y los turnos: sin eso no hay datos para lo demás. Después agrega ingresos y gastos, y por último mantenimiento y servicios. FleetTrack (dentro de Nexo) está construido justamente en ese orden. Si quieres ver cómo quedaría tu flota, agenda una demostración con tus propios vehículos.' },
     ],
   },
   {

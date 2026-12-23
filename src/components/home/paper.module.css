@@ -1,0 +1,117 @@
+/* The paper stage. Everything printed on the sheet is measured against the film's own box (cqw), so it stays on the
+   paper at any crop. Base rules = three still scenes; the scroll-driven stage only exists with scripting and motion. */
+.worlds {
+  --edge: clamp(20px, 5vw, 64px); --out: cubic-bezier(.16, 1, .3, 1);
+  --bw: max(100vw, 177.78vh); --bh: calc(var(--bw) * .5625); --bx: calc((100vw - var(--bw)) * .72); --by: calc((100vh - var(--bh)) * .5);
+  position: relative;
+}
+.stop { position: absolute; top: 0; scroll-margin-top: -96px; } /* cancels the page's scroll-padding: the stage fills the screen */
+.stop:nth-of-type(2) { top: 100vh; }
+.stop:nth-of-type(3) { top: 200vh; }
+
+.scene { position: relative; min-height: 100vh; overflow: hidden; }
+.box { position: absolute; left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); max-width: none; container-type: inline-size; }
+canvas.box, video.box, .poster { display: none; }
+.still, .still img, .poster img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+.copy { position: absolute; left: var(--edge); top: 50%; translate: 0 -50%; container-type: inline-size; width: min(620px, calc(var(--bx) + var(--bw) * .455 - var(--edge))); }
+.logo { margin-bottom: clamp(16px, 2.4vh, 26px); }
+.copy h2 { margin: 0; font: 600 12.4cqi/.97 var(--font-grotesk); letter-spacing: -.04em; text-wrap: balance; }
+.copy p { max-width: 34ch; margin: 20px 0 0; font-size: clamp(1.125rem, 1.3vw, 1.5rem); line-height: 1.42; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 28px; }
+[data-scene='proyectos'] .actions { --cta-bg: #0f57bd; --tint: 90%; --glow: .15; } /* white on Cielo is 3.3:1; this blue holds 4.5 through the glass */
+[data-scene='vendra'] .actions { --tint: 72%; }
+[data-scene='nexo'] .actions :global(.btn-secondary) { --glass: rgb(255 255 255 / .12); }
+.hint { display: none; position: absolute; left: var(--edge); bottom: 34px; margin: 0; font-weight: 500; }
+
+/* Ink on the sheet. The matrix follows the paper's edges in the frame where it waits. */
+.sheet { position: absolute; transform-origin: 0 0; mix-blend-mode: multiply; color: var(--color-nexo-noche); line-height: 1.3; }
+.sheet p { margin: 0; }
+.sheetLogo { display: block; height: auto; }
+.receipt { left: 47.6cqw; top: 10.6cqw; width: 26.3cqw; height: 37cqw; padding: 3.4cqw 2.7cqw; font-size: 1.32cqw; }
+.receipt .sheetLogo { width: 11cqw; }
+.receipt .plan { margin: 3cqw 0 .9cqw; font: 600 2.2cqw/1.1 var(--font-grotesk); letter-spacing: -.03em; }
+.receipt .detail + .detail { margin-top: .4cqw; }
+.receipt .total { margin-top: 2.4cqw; padding-top: 1.5cqw; border-top: .12cqw dashed #6b7a92; white-space: nowrap; }
+.receipt .total strong { display: block; font: 600 4.9cqw/1.05 var(--font-grotesk); letter-spacing: -.05em; }
+.receipt .total .words { font-size: 3.7cqw; }
+.order { left: 51.1cqw; top: 10cqw; width: 24.45cqw; height: 38.5cqw; padding: 4.9cqw 2.2cqw 0 2.4cqw; transform: matrix(1, .0297, -.1203, 1, 0, 0); font-size: 1.35cqw; }
+.order .sheetLogo { width: 10.4cqw; margin: 0 0 2cqw -.4cqw; }
+.order .plate { margin: .4cqw 0 .6cqw; font: 600 4.1cqw/1 var(--font-grotesk); letter-spacing: -.02em; }
+.order .detail + .detail { margin-top: 1.3cqw; }
+.order strong { display: block; font-weight: 600; }
+
+/* Tall screens: the vertical film, text on top, one wide action at the thumb. */
+@media (max-aspect-ratio: 5/4) {
+  .worlds { --bw: max(100vw, 56.25vh); --bh: calc(var(--bw) * 1.7778); --bx: calc((100vw - var(--bw)) * .5); --by: calc((100vh - var(--bh)) * .45); }
+  .copy { top: 84px; bottom: 22px; translate: none; display: flex; flex-direction: column; align-items: flex-start; width: calc(100vw - 2 * var(--edge)); max-width: 640px; }
+  .logo { margin-bottom: 12px; transform-origin: 0 50%; }
+  .copy > img.logo { height: 26px; width: auto; }
+  .copy h2 { font-size: clamp(2.1rem, 12.2cqi, 5rem); }
+  .copy p { max-width: 38ch; margin-top: 12px; font-size: clamp(1.0625rem, 2.6vw, 1.5rem); }
+  .actions { width: 100%; margin-top: auto; }
+  .actions :global(.btn) { width: 100%; height: 52px; }
+  /* The film runs behind the second action here (Vendra's dark printer): its glass takes more of the scene's own field. */
+  [data-scene='vendra'] .actions :global(.btn-secondary) { --glass: color-mix(in oklab, var(--color-voltaje) 72%, transparent); }
+  [data-scene='proyectos'] .actions :global(.btn-secondary) { --glass: rgb(255 255 255 / .5); }
+  [data-scene='nexo'] .actions :global(.btn-secondary) { --glass: color-mix(in oklab, var(--color-nexo-noche) 65%, transparent); }
+  .receipt { left: 40cqw; top: 68.9cqw; width: 36.5cqw; height: 57.9cqw; padding: 5cqw 3cqw 0 3.4cqw; transform: matrix(.989, .153, -.323, .946, 0, 0); font-size: 3.5cqw; }
+  .receipt .sheetLogo { width: 19cqw; }
+  .receipt .plan { margin: 4cqw 0 0; font-size: 4cqw; }
+  .receipt .detail { display: none; }
+  .receipt .total { margin-top: 5cqw; padding-top: 3cqw; }
+  .receipt .total strong { font-size: 7.3cqw; }
+  .receipt .total .words { font-size: 5.4cqw; }
+  .order { left: 18.6cqw; top: 82cqw; width: 35.4cqw; height: 69cqw; padding: 8cqw 3cqw 0 3.4cqw; transform: matrix(1, .02, -.068, 1, 0, 0); font-size: 3.7cqw; }
+  .order .sheetLogo { width: 23cqw; margin: 0 0 4cqw -.8cqw; }
+  .order .plate { margin: 1cqw 0 4cqw; font-size: 7cqw; }
+  .wideOnly { display: none; }
+}
+@media (max-aspect-ratio: 5/4) and (max-height: 640px) { .copy > p { display: none; } }
+@media (min-aspect-ratio: 5/4) and (max-height: 480px) {
+  .copy { top: 82px; translate: none; }
+  .logo { display: none; } /* the nav already carries the product's logo */
+  .copy h2 { font-size: 10.6cqi; }
+  .copy p { margin-top: 10px; font-size: 1rem; }
+  .actions { margin-top: 14px; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .worlds { height: 750vh; }
+  .stop { top: 110vh; } /* the receipt, already printed */
+  .stop:nth-of-type(2) { top: 290vh; }
+  .stop:nth-of-type(3) { top: 520vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #a9d65c; }
+  .poster, canvas.box { display: block; }
+  canvas.box { opacity: 0; }
+  canvas.box[data-ready] { opacity: 1; }
+  .scene { position: absolute; inset: 0; min-height: 0; background: none; pointer-events: none; }
+  .still { display: none; }
+  .hint { display: block; }
+
+  .copy, .hint { opacity: 0; transform: translateY(26px); transition: opacity .16s, transform .2s ease-in; }
+  .copy[data-on], .hint[data-on] { opacity: 1; transform: none; transition: opacity .5s .06s, transform .8s .06s var(--out); }
+  .copy[data-on] a { pointer-events: auto; }
+
+  /* Printed in steps, like a thermal head; when the sheet folds the ink leaves at once. */
+  .sheet { visibility: hidden; transition: visibility 0s .12s; }
+  .sheet[data-on] { visibility: visible; transition: none; }
+  .line { clip-path: inset(0 0 100% 0); opacity: 0; transition: opacity .1s, clip-path 0s .1s; }
+  [data-on] > .line { clip-path: inset(-10%); opacity: 1; transition: clip-path .26s steps(5); }
+  [data-on] > .line:nth-child(2) { transition-delay: .12s; }
+  [data-on] > .line:nth-child(3) { transition-delay: .24s; }
+  [data-on] > .line:nth-child(4) { transition-delay: .36s; }
+  [data-on] > .line:nth-child(n + 5) { transition-delay: .5s; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 5/4) {
+  /* lvh: the stage must not resize while the browser's bar hides. */
+  .worlds { --bw: max(100vw, 56.25lvh); --by: calc((100lvh - var(--bh)) * .45); height: 460lvh; }
+  .stop { top: 0; }
+  .stop:nth-of-type(2) { top: 100lvh; }
+  .stop:nth-of-type(3) { top: 200lvh; }
+  .stage { height: 100lvh; }
+  .copy { bottom: calc(100lvh - 100svh + 22px); }
+  canvas.box, .hint { display: none; }
+  video.box { display: block; object-fit: cover; transition: opacity .16s; }
+}
+@media print { .worlds { display: none; } }

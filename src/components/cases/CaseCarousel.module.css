@@ -1,0 +1,80 @@
+.viewport {
+  --cover-ratio: 1.509;
+  --cover-width: min(20.5vw, 470px);
+  --cover-gap: 14px;
+  position: relative;
+  height: clamp(232px, 32vw, 500px);
+  background: var(--color-noche);
+}
+
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--cover-gap);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.tile {
+  flex: 0 0 var(--cover-width);
+  aspect-ratio: var(--cover-ratio);
+  background: var(--color-surf-400);
+  scroll-snap-align: start;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.surface canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewport[data-renderer='webgl'] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.viewport[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.viewport[data-renderer='webgl'] .surface {
+  visibility: visible;
+}
+
+.viewport[data-renderer='webgl'] .strip {
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .viewport {
+    --cover-width: 64vw;
+    --cover-gap: 10px;
+  }
+}
