@@ -124,7 +124,7 @@
   }
 }
 @keyframes climb { from { transform: translate(-100%, 100%); } }
-@keyframes descend { from { transform: translateY(-100%); } }
+@keyframes descend { from { transform: translateY(-100%); opacity: 0; } 14% { opacity: 0; } 22% { opacity: 1; } } /* it shows up at the first stop, clear of the heading */
 @keyframes arrive { from { transform: translate(-34vw, 90px) rotate(-14deg) scale(.7); } }
 @keyframes sink { from { transform: translateY(-4%); } to { transform: translateY(4%); } }
 @keyframes unfold { from { --fold: 76deg; } }
