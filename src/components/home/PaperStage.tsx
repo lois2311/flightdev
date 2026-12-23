@@ -47,7 +47,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
         <article data-scene="vendra" data-brand="vendra" data-nav-label="Vendra POS" data-nav-field="light" className={`${s.scene} scene-light bg-voltaje text-noche`}>
           <div className={s.box}>
             <Still wide="049" tall="v1" alt="Un recibo de papel sobre fondo verde lima" />
-            <div data-wide=".7,1.42" data-tall="2.1,2.35" className={`${s.sheet} ${s.receipt}`}>
+            <div data-ink data-wide=".7,1.42" data-tall="2.1,2.35" className={`${s.sheet} ${s.receipt}`}>
               <div className={s.line}><VendraLogo theme="light" className={s.sheetLogo} /></div>
               <p className={`${s.line} ${s.plan}`}>Plan {RECEIPT.name}</p>
               {RECEIPT.includes.map(t => <p key={t} className={`${s.line} ${s.detail}`}>{t}</p>)}
@@ -89,7 +89,7 @@ export default function PaperStage({ onQuote }: { onQuote: (product: ProductId) 
         <article data-scene="nexo" data-brand="nexo" data-nav-label="Nexo Taller" data-nav-field="dark" className={`${s.scene} scene-dark bg-nexo-noche text-hueso`}>
           <div className={s.box}>
             <Still wide="493" tall="v3" alt="Una hoja en una tabla con gancho, junto a un taller de papel" />
-            <div data-wide="4.55,99" data-tall="20.4,99" className={`${s.sheet} ${s.order}`}>
+            <div data-ink data-wide="4.55,99" data-tall="20.4,99" className={`${s.sheet} ${s.order}`}>
               <div className={s.line}><NexoTallerLogo theme="light" className={s.sheetLogo} /></div>
               <p className={`${s.line} ${s.detail}`}>Orden OT-0482</p>
               <p className={`${s.line} ${s.plate}`}>KLM 482</p>

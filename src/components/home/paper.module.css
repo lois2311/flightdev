@@ -94,9 +94,9 @@ canvas.box, video.box, .poster { display: none; }
   .copy[data-on] a { pointer-events: auto; }
 
   /* Printed in steps, like a thermal head; when the sheet folds the ink leaves at once. */
-  .sheet { visibility: hidden; transition: visibility 0s .12s; }
-  .sheet[data-on] { visibility: visible; transition: none; }
-  .line { clip-path: inset(0 0 100% 0); opacity: 0; transition: opacity .1s, clip-path 0s .1s; }
+  .sheet { visibility: hidden; }
+  .sheet[data-on] { visibility: visible; }
+  .line { clip-path: inset(0 0 100% 0); opacity: 0; }
   [data-on] > .line { clip-path: inset(-10%); opacity: 1; transition: clip-path .26s steps(5); }
   [data-on] > .line:nth-child(2) { transition-delay: .12s; }
   [data-on] > .line:nth-child(3) { transition-delay: .24s; }
